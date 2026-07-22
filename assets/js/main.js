@@ -125,7 +125,7 @@
     if(!C.AD.enabled) return;
     try{if(C.AD.once&&sessionStorage.getItem('sallus_ad_dismissed'))return;}catch(e){}
     var bd=document.createElement('div');bd.className='ad-bd';
-    bd.innerHTML='<div class="ad-modal" role="dialog" aria-modal="true"><button class="ad-x" id="adX" aria-label="Close">'+svg('<path d="M18 6 6 18M6 6l12 12"/>',2.4)+'</button><div class="ad-lbl">Sponsored</div><div class="ad-slot-box" id="adSlot"><div><div class="pi">'+svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/>',2)+'</div><div>Your AdSense ad code goes here.<br><span style="font-size:11.5px;color:var(--muted-2);font-family:Space Mono,monospace">Replace #adSlot with your ad unit</span></div></div></div></div>';
+    bd.innerHTML='<div class="ad-modal" role="dialog" aria-modal="true"><button class="ad-x" id="adX" aria-label="Close">'+svg('<path d="M18 6 6 18M6 6l12 12"/>',2.4)+'</button><div class="ad-lbl">Sponsored</div><div class="ad-slot-box" id="adSlot"><div><div class="pi">'+svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/>',2)+'</div><div>Your AdSense ad code goes here.<br><span style="font-size:11.5px;color:var(--muted-2);font-family:JetBrains Mono,monospace">Replace #adSlot with your ad unit</span></div></div></div></div>';
     document.body.appendChild(bd);
     function dismiss(){bd.classList.remove('show');try{sessionStorage.setItem('sallus_ad_dismissed','1');}catch(e){}setTimeout(function(){bd.remove();},400);}
     document.getElementById('adX').addEventListener('click',dismiss);
