@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDF OCR Reader — SallusTech</title>
+<meta name="description" content="Extract selectable, copyable text from scanned PDFs and images — entirely in your browser. No upload, no sign-up. Files stay on your device and are wiped on refresh." />
+<meta name="theme-color" content="#0E1326" />
+<link rel="canonical" href="https://sallustech.store/tools/pdf-ocr/" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2989173811138340" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F6F7FB;--surface:#fff;--ink:#0E1326;--ink-2:#27304a;--muted:#5b6479;--muted-2:#8b93a6;
+  --line:rgba(14,19,38,.09);--line-2:rgba(14,19,38,.15);--gold:#e8a317;--gold-2:#f7c861;--gold-d:#b27a0c;
+  --green:#28CA42;--r:18px;--r-sm:12px;--e:cubic-bezier(.16,1,.3,1);--gold-grad:linear-gradient(120deg,#e8a317,#f7c861);
+  --sh-2:0 10px 30px -12px rgba(14,19,38,.16);--sh-3:0 30px 60px -24px rgba(14,19,38,.24)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;font-weight:700}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+/* nav */
+.tnav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tnav__in{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1000px;margin:0 auto;padding:0 20px}
+.tnav__back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted);font-family:'Space Grotesk'}
+.tnav__back:hover{color:var(--ink)}
+.tnav__back svg{width:17px;height:17px}
+.tnav__brand{font-family:'Space Grotesk';font-weight:700;font-size:16px}
+.tnav__brand b{color:var(--gold-d)}
+.tnav__tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted-2);letter-spacing:.06em}
+/* hero */
+.thead{text-align:center;padding:48px 0 26px}
+.thead__ic{width:64px;height:64px;border-radius:18px;background:var(--gold-grad);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 14px 30px -10px rgba(232,163,23,.5)}
+.thead__ic svg{width:32px;height:32px;color:#1c1408}
+.thead h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.035em;margin-bottom:12px}
+.thead p{color:var(--muted);font-size:17px;max-width:56ch;margin:0 auto}
+.privacy{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-family:'Space Mono',monospace;color:#1a7a44;background:rgba(40,202,66,.08);border:1px solid rgba(40,202,66,.25);padding:7px 14px;border-radius:999px;margin-top:16px}
+.privacy svg{width:15px;height:15px}
+/* dropzone */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:28px;margin-bottom:22px}
+.drop{border:2px dashed var(--line-2);border-radius:var(--r);padding:48px 24px;text-align:center;cursor:pointer;transition:border-color .25s,background .25s;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(232,163,23,.05)}
+.drop__ic{width:56px;height:56px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 16px;color:var(--gold-d)}
+.drop__ic svg{width:28px;height:28px}
+.drop h3{font-size:19px;margin-bottom:6px}
+.drop p{color:var(--muted);font-size:14px}
+.drop .hint{font-family:'Space Mono',monospace;font-size:11.5px;color:var(--muted-2);margin-top:10px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;font-family:'Space Mono',monospace;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+select,.btn{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:600}
+select{padding:11px 14px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--ink);min-height:44px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--e),box-shadow .2s,background .2s;min-height:48px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn--gold{background:var(--gold-grad);color:#1c1408;box-shadow:0 12px 26px -10px rgba(232,163,23,.5)}
+.btn--gold:not(:disabled):hover{transform:translateY(-2px)}
+.btn--ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn--ghost:not(:disabled):hover{border-color:var(--ink)}
+.btn svg{width:16px;height:16px}
+/* progress */
+.progress{margin-top:20px;display:none}
+.progress.on{display:block}
+.pbar{height:10px;border-radius:6px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.pbar__fill{height:100%;width:0;background:var(--gold-grad);transition:width .3s var(--e)}
+.pstat{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;font-family:'Space Mono',monospace}
+/* thumbnails */
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.thumb{width:58px;height:74px;border-radius:8px;border:1px solid var(--line);overflow:hidden;position:relative;background:#fff}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;bottom:0;left:0;right:0;background:rgba(14,19,38,.7);color:#fff;font-size:10px;text-align:center;font-family:'Space Mono',monospace;padding:1px}
+/* result */
+.result{display:none}
+.result.on{display:block}
+.result__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.result__head h3{font-size:18px}
+.result__actions{display:flex;gap:10px;flex-wrap:wrap}
+textarea{width:100%;min-height:320px;border:1px solid var(--line-2);border-radius:12px;padding:16px;font-family:'Space Mono',monospace;font-size:13.5px;line-height:1.7;color:var(--ink);resize:vertical;background:var(--bg)}
+textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.meta{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted-2);margin-top:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--e);z-index:60;font-family:'Space Grotesk'}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px;display:flex;gap:10px}
+.note svg{width:18px;height:18px;color:var(--gold-d);flex-shrink:0;margin-top:1px}
+.foot{text-align:center;padding:40px 20px;color:var(--muted-2);font-size:13px;font-family:'Space Mono',monospace}
+canvas{display:none}
+@media (max-width:600px){.drop{padding:36px 16px}.result__head{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="tnav">
+  <div class="tnav__in">
+    <a class="tnav__back" href="../../tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All tools</a>
+    <div style="text-align:right"><div class="tnav__brand">Sallus<b>Tech</b></div><div class="tnav__tag">PDF OCR Reader</div></div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="thead">
+    <div class="thead__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M8 9h5M8 15h6"/></svg></div>
+    <h1>PDF OCR Reader</h1>
+    <p>Turn scanned PDFs and images into selectable, copyable text — entirely in your browser. Nothing is uploaded.</p>
+    <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 4 9 8 10 4-1 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg> 100% local · wiped on refresh</div>
+  </header>
+
+  <div class="card">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file or drop it here">
+      <div class="drop__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></div>
+      <h3>Drop a PDF or image here</h3>
+      <p>or click to choose a file</p>
+      <div class="hint">Supports: PDF · PNG · JPG · WEBP · BMP</div>
+    </div>
+    <input type="file" id="file" accept="application/pdf,image/*" hidden />
+
+    <div class="row">
+      <div class="field">
+        <label for="lang">OCR language</label>
+        <select id="lang">
+          <option value="eng">English</option>
+          <option value="eng+ara">English + Arabic</option>
+          <option value="ara">Arabic</option>
+          <option value="eng+hin">English + Hindi</option>
+          <option value="eng+mal">English + Malayalam</option>
+          <option value="eng+fra">English + French</option>
+          <option value="eng+spa">English + Spanish</option>
+          <option value="eng+deu">English + German</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn btn--gold" id="run" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></svg>
+          Extract text
+        </button>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn btn--ghost" id="reset">Clear</button>
+      </div>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+
+    <div class="progress" id="progress">
+      <div class="pbar"><div class="pbar__fill" id="pfill"></div></div>
+      <div class="pstat"><span id="pstage">Preparing…</span><span id="ppct">0%</span></div>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>Best results come from clear, high-contrast scans. Large PDFs are processed page by page and may take a little time — everything happens on your device, so nothing is sent anywhere.</span>
+    </div>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="result__head">
+      <h3>Extracted text</h3>
+      <div class="result__actions">
+        <button class="btn btn--ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy</button>
+        <button class="btn btn--ghost" id="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 11l5 4 5-4"/><path d="M4 20h16"/></svg> Download .txt</button>
+      </div>
+    </div>
+    <textarea id="output" spellcheck="false" placeholder="Extracted text will appear here…"></textarea>
+    <div class="meta" id="meta"></div>
+  </div>
+</div>
+
+<div class="foot">© <span id="yr"></span> SallusTech · Built by Salsabeel · Runs 100% in your browser</div>
+<div class="toast" id="toast"></div>
+<canvas id="canvas"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var state = { file:null, kind:null, pages:[] }; // pages = array of dataURLs
+  var $ = function(id){return document.getElementById(id);};
+  var drop=$('drop'),fileInput=$('file'),runBtn=$('run'),resetBtn=$('reset'),
+      thumbs=$('thumbs'),progress=$('progress'),pfill=$('pfill'),pstage=$('pstage'),ppct=$('ppct'),
+      result=$('result'),output=$('output'),meta=$('meta'),copyBtn=$('copy'),dlBtn=$('download'),
+      langSel=$('lang'),canvas=$('canvas'),toast=$('toast');
+
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2200);}
+
+  drop.addEventListener('click',function(){fileInput.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer.files&&e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
+  fileInput.addEventListener('change',function(){if(fileInput.files[0])handleFile(fileInput.files[0]);});
+
+  function reset(){
+    state={file:null,kind:null,pages:[]};
+    thumbs.innerHTML='';output.value='';meta.textContent='';
+    result.classList.remove('on');progress.classList.remove('on');
+    pfill.style.width='0%';ppct.textContent='0%';
+    runBtn.disabled=true;fileInput.value='';
+    drop.querySelector('h3').textContent='Drop a PDF or image here';
+  }
+  resetBtn.addEventListener('click',reset);
+
+  function handleFile(file){
+    reset();
+    state.file=file;
+    var isPdf = file.type==='application/pdf' || /\.pdf$/i.test(file.name);
+    state.kind = isPdf ? 'pdf' : 'image';
+    drop.querySelector('h3').textContent = file.name;
+    if(isPdf){ preparePdf(file); }
+    else { prepareImage(file); }
+  }
+
+  function prepareImage(file){
+    var r=new FileReader();
+    r.onload=function(){
+      state.pages=[r.result];
+      addThumb(r.result,1);
+      runBtn.disabled=false;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function preparePdf(file){
+    var r=new FileReader();
+    r.onload=function(){
+      var task=pdfjsLib.getDocument({data:new Uint8Array(r.result)});
+      task.promise.then(function(pdf){
+        var n=pdf.numPages, done=0;
+        state.pages=new Array(n);
+        pstage.textContent='Rendering '+n+' page'+(n>1?'s':'')+'…';
+        progress.classList.add('on');
+        var seq=Promise.resolve();
+        for(var i=1;i<=n;i++){ (function(pageNo){
+          seq=seq.then(function(){return pdf.getPage(pageNo);}).then(function(page){
+            var vp=page.getViewport({scale:2.0});
+            canvas.width=vp.width;canvas.height=vp.height;
+            var ctx=canvas.getContext('2d');
+            return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+              var url=canvas.toDataURL('image/png');
+              state.pages[pageNo-1]=url;
+              addThumb(url,pageNo);
+              done++;
+              var pct=Math.round(done/n*40);
+              pfill.style.width=pct+'%';ppct.textContent=pct+'%';
+            });
+          });
+        })(i); }
+        seq.then(function(){
+          pstage.textContent='Ready — click “Extract text”';
+          pfill.style.width='40%';
+          runBtn.disabled=false;
+        });
+      }).catch(function(err){
+        showToast('Could not read that PDF.');
+        console.error(err);
+      });
+    };
+    r.readAsArrayBuffer(file);
+  }
+
+  function addThumb(url,n){
+    var d=document.createElement('div');d.className='thumb';
+    d.innerHTML='<img src="'+url+'" alt="page '+n+'"><span>'+n+'</span>';
+    thumbs.appendChild(d);
+  }
+
+  runBtn.addEventListener('click',function(){
+    if(!state.pages.length){showToast('Choose a file first.');return;}
+    runOcr();
+  });
+
+  function runOcr(){
+    runBtn.disabled=true;resetBtn.disabled=true;
+    progress.classList.add('on');
+    result.classList.remove('on');output.value='';
+    var lang=langSel.value;
+    var base = state.kind==='pdf' ? 40 : 0; // pdf already used 0-40 for render
+    var span = 100 - base;
+    var total=state.pages.length, texts=new Array(total), idx=0;
+    pstage.textContent='Loading OCR engine…';
+
+    function ocrPage(i){
+      if(i>=total){ finish(); return; }
+      Tesseract.recognize(state.pages[i], lang, {
+        logger:function(m){
+          if(m.status==='recognizing text'){
+            var pagePct=m.progress; // 0..1 for this page
+            var overall=base + Math.round(((i+pagePct)/total)*span);
+            pfill.style.width=overall+'%';ppct.textContent=overall+'%';
+            pstage.textContent='Reading page '+(i+1)+' of '+total+'…';
+          } else if(m.status){
+            pstage.textContent=m.status.charAt(0).toUpperCase()+m.status.slice(1)+'…';
+          }
+        }
+      }).then(function(res){
+        texts[i]=res.data.text.trim();
+        ocrPage(i+1);
+      }).catch(function(err){
+        texts[i]='[Could not read page '+(i+1)+']';
+        console.error(err);
+        ocrPage(i+1);
+      });
+    }
+
+    function finish(){
+      var joined = texts.map(function(t,i){
+        return total>1 ? ('—— Page '+(i+1)+' ——\n'+t) : t;
+      }).join('\n\n');
+      output.value=joined;
+      var words=joined.trim().split(/\s+/).filter(Boolean).length;
+      meta.textContent = words+' words · '+total+' page'+(total>1?'s':'')+' · '+langSel.options[langSel.selectedIndex].text;
+      pfill.style.width='100%';ppct.textContent='100%';pstage.textContent='Done';
+      result.classList.add('on');
+      runBtn.disabled=false;resetBtn.disabled=false;
+      result.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+    ocrPage(0);
+  }
+
+  copyBtn.addEventListener('click',function(){
+    if(!output.value){showToast('Nothing to copy yet.');return;}
+    navigator.clipboard.writeText(output.value).then(function(){showToast('Copied to clipboard');},function(){
+      output.select();document.execCommand('copy');showToast('Copied');
+    });
+  });
+  dlBtn.addEventListener('click',function(){
+    if(!output.value){showToast('Nothing to download yet.');return;}
+    var blob=new Blob([output.value],{type:'text/plain'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=(state.file?state.file.name.replace(/\.[^.]+$/,''):'ocr')+'-text.txt';
+    a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    showToast('Downloaded');
+  });
+
+  // wipe on refresh/leave
+  window.addEventListener('beforeunload',function(){state={file:null,kind:null,pages:[]};});
+})();
+</script>
+</body>
+</html>
