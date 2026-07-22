@@ -121,6 +121,13 @@
 .tech{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:13.5px;color:var(--muted);box-shadow:var(--sh-1);transition:transform .3s var(--spring),box-shadow .3s,border-color .25s,color .25s}
 .tech:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:var(--sh-2),var(--glow);border-color:rgba(96,165,250,.4);color:var(--gold)}
 .tech .d{width:7px;height:7px;border-radius:50%;background:var(--gold-grad)}
+.client-proj .proj__thumb.client-thumb{position:relative;overflow:hidden}
+.client-thumb svg{width:52px;height:52px;color:rgba(96,165,250,.7);filter:drop-shadow(0 4px 16px rgba(59,130,246,.4));position:relative;z-index:1}
+.client-thumb::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(96,165,250,.08) 1px,transparent 1px);background-size:20px 20px}
+.client-live{position:absolute;top:12px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.4);border-radius:999px;padding:4px 10px}
+.client-live span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700}
+.client-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.client-sub{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted-2);letter-spacing:.04em;margin-bottom:8px}
 @media(max-width:980px){.phero__grid{grid-template-columns:1fr;gap:36px}.pcard{max-width:400px}.skill-grid,.proj-grid{grid-template-columns:1fr}.tt-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -223,6 +230,12 @@
   <div class="proj-grid" data-stagger="70" id="projGrid"></div></div>
 </section>
 <section class="section" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">Client work</span><h2>Real-world builds <span class="grad">delivered</span></h2><p>Websites, portals and platforms built for clients in the UAE — live and in use.</p></div>
+    <div class="proj-grid" data-stagger="70" id="clientGrid"></div>
+  </div>
+</section>
+<section class="section" style="background:var(--bg-2)">
   <div class="wrap"><div class="sh rv"><span class="eyebrow">Journey</span><h2>Path so far</h2></div>
   <div class="tl" id="tl"></div></div>
 </section>
@@ -302,8 +315,36 @@ SALLUS.pageInit=function(){
   ];
   var tc=document.getElementById('tl');
   tl.forEach(function(t){var d=document.createElement('div');d.className='tl__i rv';d.innerHTML='<div class="tl__y">'+t.y+'</div><h3>'+t.t+'</h3><div class="tl__w">'+t.w+'</div><p>'+t.d+'</p>';tc.appendChild(d);});
+  // Client projects
+  var clients=[
+    {color:"#0C1E3E","c2":"#1a3a6e",tags:["E-Commerce","FMCG","UAE"],t:"erasco.ae",
+     sub:"Erasco Trading LLC — Dubai",
+     d:"Full business website for a premium FMCG wholesale distributor in Dubai. Product catalog, brand showcase and B2B enquiry system.",
+     tech:["Website","Product catalog","WhatsApp CTA"],
+     href:"https://www.erasco.ae",icon:"store"},
+    {color:"#0a1a0a","c2":"#1a3a1a",tags:["Coming soon","Hosting","UAE"],t:"axlesolutions.ae",
+     sub:"Axle Solutions — UAE",
+     d:"Domain registration, hosting setup and a professional landing page for a UAE-based business. Site launching soon.",
+     tech:["Hosting","Domain","Landing page"],
+     href:"https://axlesolutions.ae",icon:"server"},
+    {color:"#020B1A","c2":"#0C1E3E",tags:["E-Learning","AI","University"],t:"GMU IT & E-Learning Portal",
+     sub:"Gulf Medical University, Ajman",
+     d:"Full IT & E-Learning support portal for GMU — built with Google Sites, Gemini AI assistant, Moodle integration, student onboarding flows, IT ticketing and 24/7 AI support.",
+     tech:["Google Sites","Gemini AI","Moodle","Student Onboarding","IT Helpdesk"],
+     href:"https://gmu.ac.ae/my-gmu/",icon:"academic"}
+  ];
+  var I3={store:'<path d="M3 9l9-5 9 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',server:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/>',academic:'<path d="M22 10 12 4 2 10l10 6 10-6Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>'};
+  var cg=document.getElementById('clientGrid');
+  if(cg){clients.forEach(function(p){
+    var tags=p.tags.map(function(x){return '<span>'+x+'</span>';}).join('');
+    var tech=p.tech.map(function(x){return '<span class="chip">'+x+'</span>';}).join('');
+    var a=document.createElement('a');a.className='proj rv-sc client-proj';a.href=p.href;a.target='_blank';a.rel='noopener';
+    a.innerHTML='<div class="proj__thumb client-thumb" style="background:linear-gradient(140deg,'+p.color+','+p.c2+')">'+svg(I3[p.icon])+'<div class="client-live"><span>Live</span></div></div><div class="proj__b"><div class="proj__tags">'+tags+'</div><h3>'+p.t+'</h3><div class="client-sub">'+p.sub+'</div><p>'+p.d+'</p><div class="chips" style="margin-top:12px">'+tech+'</div><span class="req">Visit site '+svg('<path d="M7 17 17 7M7 7h10v10"/>',2.2)+'</span></div>';
+    cg.appendChild(a);
+  });}
+
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
-  document.querySelectorAll('#skillGrid .rv-sc,#stack .rv-sc,#projGrid .rv-sc,#tl .rv').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('#skillGrid .rv-sc,#stack .rv-sc,#projGrid .rv-sc,#clientGrid .rv-sc,#tl .rv').forEach(function(el){io.observe(el);});
 };
 </script>
 </body>
