@@ -1,267 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Contact — SallusTech</title>
-<meta name="description" content="Get in touch with SallusTech (Salsabeel, Ajman UAE). Send a message via WhatsApp or email, or connect on LinkedIn and GitHub. Replies usually within a day." />
-<meta name="theme-color" content="#000000" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png" />
-<link rel="canonical" href="https://sallustech.store/contact.html" />
-<meta property="og:title" content="Contact — SallusTech" />
-<meta property="og:description" content="Get in touch with SallusTech (Salsabeel, Ajman UAE). Send a message via WhatsApp or email, or connect on LinkedIn and GitHub. Replies usually within a day." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://sallustech.store/contact.html" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Sallu on WhatsApp or email | SallusTech</title>
+<meta name="description" content="Tell Salsabeel what you need on WhatsApp, by email or with a short form. Replies usually come within a day.">
+<link rel="canonical" href="https://www.sallustech.store/contact.html">
+<meta name="theme-color" content="#0b1550">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SallusTech">
+<meta property="og:title" content="Contact Sallu on WhatsApp or email | SallusTech">
+<meta property="og:description" content="Tell Salsabeel what you need on WhatsApp, by email or with a short form. Replies usually come within a day.">
+<meta property="og:url" content="https://www.sallustech.store/contact.html">
+<meta property="og:image" content="https://www.sallustech.store/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<script>(()=>{const r=document.documentElement;let t;try{t=localStorage.getItem('st-theme')}catch{}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="assets/js/site.js"><link rel="modulepreload" href="assets/js/catalog.js"><link rel="modulepreload" href="assets/js/icons.js"><link rel="modulepreload" href="assets/js/demos.js">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2989173811138340" crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/main.css" />
-<style>
-.phead{position:relative;padding:150px 0 40px;text-align:center;overflow:hidden}
-.phead__lights{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(45% 60% at 50% -8%,rgba(96,165,250,.22),transparent 70%),radial-gradient(30% 40% at 15% 0%,rgba(31,182,201,.13),transparent 70%)}
-.phead__in{position:relative;z-index:1}
-.phead h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.04em;max-width:16ch;margin:14px auto 0}
-.phead p{font-size:19px;color:var(--muted);max-width:56ch;margin:22px auto 0}
-.cwrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
-.form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:32px;box-shadow:var(--sh-2)}
-.form h3{font-size:22px;margin-bottom:6px}
-.form>p{color:var(--muted);font-size:14.5px;margin-bottom:22px}
-.fld{margin-bottom:18px}
-.fld label{display:block;font-size:12.5px;font-family:'JetBrains Mono';letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.fld input,.fld textarea,.fld select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);transition:background .2s,outline .1s}
-.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--gold);outline-offset:1px;background:var(--surface)}
-.fld textarea{min-height:120px;resize:vertical}
-.form__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.form__actions .btn{flex:1;min-width:150px}
-.chns{display:flex;flex-direction:column;gap:14px}
-.ch{display:flex;align-items:center;gap:15px;padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);transition:transform .25s var(--e),border-color .25s,box-shadow .25s}
-.ch:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--sh-2)}
-.ch__ic{flex-shrink:0;width:50px;height:50px;border-radius:13px;display:grid;place-items:center;color:#fff}
-.ch__ic svg{width:23px;height:23px}
-.ch__ic.wa{background:linear-gradient(135deg,#1FAF54,#25D366)}
-.ch__ic.mail{background:var(--gold-grad);color:#04101F}
-.ch__ic.li{background:#0A66C2}.ch__ic.gh{background:#0E1326}.ch__ic.loc{background:linear-gradient(135deg,#1FB6C9,#0E6E7D)}.ch__ic.pf{background:linear-gradient(135deg,#8B5CF6,#6366F1)}
-.ch__tx{min-width:0}
-.ch__tx .k{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase}
-.ch__tx .v{font-family:'Inter';font-weight:600;font-size:15.5px;color:var(--ink);overflow-wrap:anywhere}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--e);z-index:200;font-family:'Inter'}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (max-width:900px){.cwrap{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="prog" id="prog"></div>
-<main id="main">
-<header class="nav" id="nav">
-  <div class="nav__in">
-    <a class="brand" href="index.html" aria-label="SallusTech home"><img src="assets/img/favicon-180.png" alt="" class="brand__ic" /><span class="brand__tx">Sallus<b>Tech</b></span></a>
-    <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a class="lk" href="index.html">Home</a>
-      <a class="lk" href="tools.html">Tools</a>
-      <a class="lk" href="services.html">Services</a>
-      <a class="lk" href="apps.html">Apps</a>
-      <a class="lk" href="portfolio.html">Portfolio</a>
-      <a class="lk" href="about.html">About</a>
-      <a class="lk cur" href="contact.html">Contact</a>
-      <a class="btn btn--gold" href="apps.html" style="min-height:42px;padding:10px 20px;font-size:14px" data-magnetic>Get an app</a>
-    </nav>
-    <button class="nav__tog" id="navTog" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a>
+  <nav aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="games.html">Games</a>
+    <a href="apps.html">Apps</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <button class="key sm dark find" type="button" data-find aria-label="Search everything"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="key sq dark" type="button" data-theme-key aria-label="Switch theme"></button>
+  <button class="key sq menu" type="button" aria-label="Open the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+  <i class="prog"></i>
 </header>
+<dialog class="sheet" aria-label="Menu">
+  <header><a class="brand" href="index.html"><img src="assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a><button class="key sq white shut" type="button" aria-label="Close the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></header>
+  <ul>
+    <li><a class="key white" href="index.html">Home<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg></a></li>
+    <li><a class="key white" href="tools.html">Tools<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></a></li>
+    <li><a class="key white" href="games.html">Games<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></a></li>
+    <li><a class="key white" href="apps.html">Apps<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /><rect x="14" y="2" width="8" height="8" rx="1" /></svg></a></li>
+    <li><a class="key white" href="services.html">Services<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></a></li>
+    <li><a class="key white" href="portfolio.html">Work<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></a></li>
+    <li><a class="key white" href="about.html">About<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></a></li>
+    <li><a class="key white" href="contact.html" aria-current="page">Contact<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></a></li>
+  </ul>
+</dialog>
 
-<section class="phead">
-  <div class="phead__lights"></div>
-  <canvas id="pgCanvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas>
-  <div class="phead__in wrap">
-    <span class="eyebrow rv">Contact</span>
-    <h1 class="rv-blur">Let's talk about <span class="grad">your project</span></h1>
-    <p class="rv">Fill in the form and send it straight to my WhatsApp or email — or reach me on any channel below. I usually reply within a day.</p>
-  </div>
-</section>
+<main id="main">
+<section class="top coral"><div class="wrap">
+  <div><h1>Say hello.</h1><p class="lead">WhatsApp is the fastest way to reach me. I usually reply within a day.</p><div class="keys same"><a class="key" href="https://wa.me/971554487621?text=Hi%20Sallu!" target="_blank" rel="noopener"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>WhatsApp me</a></div></div>
+  <a class="big" href="https://wa.me/971554487621?text=Hi%20Sallu!" target="_blank" rel="noopener"><span><svg class="i" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>WhatsApp me</span></a>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:start;margin-bottom:0">
+  <form class="fields" id="ask" novalidate>
+    <h2 style="font-size:clamp(30px,3.6vw,52px)">What do you need?</h2>
+    <fieldset><legend class="vh">What do you need?</legend><div class="pick"><label style="margin:0"><input type="radio" name="need" value="A website" checked><span class="key ghost">A website</span></label><label style="margin:0"><input type="radio" name="need" value="An app"><span class="key ghost">An app</span></label><label style="margin:0"><input type="radio" name="need" value="Automation"><span class="key ghost">Automation</span></label><label style="margin:0"><input type="radio" name="need" value="AI in my work"><span class="key ghost">AI in my work</span></label><label style="margin:0"><input type="radio" name="need" value="Something else"><span class="key ghost">Something else</span></label></div></fieldset>
+    <div><label for="cmsg">Your message</label><textarea id="cmsg" name="message" rows="5" aria-describedby="bad"></textarea><p class="bad" id="bad" role="alert" hidden>Write a line or two first, so I know how to help.</p></div>
+    <div><label for="cname">Your name <small>(optional)</small></label><input id="cname" name="name" autocomplete="name"></div>
+    <div class="keys"><button class="key wa" value="wa"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>Send on WhatsApp</button><button class="key ghost" value="mail"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Send by email</button></div>
+    <p class="soft">The form opens WhatsApp or your mail app with the message filled in. This site does not keep a copy.</p>
+  </form>
+  <div class="prose"><h2>Or go direct</h2>
+    <ul class="reach"><li><a href="https://wa.me/971554487621" target="_blank" rel="noopener"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>+971 55 448 7621</a></li><li><a href="mailto:disolutions.com@gmail.com"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>disolutions.com@gmail.com</a></li><li><a href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li><li><a href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5A11.500 11.500 0 0 0 .5 12.300c0 5.100 3.300 9.400 7.900 11 .6.1.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.400-1.300-1.800-1.300-1.800-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.800 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.300 1.200a11.400 11.400 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.6 1.700.2 2.800.1 3.100.8.8 1.200 1.900 1.200 3.100 0 4.500-2.700 5.500-5.300 5.800.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6a11.600 11.600 0 0 0 7.900-11A11.500 11.500 0 0 0 12 .5z"/></svg>GitHub</a></li><li><a href="https://instagram.com/techtalkbysallu" target="_blank" rel="noopener"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg>Instagram</a></li></ul>
+    <h2>Where I am</h2><p>Ajman, UAE. I work with people anywhere, in English and Malayalam.</p></div>
+</div></section>
+</main>
 
-<section class="section" style="padding-top:34px">
-  <div class="wrap cwrap">
-    <div class="form rv-l">
-      <h3>Send a message</h3>
-      <p>This composes a ready-to-send message — pick WhatsApp or email at the bottom. Nothing is stored on any server.</p>
-      <div class="fld"><label for="cName">Your name</label><input id="cName" type="text" placeholder="e.g. Salsabeel K." autocomplete="name" /></div>
-      <div class="fld"><label for="cContact">Your email or phone (optional)</label><input id="cContact" type="text" placeholder="So I can reach you back" /></div>
-      <div class="fld"><label for="cTopic">What's it about?</label>
-        <select id="cTopic">
-          <option>A custom project</option>
-          <option>An on-demand app</option>
-          <option>A question about a free tool</option>
-          <option>Hosting / domains / email</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="fld"><label for="cMsg">Your message</label><textarea id="cMsg" placeholder="Tell me what you're trying to build or solve…"></textarea></div>
-      <div class="form__actions">
-        <a class="btn btn--wa" id="cWa" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
-          Send on WhatsApp</a>
-        <a class="btn btn--primary" id="cEmail" href="#">Send by email</a>
-      </div>
-    </div>
-
-    <div class="chns rv-r">
-      <a class="ch" href="https://wa.me/971554487621" target="_blank" rel="noopener">
-        <span class="ch__ic wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg></span>
-        <span class="ch__tx"><span class="k">WhatsApp · fastest</span><span class="v">+971 55 448 7621</span></span>
-      </a>
-      <a class="ch" href="mailto:disolutions.com@gmail.com">
-        <span class="ch__ic mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-        <span class="ch__tx"><span class="k">Email</span><span class="v">disolutions.com@gmail.com</span></span>
-      </a>
-      <a class="ch" href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener">
-        <span class="ch__ic li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></span>
-        <span class="ch__tx"><span class="k">LinkedIn</span><span class="v">Salsabeel Kadavath Purayil</span></span>
-      </a>
-      <a class="ch" href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener">
-        <span class="ch__ic gh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12.3c0 5.1 3.3 9.4 7.9 11 .6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.9-11A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
-        <span class="ch__tx"><span class="k">GitHub</span><span class="v">github.com/disolutionscom-dot</span></span>
-      </a>
-      <a class="ch" href="https://sites.google.com/view/salsabeelkadavath/home-ai?authuser=0" target="_blank" rel="noopener">
-        <span class="ch__ic pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
-        <span class="ch__tx"><span class="k">Portfolio</span><span class="v">Google Sites portfolio</span></span>
-      </a>
-      <div class="ch" style="cursor:default">
-        <span class="ch__ic loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 1 8 8c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 8-8z"/></svg></span>
-        <span class="ch__tx"><span class="k">Based in</span><span class="v">Ajman, UAE · working worldwide</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="index.html"><img src="assets/img/favicon-180.png" alt="" class="brand__ic" /><span class="brand__tx">Sallus<b>Tech</b></span></a>
-        <p class="foot__about">Free, private browser tools — and custom builds for businesses. Made by Salsabeel in Ajman, UAE.</p>
-      </div>
-      <div>
-        <h4>Tools</h4>
-        <a class="fl" href="tools/pdf-studio/">PDF Studio</a>
-        <a class="fl" href="tools/pdf-ocr/">PDF OCR Reader</a>
-        <a class="fl" href="tools/image-studio/">Image Studio</a>
-        <a class="fl" href="tools/file-share/">File Share</a>
-        <a class="fl" href="tools.html">All tools →</a>
-      </div>
-      <div>
-        <h4>SallusTech</h4>
-        <a class="fl" href="services.html">Services</a>
-        <a class="fl" href="apps.html">On-Demand Apps</a>
-        <a class="fl" href="portfolio.html">Portfolio</a>
-        <a class="fl" href="about.html">About</a>
-        <a class="fl" href="contact.html">Contact</a>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <a class="fl" href="mailto:disolutions.com@gmail.com">Email</a>
-        <a class="fl" href="https://wa.me/971554487621" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="fl" href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="fl" href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener">GitHub</a>
-        <a class="fl" href="https://sites.google.com/view/salsabeelkadavath/home-ai?authuser=0" target="_blank" rel="noopener">Portfolio (Google)</a>
-      </div>
+    <div class="spell" aria-hidden="true"></div>
+    <div class="cols">
+      <div><h3>SallusTech</h3><p style="color:#c3cdff;max-width:24em">Free browser tools, apps made to order, and a game. Built by Salsabeel in Ajman, UAE.</p></div>
+      <div><h3>Use</h3><a href="tools.html">Free tools</a><a href="games.html">VANDI, the game</a><a href="apps.html">Apps to order</a><a href="services.html">Services</a></div>
+      <div><h3>Know</h3><a href="portfolio.html">Work</a><a href="about.html">About Sallu</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+      <div><h3>Reach</h3><a href="https://wa.me/971554487621" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:disolutions.com@gmail.com">Email</a><a href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com/@TechTalkBySallu" target="_blank" rel="noopener">YouTube</a><a href="https://instagram.com/techtalkbysallu" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="foot__bar">
-      <span>© <span data-year>2026</span> SallusTech. Built by Salsabeel.</span>
-      <span class="foot__badge"><span class="d"></span> sallustech.store · Ajman, UAE</span>
-    </div>
+    <div class="last"><span>© <span data-year>2026</span> SallusTech</span><span>Animation by Anime.js, three.js and Lenis. <a href="assets/vendor/LICENSES.txt" style="display:inline;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px">Open-source credits</a></span></div>
   </div>
 </footer>
-
-</main>
-<div class="toast" id="toast"></div><script src="assets/js/main.js"></script>
-<script>
-window.SALLUS=window.SALLUS||{};
-SALLUS.pageInit=function(){
-
-  /* ===== REACTIVE PARTICLE MESH (page hero) ===== */
-  (function(){
-    var canvas=document.getElementById('pgCanvas');
-    if(!canvas)return;
-    var ctx=canvas.getContext('2d');
-    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if(reduce)return;
-    var W,H,pts=[],mouse={x:-9999,y:-9999,active:false};
-    var CONN=140,MR=200,COUNT=80;
-    function resize(){
-      var hero=canvas.closest('section')||canvas.parentElement;
-      W=canvas.width=hero.offsetWidth; H=canvas.height=hero.offsetHeight;
-    }
-    function init(){pts=[];for(var i=0;i<COUNT;i++){pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.6+.5,pulse:Math.random()*Math.PI*2,glow:Math.random()<.1});}}
-    var sec=document.querySelector('.phead,.phero');
-    if(sec){
-      sec.addEventListener('mousemove',function(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.active=true;},{passive:true});
-      sec.addEventListener('mouseleave',function(){mouse.active=false;mouse.x=-9999;mouse.y=-9999;},{passive:true});
-    }
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<pts.length;i++){
-        var p=pts[i]; p.pulse+=.018;
-        p.x+=p.vx;p.y+=p.vy;
-        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-        if(mouse.active){var dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);
-          if(d<MR&&d>0){var f=((MR-d)/MR);p.x+=dx/d*f*f*2.8;p.y+=dy/d*f*f*2.8;}}
-      }
-      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){
-        var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<CONN){
-          var ma=mouse.active&&(Math.sqrt((a.x-mouse.x)**2+(a.y-mouse.y)**2)<MR||Math.sqrt((b.x-mouse.x)**2+(b.y-mouse.y)**2)<MR);
-          var al=(1-d/CONN)*(ma?.65:.15),w=ma?1.3:.65;
-          var g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-          g.addColorStop(0,'rgba(96,165,250,'+al+')');g.addColorStop(1,'rgba(59,130,246,'+(al*.7)+')');
-          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=g;ctx.lineWidth=w;ctx.stroke();
-        }
-      }
-      if(mouse.active){
-        var h=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,MR);
-        h.addColorStop(0,'rgba(96,165,250,.12)');h.addColorStop(1,'rgba(59,130,246,0)');
-        ctx.beginPath();ctx.arc(mouse.x,mouse.y,MR,0,Math.PI*2);ctx.fillStyle=h;ctx.fill();
-        ctx.beginPath();ctx.arc(mouse.x,mouse.y,5,0,Math.PI*2);ctx.fillStyle='rgba(147,197,253,.6)';ctx.fill();
-        ctx.beginPath();ctx.arc(mouse.x,mouse.y,2,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.95)';ctx.fill();
-      }
-      for(var i=0;i<pts.length;i++){
-        var p=pts[i],md=mouse.active?Math.sqrt((p.x-mouse.x)**2+(p.y-mouse.y)**2):9999,nm=md<MR,pulse=Math.sin(p.pulse)*.5+.5;
-        if(p.glow){var gr=p.r*2+pulse*.6,ga=nm?.88:(pulse*.3+.2);
-          var gf=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,gr*5);
-          gf.addColorStop(0,'rgba(147,197,253,'+ga+')');gf.addColorStop(1,'rgba(59,130,246,0)');
-          ctx.beginPath();ctx.arc(p.x,p.y,gr*5,0,Math.PI*2);ctx.fillStyle=gf;ctx.fill();
-          ctx.beginPath();ctx.arc(p.x,p.y,gr,0,Math.PI*2);ctx.fillStyle='rgba(219,234,254,'+(nm?.95:(pulse*.5+.3))+')';ctx.fill();
-        } else {
-          ctx.beginPath();ctx.arc(p.x,p.y,p.r+(nm?1.2:0),0,Math.PI*2);
-          ctx.fillStyle='rgba(96,165,250,'+(nm?.7:(pulse*.15+.25))+')';ctx.fill();
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    resize();init();window.addEventListener('resize',function(){resize();init();},{passive:true});draw();
-  })();
-  var C=window.SALLUS_CFG, waLink=SALLUS.waLink;
-  function build(){
-    var name=document.getElementById('cName').value.trim();
-    var contact=document.getElementById('cContact').value.trim();
-    var topic=document.getElementById('cTopic').value;
-    var msg=document.getElementById('cMsg').value.trim();
-    var body='Hi Sallu!';
-    body+='\nTopic: '+topic;
-    if(name) body+='\nName: '+name;
-    if(contact) body+='\nContact: '+contact;
-    if(msg) body+='\n\n'+msg;
-    document.getElementById('cWa').href=waLink(body);
-    document.getElementById('cEmail').href='mailto:'+C.EMAIL+'?subject='+encodeURIComponent('SallusTech · '+topic)+'&body='+encodeURIComponent(body);
-  }
-  ['cName','cContact','cTopic','cMsg'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',build);el.addEventListener('change',build);});
-  build();
-  var toast=document.getElementById('toast');
-  function guard(e){var msg=document.getElementById('cMsg').value.trim();if(!msg){e.preventDefault();toast.textContent='Add a short message first 🙂';toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},2200);}}
-  document.getElementById('cWa').addEventListener('click',guard);
-  document.getElementById('cEmail').addEventListener('click',guard);
-};
-</script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/contact.js"></script>
 </body>
 </html>

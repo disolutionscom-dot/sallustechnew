@@ -255,6 +255,19 @@ input,select,textarea{font-family:inherit;color:inherit;font-size:13px}
 @media(max-width:920px){
   .library{width:200px}.inspector{width:260px}
 }
+.library{padding-bottom:84px}.btn-icon{flex:none}.btn-icon svg{width:18px;height:18px;flex:none}
+/* phones: blocks in a strip on top, the email under it, settings at the bottom */
+@media(max-width:760px){
+  .topbar{padding:0 10px;gap:6px;overflow-x:auto;scrollbar-width:none}.topbar::-webkit-scrollbar{display:none}
+  .topbar .spacer{display:none}.brand{border-right:0;padding-right:0}.brand-name{display:none}.doc-name{flex:1 1 56px;width:56px;min-width:56px}
+  .topbar .btn{font-size:0;gap:0;padding:0;width:40px;height:40px;justify-content:center;flex:none}.topbar .btn-icon{flex:none}
+  .workspace{flex-direction:column;height:auto}
+  .library{order:0;width:100%;padding:10px 0;border-right:0;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+  .lib-search,.lib-cat{display:none}#libBody{display:flex;gap:7px;overflow-x:auto;padding:0 12px;scrollbar-width:none}#libBody::-webkit-scrollbar{display:none}
+  .lib-grid{display:flex;gap:7px;flex:none}.lib-item{width:84px;flex:none}
+  .canvas-wrap{order:1;flex:none;width:100%;overflow:visible;min-height:56vh;padding:26px 10px 34px}
+  .inspector{order:2;width:100%;border-left:0;border-top:1px solid var(--border);padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -1567,5 +1580,6 @@ function boot(){
 }
 if(document.readyState==='loading') window.addEventListener('DOMContentLoaded',boot); else boot();
 </script>
+<script src="../../assets/js/back.js"></script>
 </body>
 </html>

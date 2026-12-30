@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>വണ്ടി VANDI · Drive Kannur</title>
+<meta name="claude:search" content="VANDI is an open-world driving game set in Kannur city and Azhikode panchayat, Kerala. Ride or drive the Kannur to Azhikkal bus through all 24 real stops, with the main buildings modelled along the road. Walk in a mundu, take any auto-rickshaw, KSRTC bus, private bus, Bullet, scooter, cycle, car, jeep, lorry or ambulance, and drive on the real road network. Auto fares, bus duty, deliveries, beach races, Theyyam night, monsoon rain, police and landmarks. Plays on phone and desktop.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Drive the real roads of Kannur and Azhikode, Kerala, or ride the bus to Azhikkal through all 24 stops.">
+<meta name="theme-color" content="#1a1210">
+<link rel="canonical" href="https://www.sallustech.store/games/vandi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VANDI: drive the real roads of Kannur">
+<meta property="og:description" content="A free open-world driving game set in Kannur and Azhikode, Kerala. Plays in the browser on a phone or a computer.">
+<meta property="og:url" content="https://www.sallustech.store/games/vandi/">
+<meta property="og:image" content="https://www.sallustech.store/assets/img/og-vandi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="boot">
+<canvas id="gl" aria-label="Game view"></canvas>
+<div id="fade"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.6L15 2.5V21M15 5h4v16M3 21h18M12 12v1.5"/></symbol>
+<symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L16 19V5L7.500 9.500zM19 9c1.300 1.800 1.300 4.200 0 6"/></symbol>
+<symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 19V6M6.500 11 12 5.500 17.500 11M6 21h12"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M12.500 6l6 6-6 6"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.500 7.500h4L9 5h6l1.500 2.500h4V19h-17zM12 16.200a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3.500 6 9 4l6 2.200L20.500 4v14L15 20.200 9 18l-5.500 2zM9 4v14M15 6.200v14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><path d="M9 18.500V6l10-2v12.500M9 18.500a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16.500a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z"/></symbol>
+<symbol id="i-light" viewBox="0 0 24 24"><path d="M11 5c4.500 0 7 3 7 7s-2.500 7-7 7c-1.500-4-1.500-10 0-14zM8 8H3M7.500 12H3M8 16H3"/></symbol>
+<symbol id="i-job" viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V4.500h6V7M4 12.500h16"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM10 16V8h2.500a2.400 2.400 0 0 1 0 4.800H10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-siren" viewBox="0 0 24 24"><path d="M6.500 18v-5a5.500 5.500 0 0 1 11 0v5M4 18.500h16V21H4zM12 4V2M4.500 7 3 5.500M19.500 7 21 5.500"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6l8 6-8 6zM18 6v12"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 14.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM3.300 10.500l6.600 1M14.100 11.500l6.600-1M12 14.200V21"/></symbol>
+<symbol id="i-mundu" viewBox="0 0 24 24"><path d="M6 4h12l1.500 15h-15zM6 7h12M12 7l2.500 12"/></symbol>
+</defs></svg>
+
+<!-- title -->
+<main id="title">
+  <div class="sign">
+    <p class="route"><span>അഴീക്കൽ</span><i></i><span>അഴീക്കോട്</span><i></i><span>കണ്ണൂർ</span></p>
+    <h1><span class="ml">വണ്ടി</span><span class="plate">KL 13 VANDI</span></h1>
+    <p class="tag"><span>കണ്ണൂരിന്റെ വഴികളിലൂടെ, ഇഷ്ടമുള്ള വണ്ടിയിൽ.</span><span>The real roads of Kannur, in anything with wheels.</span></p>
+  </div>
+  <div class="go">
+    <div id="load" role="progressbar" aria-valuemin="0" aria-valuemax="100"><ol><li>അഴീക്കൽ</li><li>അഴീക്കോട്</li><li>അലവിൽ</li><li>താലാപ്പ്</li><li>കണ്ണൂർ</li></ol><div class="lane"><b></b></div></div>
+    <div id="start" hidden>
+      <button class="big" id="b-play"><span>യാത്ര തുടങ്ങാം</span><small>Start driving</small></button>
+      <button class="alt" id="b-free"><span>ചുമ്മാ കറങ്ങാം</span><small>Just roam</small></button>
+      <button class="bus" id="b-bus"><span>അഴീക്കൽ ബസ്സിൽ കയറാം</span><small>Ride the bus from Kannur to Azhikkal, all 24 stops</small></button>
+      <div class="row"><button class="txt" id="b-help">Controls</button><button class="txt" id="b-set">Settings</button><button class="txt" id="b-about">About</button></div>
+    </div>
+  </div>
+</main>
+
+<!-- in play -->
+<div id="hud" hidden>
+  <div id="mini"><canvas aria-label="Map"></canvas><button id="b-map" aria-label="Open the map"></button></div>
+  <div id="where"><b></b><span></span></div>
+  <div id="stat"><div id="cash"><i>₹</i><b>0</b></div><div id="delta"></div><div id="time"><b>16:30</b><span id="wx"></span></div><div id="heat" aria-label="Police alert"><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg></div></div>
+  <div id="goal"><b></b><span></span><em></em><div id="dots" hidden></div></div>
+  <div id="toast" role="status"></div>
+  <div id="say"><b></b><p></p><span></span></div>
+  <div id="prompt"><kbd></kbd><div><b></b><span></span></div></div>
+  <div id="meter"><div class="flag"><b></b><span></span></div><div class="wins"><p><i id="spd">0</i><small>km/h</small></p><p class="fare"><i id="fare">0</i><small>₹</small></p></div><div class="hp"><i></i></div><div class="name"></div></div>
+  <div id="pop"><b></b><span></span><p></p></div>
+  <div id="ride" hidden><button data-r="next"><svg><use href="#i-next"/></svg><b>അടുത്ത സ്റ്റോപ്പ്</b><span>Next stop</span></button><button data-r="drive"><svg><use href="#i-wheel"/></svg><b>ഞാൻ ഓടിക്കാം</b><span>I'll drive</span></button><button data-r="off"><svg><use href="#i-door"/></svg><b>ഇറങ്ങാം</b><span>Get off</span></button></div>
+</div>
+
+<!-- touch -->
+<div id="pads" hidden>
+  <div id="ring"><i></i></div>
+  <div class="cl top"><button data-act="pause" aria-label="Pause"><svg><use href="#i-pause"/></svg></button><button data-act="cam" class="car" aria-label="Camera"><svg><use href="#i-cam"/></svg></button><button data-act="radio" class="car" aria-label="Radio"><svg><use href="#i-radio"/></svg></button><button data-act="duty" class="car job" aria-label="Start work"><svg><use href="#i-job"/></svg></button><button data-act="mundu" class="walk" aria-label="Fold or unfold the mundu"><svg><use href="#i-mundu"/></svg></button></div>
+  <button class="p gas car" data-hold="gas" aria-label="Accelerate"><b>GO</b></button>
+  <button class="p brake car" data-hold="brake" aria-label="Brake and reverse"><b>STOP</b></button>
+  <button class="p hand car" data-hold="hand" aria-label="Handbrake"><svg><use href="#i-hand"/></svg></button>
+  <button class="p horn car" data-hold="horn" aria-label="Horn"><svg><use href="#i-horn"/></svg></button>
+  <button class="p enter" data-act="enter" aria-label="Get in or out"><svg><use href="#i-door"/></svg></button>
+  <button class="p jump walk" data-hold="jump" aria-label="Jump"><svg><use href="#i-jump"/></svg></button>
+  <button class="p run walk" data-hold="sprint" aria-label="Run"><svg><use href="#i-run"/></svg></button>
+</div>
+
+<!-- map -->
+<section id="atlas" hidden aria-label="Map of Kannur">
+  <canvas></canvas>
+  <header><h2>കണ്ണൂർ <small>Kannur</small></h2><button class="x" data-close aria-label="Close the map"><svg><use href="#i-back"/></svg></button></header>
+  <div class="zoom"><button data-z="1" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button data-z="-1" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button><button data-z="0" aria-label="Centre on me"><svg><use href="#i-me"/></svg></button></div>
+  <div class="card" hidden><b></b><span></span><p></p><div class="row"><button class="go"></button><button class="fly"></button></div></div>
+  <footer>Tap anywhere to set a route · Map data © OpenStreetMap contributors (ODbL)</footer>
+</section>
+
+<!-- pause / settings / help -->
+<section id="menu" hidden>
+  <div class="board">
+    <header><h2></h2><button class="x" data-close aria-label="Close"><svg><use href="#i-back"/></svg></button></header>
+    <nav><button data-tab="play">Game</button><button data-tab="jobs">Jobs</button><button data-tab="set">Settings</button><button data-tab="help">Controls</button><button data-tab="about">About</button></nav>
+    <div class="body"></div>
+  </div>
+</section>
+
+<div id="ticket" hidden></div>
+<div id="nogl" hidden><div><h2>3D graphics are switched off</h2><p>This game needs WebGL 2. Turn on hardware acceleration in your browser settings, or open it in an up-to-date Chrome, Edge, Firefox or Safari.</p></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

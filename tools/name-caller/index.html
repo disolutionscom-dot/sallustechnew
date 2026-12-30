@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name Caller: read a list of names aloud, free | SallusTech</title>
+<meta name="description" content="A free name announcer for graduations, award nights and roll calls. Paste your list, fix pronunciations, record your own voice and play. Works in the browser and keeps the names on your device.">
+<link rel="canonical" href="https://www.sallustech.store/tools/name-caller/">
+<meta name="theme-color" content="#0b1550">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SallusTech">
+<meta property="og:title" content="Name Caller: read a list of names aloud, free | SallusTech">
+<meta property="og:description" content="A free name announcer for graduations, award nights and roll calls. Paste your list, fix pronunciations, record your own voice and play. Works in the browser and keeps the names on your device.">
+<meta property="og:url" content="https://www.sallustech.store/tools/name-caller/">
+<meta property="og:image" content="https://www.sallustech.store/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/favicon-180.png">
+<script>(()=>{const r=document.documentElement;let t;try{t=localStorage.getItem('st-theme')}catch{}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+<link rel="preload" href="../../assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="modulepreload" href="../../assets/js/site.js"><link rel="modulepreload" href="../../assets/js/catalog.js"><link rel="modulepreload" href="../../assets/js/icons.js"><link rel="modulepreload" href="../../assets/js/demos.js">
+<style>
+.nc { background: var(--sun); color: var(--ink); padding: calc(var(--bar) + 34px) var(--gut) 26px; min-height: min(100svh, 900px); display: grid; grid-template-rows: 1fr auto; gap: 18px; transition: background .35s; }
+.nc[data-kind="program"] { background: var(--ink); color: #fff; } .nc[data-kind="award"] { background: var(--cobalt); color: #fff; } .nc:fullscreen { padding-top: 34px; min-height: 100%; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 300px; gap: 14px; }
+.where { font-weight: 600; font-size: clamp(17px, 2vw, 26px); line-height: 1.25; max-width: 32em; min-height: 1.25em; } .award { font-weight: 800; font-size: clamp(20px, 2.8vw, 38px); color: var(--sun); line-height: 1.1; }
+.who { font-weight: 800; font-stretch: 116%; line-height: .98; letter-spacing: -.035em; max-width: 100%; overflow-wrap: break-word; padding-top: .06em; } #probe { position: absolute; visibility: hidden; pointer-events: none; } .who.go { animation: call .55s var(--out); } @keyframes call { from { font-stretch: 75%; opacity: .15; } }
+.wave { display: flex; align-items: center; justify-content: center; gap: clamp(4px, .6vw, 9px); height: clamp(44px, 7vw, 92px); } .wave b { width: clamp(5px, .7vw, 10px); height: 100%; border-radius: 9px; background: currentColor; transform: scaleY(var(--a, .12)); transition: transform .3s; } .wave.on b { animation: wv .5s ease-in-out infinite alternate; animation-duration: var(--t, .5s); } @keyframes wv { from { transform: scaleY(.14); } to { transform: scaleY(var(--m, 1)); } }
+.pos { font-weight: 600; min-height: 1.6em; font-variant-numeric: tabular-nums; } .pos .tag { background: var(--coral); }
+.desk { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; } .desk .play { min-width: 172px; min-height: 62px; font-size: 21px; } .fields label.key { display: inline-flex; margin-bottom: 6px; font-weight: 750; cursor: pointer; } @media (max-width: 480px) { #back span, #next span { display: none; } #back, #next { min-width: 64px; min-height: 62px; } .desk + .desk .key { flex: 1 1 40%; } } .desk .rec.on { --c: #e02424; --s: #8f1212; --t: #fff; }
+.thread { height: 8px; border-radius: 8px; background: rgb(10 18 64 / .16); overflow: clip; width: min(760px, 100%); margin: 4px auto 0; } .nc:not([data-kind="name"]) .thread { background: rgb(255 255 255 / .22); } .thread i { display: block; height: 100%; background: currentColor; transform-origin: 0 50%; transform: scaleX(var(--q, 0)); transition: transform .3s var(--out); border-radius: 8px; }
+.set { display: grid; gap: 44px clamp(30px, 6vw, 96px); align-items: start; } @media (min-width: 940px) { .set { grid-template-columns: 1.1fr 1fr; } } .set h2 { font-size: clamp(30px, 3.6vw, 52px); margin-bottom: 20px; } .fields textarea#list { min-height: 420px; font-size: 17px; line-height: 1.6; white-space: pre; overflow-x: auto; }
+.how { display: grid; gap: 7px; margin: 0 0 18px; } .how li { display: grid; grid-template-columns: minmax(0, 13.5em) 1fr; gap: 4px 16px; color: var(--soft); line-height: 1.35; } .how code { font: 700 16px/1.35 "Anek Latin", sans-serif; color: var(--text); } @media (max-width: 480px) { .how li { grid-template-columns: 1fr; gap: 0; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } input[type=range] { width: 100%; height: 34px; accent-color: var(--cobalt); } output { font-weight: 450; color: var(--soft); float: right; }
+.tick { display: flex !important; gap: 12px; align-items: center; font-weight: 500 !important; min-height: 44px; margin: 0 !important; cursor: pointer; } .tick input { width: 24px; height: 24px; accent-color: var(--cobalt); flex: none; }
+.found { display: grid; margin-top: 8px; max-height: 260px; overflow: auto; } .found button { text-align: left; padding: 10px 14px 8px; border-radius: 12px; min-height: 44px; } .found button:hover, .found button:focus-visible { background: var(--paper-2); } .found small { color: var(--soft); font-size: 15px; display: block; line-height: 1.2; }
+.nokeys { color: var(--soft); } @media (hover: none) and (pointer: coarse) { .nokeys { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="../../index.html"><img src="../../assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a>
+  <nav aria-label="Main">
+    <a href="../../tools.html" aria-current="page">Tools</a>
+    <a href="../../games.html">Games</a>
+    <a href="../../apps.html">Apps</a>
+    <a href="../../services.html">Services</a>
+    <a href="../../portfolio.html">Work</a>
+    <a href="../../about.html">About</a>
+    <a href="../../contact.html">Contact</a>
+  </nav>
+  <button class="key sm dark find" type="button" data-find aria-label="Search everything"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="key sq dark" type="button" data-theme-key aria-label="Switch theme"></button>
+  <button class="key sq menu" type="button" aria-label="Open the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+  <i class="prog"></i>
+</header>
+<dialog class="sheet" aria-label="Menu">
+  <header><a class="brand" href="../../index.html"><img src="../../assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a><button class="key sq white shut" type="button" aria-label="Close the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></header>
+  <ul>
+    <li><a class="key white" href="../../index.html">Home<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg></a></li>
+    <li><a class="key white" href="../../tools.html" aria-current="page">Tools<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></a></li>
+    <li><a class="key white" href="../../games.html">Games<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></a></li>
+    <li><a class="key white" href="../../apps.html">Apps<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /><rect x="14" y="2" width="8" height="8" rx="1" /></svg></a></li>
+    <li><a class="key white" href="../../services.html">Services<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></a></li>
+    <li><a class="key white" href="../../portfolio.html">Work<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></a></li>
+    <li><a class="key white" href="../../about.html">About<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></a></li>
+    <li><a class="key white" href="../../contact.html">Contact<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></a></li>
+  </ul>
+</dialog>
+
+<main id="main">
+<h1 class="vh">Name Caller</h1>
+<section class="nc" id="nc" data-kind="name" aria-label="Name caller">
+  <div class="stage" id="stage"><p class="where" id="where"></p><p class="award" id="award" hidden></p><p class="who" id="who" aria-live="polite">Ready</p><p class="who" id="probe" aria-hidden="true"></p><div class="wave" id="wave" aria-hidden="true"></div><p class="pos"><span id="pos"></span> <span class="tag" id="own" hidden>Your voice</span></p></div>
+  <div class="under"><div class="desk"><button class="key white" type="button" id="back" aria-label="Back"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /><path d="M3 20V4" /></svg><span>Back</span></button><button class="key coral play" type="button" id="play"><svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Play</button><button class="key white" type="button" id="next" aria-label="Next"><span>Next</span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg></button></div>
+  <div class="desk" style="margin-top:14px"><button class="key white" type="button" id="again"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>Again</button><button class="key white rec" type="button" id="rec">Record</button><button class="key white" type="button" id="full"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg>Full screen</button><button class="key white" type="button" id="edit"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H3" /><path d="M11 12H3" /><path d="M11 19H3" /><path d="M21 16V5" /><circle cx="18" cy="16" r="3" /></svg>Names</button></div>
+  <div class="thread" id="thread" style="margin-top:20px"><i></i></div></div>
+</section>
+<section class="band" id="setup"><div class="wrap set">
+  <div class="fields"><div><h2>Your list</h2>
+    <ul class="how"><li><code># School of Design</code><span>a programme or section</span></li><li><code>@ Gold Medal — Meera Nair</code><span>an award and who gets it</span></li><li><code>Omar Khalid</code><span>a name</span></li><li><code>Daniel D'Souza | Daniel De Souza</code><span>a name, then how to say it</span></li></ul>
+    <label for="list">One entry on each line</label><textarea id="list" spellcheck="false" autocomplete="off"></textarea><p class="soft" id="sum" style="margin:8px 0 16px" role="status"></p>
+    <div class="keys"><label class="key ghost" for="file"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg>Open a .txt or .csv</label><input class="vh" type="file" id="file" accept=".txt,.csv,text/plain,text/csv"><button class="key ghost" type="button" id="sample">Use the example</button></div></div></div>
+  <div style="display:grid;gap:44px"><form class="fields" id="opt"><div><h2>The voice</h2>
+      <label for="voice">Voice</label><select id="voice" name="voice"></select><p class="bad" id="novoice" hidden>This browser has no voices. Record the names yourself, or open this page in Chrome, Edge or Safari.</p></div>
+    <div class="two"><div><label for="speed">Speed <output id="sv"></output></label><input type="range" id="speed" name="speed" min="0.7" max="1.4" step="0.05" value="0.95"></div><div><label for="gap">Pause <output id="gv"></output></label><input type="range" id="gap" name="gap" min="0" max="8" step="0.5" value="1.5"></div></div>
+    <div><label for="before">Say before each name <small>(optional)</small></label><input id="before" name="before" autocomplete="off" placeholder="Now presenting"></div>
+    <div><label class="tick"><input type="checkbox" name="programs" checked>Announce each programme</label><label class="tick"><input type="checkbox" name="awards" checked>Announce the title of each award</label><label class="tick"><input type="checkbox" name="stop">Wait for me after each programme</label></div>
+    <div class="keys"><button class="key blue" type="button" id="test"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>Hear the voice</button></div></form>
+   <div class="fields"><div><label for="jump">Jump to a name</label><input id="jump" type="search" autocomplete="off" placeholder="Start typing"><div class="found" id="found"></div></div></div>
+   <div><h2>Say it yourself</h2><p class="soft">Go to a name and press Record. Your recording plays in place of the computer voice for that name. Recordings stay in this browser. <b id="many" style="color:var(--text)"></b></p><p class="fields" id="nomic" hidden><span class="bad">The microphone is blocked. Allow it for this page in your browser settings, then press Record again.</span></p><div class="keys" style="margin-top:18px"><button class="key ghost" type="button" id="drop">Delete this one</button><button class="key ghost" type="button" id="wipe">Delete all</button></div>
+    <p class="nokeys" style="margin-top:26px">With a keyboard: right and left arrows move, the space bar plays or pauses, R repeats, F fills the screen.</p></div></div>
+</div></section>
+</main>
+
+<footer class="foot tiny"><div class="wrap last"><span>© <span data-year>2026</span> SallusTech</span><span><a href="../../tools.html">All tools</a> <a href="../../privacy.html">Privacy</a> <a href="../../contact.html">Contact</a></span></div></footer>
+<script type="module" src="../../assets/js/site.js"></script>
+<script type="module">
+import { $, $$, still } from '../../assets/js/site.js';
+import { icon } from '../../assets/js/icons.js';
+
+const SAMPLE = `# School of Design
+@ Gold Medal — Meera Nair
+Omar Khalid
+Aisha Rahman
+Daniel D'Souza | Daniel De Souza
+
+# School of Engineering
+@ Best Project — Zayd Haddad
+Lakshmi Menon
+Thomas Mathew
+Noor Fathima | Noor Faathima`;
+
+// ---------------------------------------------------------------- what is remembered on this device
+const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('st-names-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('st-names-' + k, JSON.stringify(v)); } catch { /* private window */ } } };
+let seq = [], at = 0, playing = false, turn = 0, voices = [], clip = null, clips = {}, db = null, rec = null, lock = null;
+const nc = $('#nc'), who = $('#who'), wave = $('#wave'), list = $('#list'), opt = $('#opt'), O = n => opt.elements[n];
+
+// ---------------------------------------------------------------- reading the list
+const pair = s => { const [a, ...b] = s.split(/\s*(?:\||\t)\s*/); return { name: a.trim(), say: (b.join(' ') || a).trim() }; };
+function parse(text) {
+  let prog = ''; return text.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => {
+    if (s[0] === '#') { prog = s.replace(/^#+\s*/, ''); const p = pair(prog); prog = p.name; return { kind: 'program', prog: '', ...p }; }
+    if (s[0] === '@') { const m = s.slice(1).trim().split(/\s+[—–-]+\s+/), t = m.length > 1 ? m.shift() : 'Award'; return { kind: 'award', prog, title: t, ...pair(m.join(' - ')) }; }
+    return { kind: 'name', prog, ...pair(s) };
+  });
+}
+const keyOf = x => [x.kind, x.title || '', x.say].join('::');
+
+// ---------------------------------------------------------------- the stage
+function fit() { let s = Math.min(230, innerWidth * .19); const W = $('#stage').clientWidth, big = !!document.fullscreenElement, H = Math.max(130, (big ? innerHeight - 60 : Math.min(innerHeight, 900) - 124) - $('.under').offsetHeight - wave.offsetHeight - (seq[at]?.kind === 'award' ? 170 : 120)), m = $('#probe'); m.textContent = who.textContent; m.style.width = W + 'px'; for (let i = 0; i < 28; i++) { m.style.fontSize = s + 'px'; if (m.scrollWidth <= W + 1 && m.offsetHeight <= H) break; s *= .93; } who.style.fontSize = s + 'px'; }
+function show() {
+  const x = seq[at]; nc.dataset.kind = x ? x.kind : 'name'; $('#where').textContent = x ? x.prog : 'Add some names below, then press Play.'; $('#award').hidden = !x || x.kind !== 'award'; $('#award').textContent = x?.title || ''; who.textContent = x ? x.name : 'No names yet'; fit(); if (!still) { who.classList.remove('go'); void who.offsetWidth; who.classList.add('go'); }
+  const names = seq.filter(q => q.kind === 'name'), n = seq.slice(0, at + 1).filter(q => q.kind === 'name').length; $('#pos').textContent = !x ? '' : x.kind === 'name' ? `Name ${n} of ${names.length}` : x.kind === 'award' ? 'Award' : 'Programme'; $('#own').hidden = !x || !clips[keyOf(x)]; $('#thread').style.setProperty('--q', seq.length ? (at + 1) / seq.length : 0); $('#drop').disabled = !x || !clips[keyOf(x)];
+}
+const waves = on => wave.classList.toggle('on', on && !still);
+
+// ---------------------------------------------------------------- the voice
+const script = t => /[\u0600-\u06ff]/.test(t) ? 'ar' : /[\u0d00-\u0d7f]/.test(t) ? 'ml' : /[\u0900-\u097f]/.test(t) ? 'hi' : /[\u0b80-\u0bff]/.test(t) ? 'ta' : '';
+function loadVoices() {
+  voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; const sel = O('voice'), want = mem.get('voice', ''), nat = v => /natural|neural|online|premium|enhanced/i.test(v.name), rank = v => (/^en/i.test(v.lang) ? 0 : 10) + (nat(v) ? 0 : 1); const L = new Intl.DisplayNames(['en'], { type: 'language' }), by = {};
+  [...voices].sort((a, b) => rank(a) - rank(b)).forEach(v => { let g; try { g = L.of(v.lang.replace('_', '-')); } catch { g = v.lang; } (by[g] ||= []).push(v); });
+  sel.innerHTML = Object.entries(by).map(([g, vs]) => `<optgroup label="${g}">${vs.map(v => `<option value="${v.voiceURI.replace(/"/g, '&quot;')}">${v.name.replace(/</g, '&lt;')}${nat(v) ? ', natural' : ''}</option>`).join('')}</optgroup>`).join('') || '<option value="">No voice found in this browser</option>';
+  if (voices.some(v => v.voiceURI === want)) sel.value = want; $('#novoice').hidden = voices.length > 0;
+}
+function words(x) { if (x.kind === 'program') return O('programs').checked ? 'Now presenting, ' + x.say + '.' : ''; if (x.kind === 'award') return (O('awards').checked ? x.title + '. Awarded to, ' : '') + x.say + '.'; const p = O('before').value.trim(); return (p ? p + ' ' : '') + x.say + '.'; }
+function hush() { turn++; if (clip) { clip.pause(); clip = null; } window.speechSynthesis?.cancel(); waves(false); }
+function speak(x, done) {
+  hush(); const my = turn, end = () => { if (my !== turn) return; waves(false); done?.(); }, own = clips[keyOf(x)]; if (own) { clip = new Audio(own); clip.onended = clip.onerror = end; waves(true); clip.play().catch(end); return; }
+  const text = words(x); if (!text || !voices.length) { setTimeout(end, text ? 900 : 60); return; } const u = new SpeechSynthesisUtterance(text), s = script(x.say), pick = voices.find(v => v.voiceURI === O('voice').value) || voices[0], v = s && !pick.lang.toLowerCase().startsWith(s) ? voices.find(q => q.lang.toLowerCase().startsWith(s)) || pick : pick;
+  u.voice = v; u.lang = v.lang; u.rate = +O('speed').value; u.onstart = () => { if (my === turn) waves(true); }; u.onend = u.onerror = end; setTimeout(() => { if (my === turn) speechSynthesis.speak(u); }, 40);
+}
+
+// ---------------------------------------------------------------- moving through the list
+function mode(on) { playing = on; $('#play').innerHTML = icon(on ? 'pause' : 'play', 26) + (on ? 'Pause' : 'Play'); if (on) navigator.wakeLock?.request('screen').then(l => { lock = l; }).catch(() => { }); else { lock?.release().catch(() => { }); lock = null; } }
+function go(i, aloud = true) { if (!seq.length) return; mode(false); hush(); at = Math.max(0, Math.min(seq.length - 1, i)); show(); if (aloud) speak(seq[at]); }
+function step() { if (!playing) return; show(); const x = seq[at]; speak(x, () => { if (!playing) return; if ((x.kind === 'program' && O('stop').checked) || at >= seq.length - 1) { mode(false); if (at < seq.length - 1) { at++; show(); } return; } const my = turn; setTimeout(() => { if (playing && my === turn) { at++; step(); } }, +O('gap').value * 1000); }); }
+const toggle = () => { if (playing) { mode(false); hush(); } else if (seq.length) { mode(true); step(); } };
+const again = () => { if (seq[at]) { mode(false); speak(seq[at]); } };
+
+// ---------------------------------------------------------------- your own voice, kept in this browser only
+const store = m => db ? db.transaction('clips', m).objectStore('clips') : null;
+await new Promise(ok => { try { const r = indexedDB.open('st-name-caller', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => { db = r.result; const c = store('readonly').openCursor(); c.onsuccess = () => { const q = c.result; if (q) { clips[q.key] = URL.createObjectURL(q.value); q.continue(); } else ok(); }; c.onerror = ok; }; r.onerror = r.onblocked = ok; } catch { ok(); } });
+const tally = () => { const n = Object.keys(clips).length; $('#many').textContent = n ? `${n} recorded so far.` : 'Nothing recorded yet.'; $('#wipe').disabled = !n; };
+const recKey = on => { const b = $('#rec'); b.classList.toggle('on', on); b.innerHTML = icon(on ? 'square' : 'mic', 22) + (on ? 'Stop' : 'Record'); };
+async function record() {
+  if (rec) { rec.stop(); return; } const x = seq[at]; if (!x) return; mode(false); hush(); $('#nomic').hidden = true; let s; try { s = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { $('#nomic').hidden = false; $('#nomic').scrollIntoView({ block: 'center' }); return; }
+  const bits = []; rec = new MediaRecorder(s); rec.ondataavailable = e => { if (e.data.size) bits.push(e.data); }; rec.onstop = () => { s.getTracks().forEach(t => t.stop()); const b = new Blob(bits, { type: rec.mimeType || 'audio/webm' }), k = keyOf(x); rec = null; recKey(false); waves(false); if (clips[k]) URL.revokeObjectURL(clips[k]); clips[k] = URL.createObjectURL(b); store('readwrite')?.put(b, k); show(); tally(); }; rec.start(); recKey(true); waves(true);
+}
+
+// ---------------------------------------------------------------- wiring
+wave.innerHTML = Array.from({ length: 25 }, (_, i) => `<b style="--a:${(.1 + .5 * Math.abs(Math.sin(i * 1.7))).toFixed(2)};--m:${(.45 + .55 * Math.abs(Math.cos(i * 2.3))).toFixed(2)};--t:${(.32 + .3 * Math.abs(Math.sin(i * 3.1))).toFixed(2)}s"></b>`).join('');
+const load = (t, keep) => { seq = parse(t); at = keep ? Math.min(at, Math.max(0, seq.length - 1)) : 0; const n = seq.filter(x => x.kind === 'name').length; $('#sum').textContent = `${n} ${n === 1 ? 'name' : 'names'}, ${seq.filter(x => x.kind === 'award').length} awards, ${seq.filter(x => x.kind === 'program').length} programmes`; show(); };
+let wait = 0; list.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { mode(false); hush(); mem.set('list', list.value); load(list.value, true); }, 350); });
+$('#play').onclick = toggle; $('#next').onclick = () => go(at + 1); $('#back').onclick = () => go(at - 1); $('#again').onclick = again; $('#rec').onclick = record; $('#edit').onclick = () => { $('#setup').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
+$('#sample').onclick = () => { if (list.value.trim() && list.value !== SAMPLE && !confirm('Replace your list with the example?')) return; list.value = SAMPLE; list.dispatchEvent(new Event('input')); };
+$('#file').onchange = async e => { const f = e.target.files[0]; if (!f) return; let t = await f.text(); if (/\.csv$/i.test(f.name)) t = t.split(/\r?\n/).map(r => (r.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).slice(0, 2).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"').trim()).filter(Boolean).join(' | ')).join('\n'); list.value = t.trim(); list.dispatchEvent(new Event('input')); e.target.value = ''; };
+$('#jump').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(), box = $('#found'); box.innerHTML = ''; if (!q) return; seq.map((x, i) => [x, i]).filter(([x]) => x.name.toLowerCase().includes(q)).slice(0, 12).forEach(([x, i]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x.name; const s = document.createElement('small'); s.textContent = x.kind === 'award' ? x.title : x.prog; b.append(s); b.onclick = () => { go(i, false); e.target.value = ''; box.innerHTML = ''; nc.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }; box.append(b); }); if (!box.children.length) box.textContent = 'Nobody by that name on the list.'; });
+$('#drop').onclick = () => { const k = keyOf(seq[at]); if (!clips[k]) return; URL.revokeObjectURL(clips[k]); delete clips[k]; store('readwrite')?.delete(k); show(); tally(); }; $('#wipe').onclick = () => { if (!confirm('Delete every recording on this device?')) return; Object.values(clips).forEach(u => URL.revokeObjectURL(u)); clips = {}; store('readwrite')?.clear(); show(); tally(); };
+const labels = () => { $('#sv').textContent = (+O('speed').value).toFixed(2) + '×'; $('#gv').textContent = (+O('gap').value).toFixed(1) + ' s'; }; opt.addEventListener('input', () => { labels(); mem.set('voice', O('voice').value); mem.set('opt', { speed: O('speed').value, gap: O('gap').value, before: O('before').value, programs: O('programs').checked, awards: O('awards').checked, stop: O('stop').checked }); }); opt.addEventListener('submit', e => e.preventDefault());
+$('#test').onclick = () => { mode(false); speak({ kind: 'name', say: seq.find(x => x.kind === 'name')?.say || 'Aisha Rahman' }); };
+const full = $('#full'); if (!nc.requestFullscreen) full.hidden = true; full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : nc.requestFullscreen(); document.addEventListener('fullscreenchange', () => { full.innerHTML = icon(document.fullscreenElement ? 'x' : 'maximize', 22) + (document.fullscreenElement ? 'Exit' : 'Full screen'); setTimeout(fit, 80); });
+addEventListener('keydown', e => { if (e.target.closest('input, textarea, select, button, a') && !document.fullscreenElement || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey) return; const f = { ArrowRight: () => go(at + 1), ArrowLeft: () => go(at - 1), ' ': toggle, r: again, f: () => full.click() }[e.key.length > 1 || e.key === ' ' ? e.key : e.key.toLowerCase()]; if (f) { e.preventDefault(); f(); } });
+addEventListener('resize', fit); addEventListener('pagehide', hush);
+
+const o = mem.get('opt', null); if (o) { ['speed', 'gap', 'before'].forEach(k => { O(k).value = o[k]; }); ['programs', 'awards', 'stop'].forEach(k => { O(k).checked = o[k]; }); }
+labels(); loadVoices(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices; recKey(false); mode(false); tally(); list.value = mem.get('list', SAMPLE); load(list.value); document.fonts.ready.then(fit);
+</script>
+</body>
+</html>

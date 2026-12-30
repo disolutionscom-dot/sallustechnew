@@ -167,6 +167,7 @@
   .cat-tab.active{background:var(--ink);color:#fff;}
 
   .tools-section{padding:14px 0 60px;}
+  @media(max-width:1224px){.hero.wrap,.tools-section.wrap{padding-left:22px;padding-right:22px;}}
   .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .tool-card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -1344,5 +1345,6 @@ function downloadResult(){
 /* keyboard: Esc returns to tools */
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#viewTool').classList.contains('active')) goHome(); });
 </script>
+<script src="../../assets/js/back.js"></script>
 </body>
 </html>

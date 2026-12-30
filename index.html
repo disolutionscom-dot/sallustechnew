@@ -1,532 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SallusTech — Free browser tools, custom builds & on-demand apps</title>
-<meta name="description" content="Free private browser tools plus custom web, app, SaaS and on-demand builds. Built by Salsabeel in Ajman UAE." />
-<meta name="theme-color" content="#000000" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png" />
-<link rel="canonical" href="https://sallustech.store/" />
-<meta property="og:title" content="SallusTech — Free browser tools, custom builds & on-demand apps" />
-<meta property="og:description" content="Free private browser tools plus custom web, app, SaaS and on-demand builds. Built by Salsabeel in Ajman UAE." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://sallustech.store/" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SallusTech: free browser tools, apps to order and a game</title>
+<meta name="description" content="Free PDF, image, email and office tools that run in your browser, apps set up for your business, and VANDI, a driving game on the real roads of Kannur. Built by Salsabeel in Ajman, UAE.">
+<link rel="canonical" href="https://www.sallustech.store/">
+<meta name="theme-color" content="#0b1550">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SallusTech">
+<meta property="og:title" content="SallusTech: free browser tools, apps to order and a game">
+<meta property="og:description" content="Free PDF, image, email and office tools that run in your browser, apps set up for your business, and VANDI, a driving game on the real roads of Kannur. Built by Salsabeel in Ajman, UAE.">
+<meta property="og:url" content="https://www.sallustech.store/">
+<meta property="og:image" content="https://www.sallustech.store/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<script>(()=>{const r=document.documentElement;let t;try{t=localStorage.getItem('st-theme')}catch{}if(!r.dataset.theme)r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script>
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/demos.css">
+<link rel="modulepreload" href="assets/js/site.js"><link rel="modulepreload" href="assets/js/catalog.js"><link rel="modulepreload" href="assets/js/icons.js"><link rel="modulepreload" href="assets/js/demos.js">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2989173811138340" crossorigin="anonymous"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/main.css" />
-<style>
-/* ===== VIDEO HERO ===== */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0}
-.hero__video-wrap{position:absolute;inset:0;z-index:0}
-.hero__video-wrap video{width:100%;height:100%;object-fit:cover;opacity:.28}
-.hero__canvas{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero__overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(135deg,rgba(0,0,0,.75) 0%,rgba(4,16,31,.6) 50%,rgba(0,0,0,.4) 100%)}
-.hero__in{position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:140px 24px 100px;width:100%}
-.hero__grid{display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center}
-.hero__label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:10px;margin-bottom:20px}
-.hero__label::before{content:"";width:24px;height:2px;background:var(--gold-grad);border-radius:2px;box-shadow:0 0 8px rgba(96,165,250,.8)}
-.hero h1{font-size:clamp(46px,6.5vw,78px);letter-spacing:-.045em;line-height:1.02;color:#fff;margin-bottom:24px}
-.hero h1 .hi{display:block;color:rgba(255,255,255,.55);font-size:.6em;font-weight:400;letter-spacing:-.02em;margin-bottom:8px}
-.hero h1 .hl{background:linear-gradient(110deg,#93C5FD 10%,#60A5FA 45%,#3B82F6 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:19px;color:rgba(255,255,255,.72);max-width:52ch;line-height:1.7;margin-bottom:36px}
-.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero__trust{display:flex;gap:22px;margin-top:36px;flex-wrap:wrap}
-.hero__trust span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-family:"JetBrains Mono",monospace;color:rgba(255,255,255,.55)}
-.hero__trust span svg{width:15px;height:15px;color:var(--gold)}
-
-/* profile card in hero */
-.hero__card{background:rgba(14,16,21,.65);border:1px solid rgba(96,165,250,.22);border-radius:28px;padding:34px 28px;backdrop-filter:blur(18px) saturate(120%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(96,165,250,.1)}
-.hero__card:hover{border-color:rgba(96,165,250,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.9),var(--glow)}
-.hc__photo{width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:20px;border:2px solid rgba(96,165,250,.25);box-shadow:0 20px 50px -16px rgba(59,130,246,.4);transition:transform .4s var(--e)}
-.hero__card:hover .hc__photo{transform:scale(1.02)}
-.hc__photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.hc__name{font-size:20px;font-weight:700;color:#fff;margin-bottom:3px}
-.hc__role{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
-.hc__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.hc__stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 8px;text-align:center}
-.hc__stat .v{font-size:22px;font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
-.hc__stat .l{font-size:10.5px;font-family:"JetBrains Mono",monospace;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.07em}
-.hc__socials{display:flex;gap:8px}
-.hc__soc{flex:1;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;transition:transform .22s var(--e),border-color .22s,background .22s}
-.hc__soc:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(96,165,250,.12)}
-.hc__soc svg{width:18px;height:18px}
-.hc__soc.yt:hover{border-color:#FF0000;background:rgba(255,0,0,.12)}
-.hc__soc.ig:hover{border-color:#E1306C;background:rgba(225,48,108,.12)}
-.hc__soc.fb:hover{border-color:#1877F2;background:rgba(24,119,242,.12)}
-.hc__soc.wa:hover{border-color:#25D366;background:rgba(37,211,102,.12)}
-
-/* trust strip */
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);padding:26px 0}
-.trust__in{display:flex;align-items:center;justify-content:center;gap:16px 36px;flex-wrap:wrap}
-.trust__i{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;color:var(--ink-2)}
-.trust__i svg{width:18px;height:18px;color:var(--gold)}
-
-/* tools teaser */
-.tcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden;transition:box-shadow .3s,border-color .25s,transform .3s var(--e);display:flex;flex-direction:column}
-.tcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold-grad);transform:scaleY(0);transform-origin:top;transition:transform .3s var(--e)}
-.tcard:hover{box-shadow:var(--sh-3),var(--glow);border-color:rgba(96,165,250,.35);transform:translateY(-5px)}
-.tcard:hover::before{transform:scaleY(1)}
-.tcard__ic{width:52px;height:52px;border-radius:15px;background:var(--gold-grad);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px -10px rgba(59,130,246,.6);margin-bottom:14px;transition:transform .3s var(--spring)}
-.tcard:hover .tcard__ic{transform:scale(1.08) rotate(-6deg)}
-.tcard__ic svg{width:25px;height:25px;color:#04101F}
-.pill-free{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);padding:4px 9px;border-radius:8px}
-.tcard h3{font-size:19px;margin:10px 0 7px;color:var(--ink)}
-.tcard p{font-size:14px;color:var(--muted);flex:1}
-.tcard .req{margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;color:var(--gold);transition:gap .2s}
-.tcard .req svg{width:14px;height:14px;transition:transform .2s}
-.tcard:hover .req{gap:11px}.tcard:hover .req svg{transform:translateX(3px)}
-
-/* promo split */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.promo{border-radius:28px;padding:40px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;min-height:280px}
-.promo.svc{background:linear-gradient(150deg,var(--surface-2),var(--bg-2))}
-.promo.apps{background:linear-gradient(150deg,#050B18,#0C1E3E);border-color:rgba(96,165,250,.2)}
-.promo::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-70px;right:-50px;pointer-events:none}
-.promo.svc::after{background:radial-gradient(circle,rgba(96,165,250,.14),transparent 70%)}
-.promo.apps::after{background:radial-gradient(circle,rgba(96,165,250,.22),transparent 70%)}
-.promo h3{font-size:clamp(22px,2.8vw,30px);margin:12px 0 10px;color:var(--ink);position:relative}
-.promo p{font-size:15px;color:var(--muted);margin-bottom:22px;position:relative}
-.promo .btn{position:relative;align-self:flex-start}
-
-/* faq */
-.faq{max-width:780px;margin:0 auto}
-.q{border:1px solid var(--line);border-radius:18px;margin-bottom:12px;background:var(--surface);overflow:hidden;transition:box-shadow .25s,border-color .25s}
-.q[data-open="true"]{box-shadow:var(--sh-2);border-color:rgba(96,165,250,.3)}
-.q button{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:16px;font-weight:600;color:var(--ink);font-family:"Inter",sans-serif}
-.q .ic{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--bg-3);display:grid;place-items:center;transition:transform .3s var(--e),background .25s}
-.q .ic svg{width:14px;height:14px;color:var(--gold)}
-.q[data-open="true"] .ic{transform:rotate(180deg);background:var(--gold-grad)}
-.q[data-open="true"] .ic svg{color:#04101F}
-.q .ans{max-height:0;overflow:hidden;transition:max-height .35s var(--e)}
-.q .ans p{padding:0 22px 22px;color:var(--muted);font-size:15px}
-/* stat counters */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 18px;text-align:center}
-.stat .v{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat .l{font-size:12.5px;font-family:"JetBrains Mono",monospace;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.07em}
-@media(max-width:1020px){.hero__grid{grid-template-columns:1fr;gap:40px}.hero__card{max-width:380px}.stats{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
-@media(max-width:720px){.hero h1{font-size:clamp(38px,10vw,56px)}.stats{grid-template-columns:1fr 1fr}}
-</style>
+<link rel="modulepreload" href="assets/js/home.js"><link rel="modulepreload" href="assets/vendor/anime-lite.min.js">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.sallustech.store/#org","name":"SallusTech","url":"https://www.sallustech.store/","logo":"https://www.sallustech.store/assets/img/favicon-180.png","founder":{"@type":"Person","name":"Salsabeel Kadavath Purayil"},"sameAs":["https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/","https://github.com/disolutionscom-dot","https://youtube.com/@TechTalkBySallu","https://instagram.com/techtalkbysallu"]},{"@type":"WebSite","url":"https://www.sallustech.store/","name":"SallusTech"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the tools really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, all of them. There is no paywall, no trial and no account. Ads keep the domain running."}},{"@type":"Question","name":"Do my files leave my device?","acceptedAnswer":{"@type":"Answer","text":"Not with the PDF, image, text recognition, marks, statement, signature and name tools. They work inside your browser. File Share has to deliver your file to another device, so it uses a private relay on Google Drive that deletes the file after the first download, or after 24 hours."}},{"@type":"Question","name":"What are the apps to order?","acceptedAnswer":{"@type":"Answer","text":"They are working systems I have already designed, such as a booking page or an indoor navigator. I set one up with your logo, colours and data. You order on WhatsApp or by email, and nothing is charged until we agree a fixed quote."}},{"@type":"Question","name":"Can you build something from scratch?","acceptedAnswer":{"@type":"Answer","text":"Yes: websites, mobile apps, automation, SaaS, ERP and AI workflows. Tell me the problem and I will reply with an approach, a timeline and a price."}},{"@type":"Question","name":"Does VANDI work on my phone?","acceptedAnswer":{"@type":"Answer","text":"It plays in the browser on most phones from the last few years, and it lowers the graphics by itself when a phone needs that. Hold the phone sideways for the widest view."}},{"@type":"Question","name":"Where are you based?","acceptedAnswer":{"@type":"Answer","text":"In Ajman, UAE. I work remotely with clients anywhere. WhatsApp is the fastest way to reach me."}}]}]}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="prog" id="prog"></div>
-<main id="main">
-<header class="nav" id="nav">
-  <div class="nav__in">
-    <a class="brand" href="index.html" aria-label="SallusTech home"><img src="assets/img/favicon-180.png" alt="" class="brand__ic" /><span class="brand__tx">Sallus<b>Tech</b></span></a>
-    <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a class="lk cur" href="index.html">Home</a>
-      <a class="lk" href="tools.html">Tools</a>
-      <a class="lk" href="services.html">Services</a>
-      <a class="lk" href="apps.html">Apps</a>
-      <a class="lk" href="portfolio.html">Portfolio</a>
-      <a class="lk" href="about.html">About</a>
-      <a class="lk" href="contact.html">Contact</a>
-      <a class="btn btn--gold" href="apps.html" style="min-height:42px;padding:10px 20px;font-size:14px" data-magnetic>Get an app</a>
-    </nav>
-    <button class="nav__tog" id="navTog" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="index.html" aria-current="page"><img src="assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a>
+  <nav aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="games.html">Games</a>
+    <a href="apps.html">Apps</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button class="key sm dark find" type="button" data-find aria-label="Search everything"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="key sq dark" type="button" data-theme-key aria-label="Switch theme"></button>
+  <button class="key sq menu" type="button" aria-label="Open the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+  <i class="prog"></i>
 </header>
+<dialog class="sheet" aria-label="Menu">
+  <header><a class="brand" href="index.html"><img src="assets/img/icon.svg" alt="" width="42" height="42"><span>SallusTech</span></a><button class="key sq white shut" type="button" aria-label="Close the menu"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></header>
+  <ul>
+    <li><a class="key white" href="index.html" aria-current="page">Home<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg></a></li>
+    <li><a class="key white" href="tools.html">Tools<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></a></li>
+    <li><a class="key white" href="games.html">Games<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></svg></a></li>
+    <li><a class="key white" href="apps.html">Apps<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /><rect x="14" y="2" width="8" height="8" rx="1" /></svg></a></li>
+    <li><a class="key white" href="services.html">Services<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></a></li>
+    <li><a class="key white" href="portfolio.html">Work<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></a></li>
+    <li><a class="key white" href="about.html">About<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" /><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95" /><path d="m2 15 6 6" /><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91" /></svg></a></li>
+    <li><a class="key white" href="contact.html">Contact<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></a></li>
+  </ul>
+</dialog>
 
-
-<!-- ===== VIDEO HERO ===== -->
-<section class="hero" id="top">
-  <!-- Video bg: user place hero-bg.mp4 in assets/video/ OR video streams from Pixabay URL -->
-  <div class="hero__video-wrap">
-    <video autoplay muted loop playsinline preload="none" poster="">
-      <!-- OPTION 1: Drop your downloaded hero-bg.mp4 into assets/video/ and uncomment: -->
-      <!-- <source src="assets/video/hero-bg.mp4" type="video/mp4"> -->
-      <!-- OPTION 2: Direct Pixabay stream (works in browser, may require download): -->
-     <!-- <source src="assets/video/hero-bg.mp4" type="video/mp4"> -->
-    </video>
+<main id="main">
+<section class="hero cobalt">
+  <div class="in wrap" style="width:100%">
+    <h1 class="xl">Press<br>any key.</h1>
+    <p class="lead">Each one opens something I built: free browser tools, apps for your business, and a driving game on the real roads of Kannur.</p>
+    <div class="screen" role="status" aria-live="polite"><span class="cap game"><svg class="i" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V9.2A3.7 3.7 0 0 1 6.7 5.5H14l4.3 5.8 1.7.9a1.6 1.6 0 0 1 1 1.5v2.8h-1.6"/><path d="M8.9 16.5h6.2"/><path d="M14 5.5v5.8h4.3"/><path d="M6 9h4.5v3.8H6z"/><circle cx="7" cy="17" r="1.9"/><circle cx="17.2" cy="17" r="1.9"/></svg></span><div><b>VANDI</b><p>Drive the real roads of Kannur in anything with wheels.</p></div><a class="key" href="games/vandi/" aria-label="Play now: VANDI"><span>Play now</span><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></a></div>
+    <p class="chips"><i class="k-tool"></i>Free tools &ensp; <i class="k-game"></i>A game &ensp; <i class="k-app"></i>Made to order &ensp; <i class="k-talk"></i>Reach me</p>
   </div>
-  <canvas class="hero__canvas" id="heroCanvas"></canvas>
-  <div class="hero__overlay"></div>
-  <div class="hero__in">
-    <div class="hero__grid">
-      <div>
-        <div class="hero__label rv">SallusTech · Built by Salsabeel</div>
-        <h1 class="rv-blur">
-          <span class="hi">Free tools. Custom builds.</span>
-          Powering your <span class="hl">digital work</span>
-        </h1>
-        <p class="lead rv">A workbench of private browser tools — plus custom web, app, SaaS and automation projects. Your files never leave your device.</p>
-        <div class="hero__cta rv">
-          <a class="btn btn--gold" href="tools.html" data-magnetic>Browse free tools
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="apps.html">Get an app</a>
-        </div>
-        <div class="hero__trust rv">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 4 9 8 10 4-1 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Private by design</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 11 15.5 16 9"/></svg>100% free tools</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg>No sign-up ever</span>
-        </div>
-      </div>
-      <!-- PROFILE CARD -->
-      <div class="hero__card rv-r float-y">
-        <div class="hc__photo"><img src="data:image/webp;base64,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" alt="Salsabeel Kadavath Purayil — Sallu" /></div>
-        <div class="hc__name">Salsabeel Kadavath Purayil</div>
-        <div class="hc__role">IT & E-Learning Specialist · UAE</div>
-        <div class="hc__stats">
-          <div class="hc__stat"><div class="v" data-count="10" data-suffix="+">0</div><div class="l">yrs</div></div>
-          <div class="hc__stat"><div class="v" data-count="7">7</div><div class="l">tools</div></div>
-          <div class="hc__stat"><div class="v" data-count="25" data-suffix="+">0</div><div class="l">builds</div></div>
-        </div>
-        <div class="hc__socials">
-          <a class="hc__soc yt" href="https://youtube.com/@TechTalkBySallu" target="_blank" rel="noopener" aria-label="YouTube — TechTalk by Sallu" title="YouTube · TechTalk by Sallu">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8.001s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.6 5 12 5 12 5s-4.6 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.5 2 11v1.5c0 1.5.2 3 .2 3s.2 1.4.8 2c.8.8 1.8.8 2.3.8C6.8 18.4 12 18.4 12 18.4s4.6 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2S22 13 22 11.5V10c0-1.5-.2-2-.2-2zM9.8 14.7V9.3l5.4 2.7-5.4 2.7z"/></svg></a>
-          <a class="hc__soc ig" href="https://instagram.com/techtalkybysal" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram · TechTalk by Sallu">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a class="hc__soc fb" href="https://facebook.com/techtalkybysal" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook · TechTalk by Sallu">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a class="hc__soc wa" href="https://wa.me/971554487621" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="board wait"><canvas aria-hidden="true"></canvas><nav class="plain" aria-label="Every key"></nav></div>
 </section>
+<noscript><style>.hero .board, .bar [data-theme-key], .bar .find, .bar .menu { display: none; } .hero { min-height: 0; } .bare { display: grid; gap: 14px; font-size: 19px; } .bare a { font-weight: 700; color: var(--link); }</style><ul class="wrap band bare"><li><a href="tools/pdf-studio/">PDF Studio</a>: Merge, split, sign, compress and convert PDFs.</li><li><a href="tools/image-studio/">Image Studio</a>: Remove a background, then resize, crop or convert the photo.</li><li><a href="tools/pdf-ocr/">PDF OCR Reader</a>: Turn scans and photos into text you can copy.</li><li><a href="tools/name-caller/">Name Caller</a>: Reads your list of names aloud at graduations and award nights.</li><li><a href="tools/account-statement/">Account Statement</a>: List invoices and payments and get a running balance to print.</li><li><a href="tools/signature-maker/">Signature Maker</a>: Build an email signature and copy it into Gmail or Outlook.</li><li><a href="tools/email-crafter/">MailCraft Studio</a>: Drag blocks into a newsletter, then paste it into Gmail.</li><li><a href="tools/file-share/">File Share</a>: Send a file to any device with a six-character code.</li><li><a href="tools/grade-converter/">Grade Converter</a>: Paste marks from Moodle or Excel and get letter grades and a report.</li><li><a href="games/vandi/">VANDI</a>: Drive the real roads of Kannur in anything with wheels.</li></ul></noscript>
 
-<div class="trust">
-  <div class="wrap trust__in">
-    <span class="trust__i rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 4 9 8 10 4-1 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Private by design</span>
-    <span class="trust__i rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 11 15.5 16 9"/></svg>100% free tools</span>
-    <span class="trust__i rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/></svg>No sign-up</span>
-    <span class="trust__i rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>Built by an engineer</span>
-  </div>
-</div>
-
-<section class="section">
+<section class="band" id="tools">
   <div class="wrap">
-    <div class="stats" data-stagger="80">
-      <div class="stat rv-sc"><div class="v" data-count="7">0</div><div class="l">Free tools</div></div>
-      <div class="stat rv-sc"><div class="v" data-count="10" data-suffix="+">0</div><div class="l">Years experience</div></div>
-      <div class="stat rv-sc"><div class="v" data-count="25" data-suffix="+">0</div><div class="l">Systems shipped</div></div>
-      <div class="stat rv-sc"><div class="v" data-count="100" data-suffix="%">0</div><div class="l">Local & private</div></div>
-    </div>
+    <div class="split"><h2 class="wide"><span data-count="tools" data-cap>Nine</span> free tools. Nothing to install.</h2><p class="lead soft">Open one and start. There is no account to make and no trial to run out.</p></div>
+    <div class="tiles" data-tools></div>
+    <p class="fact"><svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg><span>Your files stay with you. These tools do their work inside your browser, on your own device. File Share is the one exception: to reach the other device, your file passes through a private relay that deletes it after the first download, or after 24 hours.</span></p>
   </div>
 </section>
 
-<section class="section" style="padding-top:20px;border-top:1px solid var(--line)">
+<section class="film" id="game">
+  <div class="reel" aria-hidden="true">
+    <div class="shots" data-more='["assets/img/vandi/bus.webp","assets/img/vandi/bullet.webp","assets/img/vandi/monsoon.webp","assets/img/vandi/theyyam.webp"]'><picture><source media="(max-width:700px) and (orientation:portrait)" srcset="assets/img/vandi/poster-tall.webp"><img src="assets/img/vandi/poster.webp" alt="" loading="lazy" style="opacity:1;animation:none"></picture></div>
+    <video muted loop playsinline preload="none" data-wide="assets/video/vandi-trailer.mp4" data-tall="assets/video/vandi-trailer-tall.mp4"></video>
+  </div>
+  <div class="in wrap">
+    <h2 class="vandi" lang="ml" aria-label="VANDI">വണ്ടി</h2>
+    <div><span class="plate">KL 13 VANDI</span></div>
+    <div class="about"><p class="lead">An open-world driving game set in Kannur, Kerala. The roads, the coast and all 24 bus stops to Azhikkal follow the real map. Take an auto, a bus or a Bullet, and go.</p>
+      <div class="keys"><a class="key play" href="games/vandi/"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>Play VANDI</a><a class="key cream" href="games.html">See inside the game</a></div></div>
+  </div>
+</section>
+
+<section class="band night">
   <div class="wrap">
-    <div class="sh rv"><span class="eyebrow">The workbench</span><h2>Popular free tools</h2><p>Each runs locally in your browser — no account, no install, no cost.</p></div>
-    <div class="grid" data-stagger="70" id="toolTeaser"></div>
-    <div style="text-align:center;margin-top:42px" class="rv"><a class="btn btn--primary" href="tools.html" data-magnetic>See all 7 tools
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="split"><h2 class="wide">Need one for your business?</h2><p class="lead" style="color:#c3cdff">These are ready to set up with your logo and your data. Tell me which one you need and I will reply with a fixed quote, usually within a day.</p></div>
+    <div class="rows" data-apps></div>
+    <div class="keys" style="margin-top:44px"><a class="key aqua" href="apps.html">See what each one includes</a><a class="key wa" href="https://wa.me/971554487621?text=Hi%20Sallu!%20I'd%20like%20to%20ask%20about%20an%20app%20for%20my%20business." target="_blank" rel="noopener"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>Ask on WhatsApp</a></div>
   </div>
 </section>
 
-<div class="ad-inline">
+<section class="band">
+  <div class="wrap">
+    <p class="say">I also build websites, mobile apps, automations, SaaS and ERP systems, AI workflows and dashboards, and I look after the domain, hosting and email behind them.</p>
+    <div class="keys" style="margin-top:44px"><a class="key blue" href="services.html">See services</a><a class="key ghost" href="portfolio.html">See the work</a></div>
+  </div>
+</section>
+
+<div class="ad">
   <ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-fo-22+f-cw+to" data-ad-client="ca-pub-2989173811138340" data-ad-slot="4182363133"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
-
-<section class="section">
+<section class="band sun">
   <div class="wrap">
-    <div class="split">
-      <div class="promo svc rv-l" data-tilt>
-        <div>
-          <span class="eyebrow">Services</span>
-          <h3>Need something custom built?</h3>
-          <p>Web, mobile, automation, SaaS, ERP, hosting and campaigns — end to end.</p>
-        </div>
-        <a class="btn btn--gold" href="services.html" data-magnetic>Explore services
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="promo apps rv-r" data-tilt>
-        <div>
-          <span class="eyebrow">On-demand apps</span>
-          <h3>Ready-made apps, delivered fast</h3>
-          <p>Catalog Maker, HR Onboarding, Student Onboarding and more — order today.</p>
-        </div>
-        <a class="btn btn--gold" href="apps.html" data-magnetic>Browse apps
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <h2 class="mal" lang="ml">ടെക്, മലയാളത്തിൽ.</h2>
+    <div class="split" style="margin:0;align-items:center"><p class="lead">On Tech Talk by Sallu I explain AI and everyday tech in short videos, in Malayalam first and in English too.</p>
+    <div class="keys"><a class="key dark" href="https://youtube.com/@TechTalkBySallu" target="_blank" rel="noopener"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.800 8s-.2-1.400-.8-2c-.8-.8-1.600-.8-2-.9C16.600 5 12 5 12 5s-4.600 0-7 .1c-.4.1-1.200.1-2 .9-.6.6-.8 2-.8 2S2 9.500 2 11v1.500c0 1.500.2 3 .2 3s.2 1.400.8 2c.8.8 1.800.8 2.300.8 1.500.1 6.700.1 6.700.1s4.600 0 7-.2c.4-.1 1.200-.1 2-.9.6-.6.8-2 .8-2S22 13 22 11.500V10c0-1.500-.2-2-.2-2zM9.800 14.700V9.300l5.400 2.700z"/></svg>YouTube</a><a class="key white" href="https://instagram.com/techtalkbysallu" target="_blank" rel="noopener"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1.100" fill="currentColor" stroke="none"/></svg>Instagram</a></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap me">
+    <div class="photo up"><img src="assets/img/sallu.webp" alt="Salsabeel Kadavath Purayil" width="600" height="750" loading="lazy"></div>
+    <div>
+      <h2 class="wide">I'm Salsabeel. Call me Sallu.</h2>
+      <p class="lead">I have spent more than a decade in IT and e-learning. I kept watching people lose hours to small, fiddly jobs that software should do, so I started building the software.</p>
+      <p class="lead soft">SallusTech is where it all lives: the tools I give away, the systems I build for others, and now a game.</p>
+      <div class="keys"><a class="key blue" href="about.html">More about me</a><a class="key ghost" href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></div>
     </div>
   </div>
 </section>
 
-<section class="section" style="background:var(--bg-2)">
-  <div class="wrap">
-    <div class="sh rv"><span class="eyebrow">F.A.Q</span><h2>Questions & answers</h2></div>
-    <div class="faq" id="faq"></div>
+<section class="band tint">
+  <div class="wrap"><div class="split"><h2 class="wide">Good questions.</h2></div>
+    <div class="qa">
+      <details name="qa"><summary>Are the tools really free?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Yes, all of them. There is no paywall, no trial and no account. Ads keep the domain running.</p></details>
+      <details name="qa"><summary>Do my files leave my device?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Not with the PDF, image, text recognition, marks, statement, signature and name tools. They work inside your browser. File Share has to deliver your file to another device, so it uses a private relay on Google Drive that deletes the file after the first download, or after 24 hours.</p></details>
+      <details name="qa"><summary>What are the apps to order?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>They are working systems I have already designed, such as a booking page or an indoor navigator. I set one up with your logo, colours and data. You order on WhatsApp or by email, and nothing is charged until we agree a fixed quote.</p></details>
+      <details name="qa"><summary>Can you build something from scratch?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>Yes: websites, mobile apps, automation, SaaS, ERP and AI workflows. Tell me the problem and I will reply with an approach, a timeline and a price.</p></details>
+      <details name="qa"><summary>Does VANDI work on my phone?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>It plays in the browser on most phones from the last few years, and it lowers the graphics by itself when a phone needs that. Hold the phone sideways for the widest view.</p></details>
+      <details name="qa"><summary>Where are you based?<svg class="i" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>In Ajman, UAE. I work remotely with clients anywhere. WhatsApp is the fastest way to reach me.</p></details>
+    </div>
   </div>
 </section>
 
-<div class="ad-inline">
-  <ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-2989173811138340" data-ad-slot="2610556316"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
+<section class="band cobalt">
+  <div class="wrap"><div class="split"><h2 class="wide">Tell me what you need.</h2><p class="lead">One sentence is enough to start. I usually reply within a day.</p></div>
+    <div class="keys"><a class="key wa" href="https://wa.me/971554487621?text=Hi%20Sallu!" target="_blank" rel="noopener"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.650-4.800A9 9 0 1 1 8 19.500z"/><path d="M9 9.300c0 3 2.700 5.700 5.700 5.700.8 0 1.300-.7 1.300-1.400l-1.900-1-1 .9a5 5 0 0 1-2.300-2.300l.9-1-.9-1.900C9.900 8.300 9 8.700 9 9.300z" fill="currentColor" stroke="none"/></svg>WhatsApp +971 55 448 7621</a><a class="key white" href="mailto:disolutions.com@gmail.com"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>disolutions.com@gmail.com</a></div></div>
+</section>
+</main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="index.html"><img src="assets/img/favicon-180.png" alt="" class="brand__ic" /><span class="brand__tx">Sallus<b>Tech</b></span></a>
-        <p class="foot__about">Free, private browser tools — and custom builds for businesses. Made by Salsabeel in Ajman, UAE.</p>
-      </div>
-      <div>
-        <h4>Tools</h4>
-        <a class="fl" href="tools/pdf-studio/">PDF Studio</a>
-        <a class="fl" href="tools/pdf-ocr/">PDF OCR Reader</a>
-        <a class="fl" href="tools/image-studio/">Image Studio</a>
-        <a class="fl" href="tools/file-share/">File Share</a>
-        <a class="fl" href="tools.html">All tools →</a>
-      </div>
-      <div>
-        <h4>SallusTech</h4>
-        <a class="fl" href="services.html">Services</a>
-        <a class="fl" href="apps.html">On-Demand Apps</a>
-        <a class="fl" href="portfolio.html">Portfolio</a>
-        <a class="fl" href="about.html">About</a>
-        <a class="fl" href="contact.html">Contact</a>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <a class="fl" href="mailto:disolutions.com@gmail.com">Email</a>
-        <a class="fl" href="https://wa.me/971554487621" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="fl" href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="fl" href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener">GitHub</a>
-        <a class="fl" href="https://sites.google.com/view/salsabeelkadavath/home-ai?authuser=0" target="_blank" rel="noopener">Portfolio (Google)</a>
-      </div>
+    <div class="spell" aria-hidden="true"></div>
+    <div class="cols">
+      <div><h3>SallusTech</h3><p style="color:#c3cdff;max-width:24em">Free browser tools, apps made to order, and a game. Built by Salsabeel in Ajman, UAE.</p></div>
+      <div><h3>Use</h3><a href="tools.html">Free tools</a><a href="games.html">VANDI, the game</a><a href="apps.html">Apps to order</a><a href="services.html">Services</a></div>
+      <div><h3>Know</h3><a href="portfolio.html">Work</a><a href="about.html">About Sallu</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+      <div><h3>Reach</h3><a href="https://wa.me/971554487621" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:disolutions.com@gmail.com">Email</a><a href="https://www.linkedin.com/in/salsabeel-kadavath-purayil-5968b6b8/" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com/@TechTalkBySallu" target="_blank" rel="noopener">YouTube</a><a href="https://instagram.com/techtalkbysallu" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/disolutionscom-dot" target="_blank" rel="noopener">GitHub</a></div>
     </div>
-    <div class="foot__bar">
-      <span>© <span data-year>2026</span> SallusTech. Built by Salsabeel.</span>
-      <span class="foot__badge"><span class="d"></span> sallustech.store · Ajman, UAE</span>
-    </div>
+    <div class="last"><span>© <span data-year>2026</span> SallusTech</span><span>Animation by Anime.js, three.js and Lenis. <a href="assets/vendor/LICENSES.txt" style="display:inline;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px">Open-source credits</a></span></div>
   </div>
 </footer>
-
-</main><script src="assets/js/main.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-<script>
-window.SALLUS=window.SALLUS||{};
-SALLUS.pageInit=function(){
-  var C=window.SALLUS_CFG,svg=SALLUS.svg;
-
-  /* ===== ADVANCED PARTICLE MESH — cursor-reactive, glow nodes, overlay ===== */
-  (function(){
-    var canvas=document.getElementById('heroCanvas'),ctx=canvas.getContext('2d');
-    if(!ctx) return;
-    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if(reduce){ canvas.style.display='none'; return; }
-
-    var W,H,pts=[],mouse={x:-9999,y:-9999,active:false};
-    var CONNECT_DIST=160,MOUSE_DIST=180,MOUSE_REPEL=260,COUNT_BASE=120;
-
-    function resize(){
-      W=canvas.width=window.innerWidth;
-      H=canvas.height=(document.querySelector('.hero')||document.body).offsetHeight;
-      if(!pts.length) init();
-    }
-
-    function init(){
-      pts=[];
-      var n=Math.max(COUNT_BASE, Math.floor(W*H/9000));
-      for(var i=0;i<n;i++) pts.push(mkPt());
-    }
-
-    function mkPt(){
-      return {
-        x:Math.random()*W, y:Math.random()*H,
-        ox:0, oy:0,  /* origin for snapping back */
-        vx:(Math.random()-.5)*.45, vy:(Math.random()-.5)*.45,
-        r:Math.random()*1.8+.6,
-        pulse:Math.random()*Math.PI*2,
-        /* glow node: ~1 in 12 particles is a bright node */
-        glow: Math.random()<.085
-      };
-    }
-
-    /* track mouse/touch over the hero */
-    var hero=document.querySelector('.hero');
-    function setMouse(e){
-      var t=e.touches?e.touches[0]:e;
-      var rect=canvas.getBoundingClientRect();
-      mouse.x=t.clientX-rect.left;
-      mouse.y=t.clientY-rect.top;
-      mouse.active=true;
-    }
-    function clearMouse(){ mouse.active=false; mouse.x=-9999; mouse.y=-9999; }
-    if(hero){
-      hero.addEventListener('mousemove',setMouse,{passive:true});
-      hero.addEventListener('touchmove',setMouse,{passive:true});
-      hero.addEventListener('mouseleave',clearMouse,{passive:true});
-      hero.addEventListener('touchend',clearMouse,{passive:true});
-    }
-
-    var raf;
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      var t=performance.now()*0.001;
-
-      /* --- update positions --- */
-      for(var i=0;i<pts.length;i++){
-        var p=pts[i];
-        p.pulse+=0.018;
-
-        /* gentle base drift */
-        p.x+=p.vx; p.y+=p.vy;
-        if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;
-        if(p.y<-10)p.y=H+10; if(p.y>H+10)p.y=-10;
-
-        /* cursor interaction */
-        if(mouse.active){
-          var dx=p.x-mouse.x, dy=p.y-mouse.y;
-          var d=Math.sqrt(dx*dx+dy*dy);
-          if(d<MOUSE_REPEL && d>0){
-            /* repulsion force — stronger closer to cursor */
-            var force=(MOUSE_REPEL-d)/MOUSE_REPEL;
-            var push=force*force*3.2;
-            p.x+=dx/d*push;
-            p.y+=dy/d*push;
-            /* speed up slightly on interaction */
-            p.vx=p.vx*.96+(dx/d*0.06)*force;
-            p.vy=p.vy*.96+(dy/d*0.06)*force;
-          }
-        }
-      }
-
-      /* --- draw connections --- */
-      for(var i=0;i<pts.length;i++){
-        for(var j=i+1;j<pts.length;j++){
-          var a=pts[i],b=pts[j];
-          var dx=a.x-b.x, dy=a.y-b.y;
-          var d=Math.sqrt(dx*dx+dy*dy);
-          if(d<CONNECT_DIST){
-            /* check if near cursor → boost line brightness */
-            var mdA=(mouse.active)?Math.sqrt((a.x-mouse.x)**2+(a.y-mouse.y)**2):9999;
-            var mdB=(mouse.active)?Math.sqrt((b.x-mouse.x)**2+(b.y-mouse.y)**2):9999;
-            var nearMouse=(mdA<MOUSE_DIST||mdB<MOUSE_DIST);
-            var alpha=(1-d/CONNECT_DIST)*(nearMouse?.72:.18);
-            var width=nearMouse?1.4:.7;
-            /* gradient line */
-            var grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-            if(nearMouse){
-              grad.addColorStop(0,'rgba(96,165,250,'+alpha+')');
-              grad.addColorStop(.5,'rgba(147,197,253,'+(alpha*.9)+')');
-              grad.addColorStop(1,'rgba(59,130,246,'+alpha+')');
-            } else {
-              grad.addColorStop(0,'rgba(96,165,250,'+alpha+')');
-              grad.addColorStop(1,'rgba(59,130,246,'+(alpha*.6)+')');
-            }
-            ctx.beginPath();
-            ctx.moveTo(a.x,a.y);
-            ctx.lineTo(b.x,b.y);
-            ctx.strokeStyle=grad;
-            ctx.lineWidth=width;
-            ctx.stroke();
-          }
-        }
-      }
-
-      /* --- cursor halo: radial glow at mouse position --- */
-      if(mouse.active){
-        var halo=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,MOUSE_DIST);
-        halo.addColorStop(0,'rgba(96,165,250,.13)');
-        halo.addColorStop(.45,'rgba(59,130,246,.05)');
-        halo.addColorStop(1,'rgba(59,130,246,0)');
-        ctx.beginPath();
-        ctx.arc(mouse.x,mouse.y,MOUSE_DIST,0,Math.PI*2);
-        ctx.fillStyle=halo;
-        ctx.fill();
-        /* inner bright ring */
-        ctx.beginPath();
-        ctx.arc(mouse.x,mouse.y,6,0,Math.PI*2);
-        ctx.fillStyle='rgba(147,197,253,.55)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(mouse.x,mouse.y,2.5,0,Math.PI*2);
-        ctx.fillStyle='rgba(255,255,255,.9)';
-        ctx.fill();
-      }
-
-      /* --- draw nodes --- */
-      for(var i=0;i<pts.length;i++){
-        var p=pts[i];
-        var mdP=(mouse.active)?Math.sqrt((p.x-mouse.x)**2+(p.y-mouse.y)**2):9999;
-        var nearMouse=mdP<MOUSE_DIST;
-        var pulse=Math.sin(p.pulse)*.5+.5;
-
-        if(p.glow){
-          /* glow node: bright pulsing orb */
-          var gr=Math.max(.5,p.r*2.2+pulse*.8);
-          var gf=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,gr*5);
-          var ga=nearMouse?.9:(pulse*.35+.25);
-          gf.addColorStop(0,'rgba(147,197,253,'+ga+')');
-          gf.addColorStop(.4,'rgba(96,165,250,'+(ga*.5)+')');
-          gf.addColorStop(1,'rgba(59,130,246,0)');
-          ctx.beginPath();
-          ctx.arc(p.x,p.y,gr*5,0,Math.PI*2);
-          ctx.fillStyle=gf;
-          ctx.fill();
-          /* core */
-          ctx.beginPath();
-          ctx.arc(p.x,p.y,gr,0,Math.PI*2);
-          ctx.fillStyle='rgba(219,234,254,'+(nearMouse?.98:(pulse*.6+.3))+')';
-          ctx.fill();
-        } else {
-          /* regular node */
-          var r=p.r+(nearMouse?1.4:0)+(pulse*.2);
-          var a=nearMouse?.72:(pulse*.18+.28);
-          ctx.beginPath();
-          ctx.arc(p.x,p.y,r,0,Math.PI*2);
-          ctx.fillStyle='rgba(96,165,250,'+a+')';
-          ctx.fill();
-        }
-      }
-
-      raf=requestAnimationFrame(draw);
-    }
-
-    resize();
-    window.addEventListener('resize',function(){ resize(); init(); },{passive:true});
-    draw();
-  })();
-
-  /* ===== TOOL TEASER ===== */
-  var I={pdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2M8 17h6"/>',
-    ocr:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M8 15h6"/>',
-    image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
-    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3M20 14v3M14 17v4"/>'};
-  var teaser=[
-    {ic:'pdf',t:'PDF Studio',d:'Merge, split, compress, convert, sign and unlock PDFs.',href:'tools/pdf-studio/'},
-    {ic:'ocr',t:'PDF OCR Reader',d:'Extract text from scanned PDFs & images. On-device.',href:'tools/pdf-ocr/'},
-    {ic:'image',t:'Image Studio',d:'Remove backgrounds, compress, resize and convert.',href:'tools/image-studio/'},
-    {ic:'qr',t:'File Share',d:'Share files via QR code. No storage, fully private.',href:'tools/file-share/'}
-  ];
-  var tt=document.getElementById('toolTeaser');
-  teaser.forEach(function(t){
-    var a=document.createElement('a');a.className='tcard rv-sc';a.href=t.href;a.setAttribute('data-tilt','');
-    a.innerHTML='<div class="tcard__ic">'+svg(I[t.ic])+'</div><span class="pill-free">Free</span><h3>'+t.t+'</h3><p>'+t.d+'</p><span class="req">Open tool '+svg('<path d="M5 12h14M13 6l6 6-6 6"/>',2.2)+'</span>';
-    tt.appendChild(a);
-  });
-
-  /* ===== FAQ ===== */
-  var faqs=[
-    {q:'Are the tools really free?',a:'Yes — all seven, no paywall, trial or account. Ads keep the domain running.'},
-    {q:'Do my files leave my device?',a:'No. Every tool processes files locally in your browser. Nothing is uploaded.'},
-    {q:'What are the on-demand apps?',a:'Ready-made systems (Catalog Maker, HR Onboarding, etc.) I customise to your brand and deliver fast. Order via WhatsApp now; card checkout coming soon.'},
-    {q:'Can you build something fully custom?',a:'Yes — see the Services page. Web, mobile, automation, SaaS, ERP and more.'},
-    {q:'Where are you based?',a:'Ajman, UAE — working with clients worldwide, fully remotely. WhatsApp is fastest.'}
-  ];
-  var fc=document.getElementById('faq');
-  faqs.forEach(function(f){var d=document.createElement('div');d.className='q rv';d.setAttribute('data-open','false');
-    d.innerHTML='<button aria-expanded="false">'+f.q+'<span class="ic">'+svg('<path d="m6 9 6 6 6-6"/>',2.4)+'</span></button><div class="ans"><p>'+f.a+'</p></div>';fc.appendChild(d);});
-  fc.querySelectorAll('.q button').forEach(function(btn){btn.addEventListener('click',function(){
-    var q=btn.parentElement,open=q.getAttribute('data-open')==='true',ans=btn.nextElementSibling;
-    q.setAttribute('data-open',!open);btn.setAttribute('aria-expanded',!open);ans.style.maxHeight=open?null:ans.scrollHeight+'px';});});
-
-  /* rebind reveals for injected nodes */
-  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
-  document.querySelectorAll('.rv:not(.in),.rv-sc:not(.in),.rv-l:not(.in),.rv-r:not(.in),.rv-blur:not(.in)').forEach(function(el){io.observe(el);});
-};
-</script>
+<script type="module" src="assets/js/site.js"></script>
 </body>
 </html>

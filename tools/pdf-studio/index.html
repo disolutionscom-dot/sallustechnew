@@ -90,6 +90,7 @@
   .cat-tab.active{background:var(--ink);color:#fff;}
 
   .tools-section{padding:10px 0 56px;}
+  @media(max-width:1224px){.hero.wrap,.tools-section.wrap{padding-left:22px;padding-right:22px;}}
   .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;}
   .tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:19px;cursor:pointer;transition:.2s var(--ease);position:relative;box-shadow:var(--shadow-sm);text-align:left;display:flex;flex-direction:column;gap:12px;min-height:150px;overflow:hidden;}
   .tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2);}
@@ -549,7 +550,7 @@ async function renderPageGrid(){
       const cell=document.createElement('div');cell.className='page-cell';cell.dataset.p=n;
       cell.innerHTML=`<div class="pnum">${n}</div><div class="delmark">✕</div>`;
       cell.addEventListener('click',()=>{if(state.delSet.has(n)){state.delSet.delete(n);cell.classList.remove('del');}else{state.delSet.add(n);cell.classList.add('del');}updateOrganizeInfo();});
-      gridEl.insertBefore(cell,cell.firstChild);
+      gridEl.appendChild(cell);
       const page=await pdf.getPage(n);const vp0=page.getViewport({scale:1});const vp=page.getViewport({scale:Math.min(150/vp0.width,1)});
       const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
       await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
@@ -955,5 +956,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#viewTool').clas
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
   
+<script src="../../assets/js/back.js"></script>
 </body>
 </html>
