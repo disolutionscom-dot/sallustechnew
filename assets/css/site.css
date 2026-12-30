@@ -57,7 +57,7 @@ h3 { font-weight: 750; font-stretch: 106%; font-size: clamp(22px, 2vw, 28px); li
 /* ------------------------------------------------------------ bar */
 .bar { position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); left: 50%; width: min(1420px, calc(100% - 24px)); transform: translate(-50%, 0); height: var(--bar); display: flex; align-items: center; gap: 6px; padding: 0 9px 0 10px; border-radius: 21px; background: var(--night); color: #fff; box-shadow: 0 5px 0 #050a30; transition: transform .38s var(--out); view-transition-name: bar; }
 .bar.away { transform: translate(-50%, -110px); }
-.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-stretch: 112%; font-size: 20px; letter-spacing: -.02em; margin-right: auto; padding: 6px 8px 6px 2px; } .brand img { width: 50px; height: 50px; } .brand span { padding-top: 3px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-stretch: 112%; font-size: 20px; letter-spacing: -.02em; margin-right: auto; padding: 6px 8px 6px 2px; } .brand img { width: 50px; height: 50px; flex: none; } .brand span { padding-top: 3px; }
 .bar nav { display: none; gap: 2px; } .bar nav a { text-decoration: none; padding: 13px 13px 10px; border-radius: 12px; font-weight: 600; line-height: 1; transition: background .15s; } .bar nav a:hover { background: var(--night-2); } .bar nav a[aria-current] { background: var(--cobalt); }
 .bar .key { margin-bottom: 4px; } .bar .find { padding-inline: 14px; } .bar .find kbd { font: inherit; opacity: .6; } .bar .find span, .bar .find kbd { display: none; }
 @media (min-width: 1060px) { .bar nav { display: flex; margin-right: 10px; } .bar .menu { display: none; } } @media (min-width: 1240px) { .bar .find span, .bar .find kbd { display: inline; } }
@@ -141,7 +141,7 @@ dialog[open] { animation: rise .3s var(--out); } dialog[open]::backdrop { animat
 .foot.tiny { padding-block: 22px; } .foot.tiny .last { margin: 0; border: 0; padding-top: 0; } .foot.tiny a { color: inherit; margin-left: 18px; }
 @media (min-width: 860px) { .foot .cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 
-@media (max-width: 350px) { .bar .brand { gap: 7px; } .bar .brand img { width: 36px; height: 36px; } .bar .brand span { font-size: 17px; } .bar .key.sq { width: 42px; min-width: 42px; } .bar .find { min-width: 42px; padding-inline: 0; width: 42px; } }
+@media (max-width: 350px) { .bar .brand { gap: 7px; } .bar .brand img { width: 34px; height: 34px; } .bar .brand span { font-size: 17px; } .bar .key.sq { width: 42px; min-width: 42px; } .bar .find { min-width: 42px; padding-inline: 0; width: 42px; } }
 /* ------------------------------------------------------------ inner pages */
 .top { --c: var(--sun); --s: var(--sun-side); background: var(--cobalt); color: #fff; padding-top: calc(var(--bar) + clamp(56px, 8vw, 118px)); padding-bottom: clamp(48px, 6vw, 92px); position: relative; overflow: clip; }
 .top h1 { font-weight: 800; font-stretch: 122%; font-size: max(min(13vw, 50px), min(9.6vw, 150px)); line-height: .88; letter-spacing: -.042em; } .top .lead { margin-top: clamp(20px, 2.4vw, 34px); font-weight: 500; max-width: 31em; } .top .keys { margin-top: 30px; }
@@ -194,3 +194,5 @@ dialog[open] { animation: rise .3s var(--out); } dialog[open]::backdrop { animat
 @view-transition { navigation: auto; } ::view-transition-old(root) { animation: .16s ease-in both fade reverse; } ::view-transition-new(root) { animation: .32s var(--out) both page; } @keyframes page { from { transform: translateY(22px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .js .up { transform: none; } .js .tile.up { box-shadow: 0 var(--d) 0 var(--edge), inset 0 0 0 2px var(--edge); } .js h2.wide { font-stretch: 118%; } .reel .shots img:first-child { opacity: 1; } .say span { opacity: 1; } @view-transition { navigation: none; } }
 @media print { .bar, .foot, .ad { display: none; } }
+@media (max-width: 380px) and (min-width: 351px) { .bar .brand img { width: 44px; height: 44px; } }
+main { overflow-x: clip; }
