@@ -6,6 +6,7 @@ import { RT, at, half } from '../world/corridor.js';
 import { NAMES, TALK } from '../data/talk.js';
 import { FEMALE } from '../people/looks.js';
 import { pick } from '../people/crowd.js';
+import { neighbours, converse } from './chat.js';
 import { clamp, hyp, wrapPi, rng, TAU } from '../util.js';
 const R = rng(9091), rnd = (a, b) => a + Math.random() * (b - a), L = 1, RT_ = -1, any = l => l[Math.random() * l.length | 0];
 
@@ -127,11 +128,14 @@ export class Folk {
   *errand(p, S) { const G = this.G; p.st = 'move'; yield* this.go(p, { x: S.x, z: S.z, h: S.h + Math.PI }, 1.25, .5); const K = G.deal.keeperOf(S), tea = S.trade === 'tea' || S.trade === 'hotel'; if (K) { p.watch = K; G.voice.say(K, 'shop'); } yield* this.wait(p, 3); if (tea) { p.hold = 'tea'; yield* this.act(p, 'holdCup', rnd(4, 8)); yield* this.act(p, 'drink', 9, { once: 1 }); yield* this.act(p, 'holdCup', 4); p.hold = null; } else { yield* this.act(p, FEMALE.has(p.o) ? 'ftalkA' : 'talkA', rnd(4, 7)); p.hold = 'bag'; if (K) G.voice.say(K, 'sold'); yield* this.wait(p, 2.5); } p.er = null; p.do = ['വീട്ടിലേക്ക്', tea ? 'On the way home after a tea' : 'Going home with the shopping']; }
   // conversations between people standing or sitting together
   *talk(a, b) {
-    const V = this.G.voice, ok = () => !this.busyNow(a) && !this.busyNow(b) && !a.gone && !b.gone && hyp(a.x - b.x, a.z - b.z) < 4.5, wait = function* (t) { while (t > 0) { t -= yield; if (!ok()) return false; } return true; }; a.busy = b.busy = a.busy || 1; a.pal ||= b; b.pal ||= a; const n = this.rn = (this.rn || (Math.random() * 10 | 0)) % 10 + 1, k = Math.random();
-    const A = k < .62 ? 'r' + n + 'a' : any(['go', 'hum', 'hi']), Bk = k < .62 ? 'r' + n + 'b' : 'yes'; if (yield* wait(V.say(a, A) + .35)) { b.quiet = 0; if (yield* wait(V.say(b, Bk) + .3)) { for (const p of [a, b]) if (p.A && !p.sit && Math.random() < .7) p.A.over(this.G.voice.kind(p) === 'f' ? 'flaugh' : 'laughLow', { fade: .3 }); if (Math.random() < .5) yield* wait(V.say(a, Math.random() < .5 ? 'yes' : 'hum')); } } a.busy = b.busy = 0; if (a.pal === b && !a.brain) { } if (a.st !== 'talk') { a.pal = null; } if (b.st !== 'talk') b.pal = null;
+    const ok = () => !this.busyNow(a) && !this.busyNow(b) && !a.gone && !b.gone && !a.conv && !b.conv && !(this.G.deal.conv && a.D < 14) && hyp(a.x - b.x, a.z - b.z) < 4.5;
+    a.busy = b.busy = a.busy || 1; a.pal ||= b; b.pal ||= a; b.quiet = 0;
+    yield* converse(this.G, { a, b }, neighbours(this.G, a, b), ok, () => { a.busy = b.busy = 0; if (a.st !== 'talk') a.pal = null; if (b.st !== 'talk') b.pal = null; });
+    // a laugh at the end of it
+    if (ok()) for (const p of [a, b]) if (p.A && !p.sit && Math.random() < .5) p.A.over(this.G.voice.kind(p) === 'f' ? 'flaugh' : 'laughLow', { fade: .3 });
   }
   social(dt) {
-    const G = this.G, P = G.player, C = G.cam.position; if ((this.t -= dt) > 0 || G.state !== 'play' || G.hud.talking) return; this.t = rnd(1.1, 2.2); const N = G.crowd.list.filter(p => p.D < 34 && !p.hidden && !this.busy(p) && !(p.brain && !p.base && !p.wait) && !(p.att > 0)); if (!N.length) return; for (const p of N) if (p.D < 16) this.meet(p);
+    const G = this.G, P = G.player, C = G.cam.position; if ((this.t -= dt) > 0 || G.state !== 'play' || G.hud.talking || G.deal.conv) return; this.t = rnd(1.1, 2.2); const N = G.crowd.list.filter(p => p.D < 34 && !p.hidden && !p.conv && !this.busy(p) && !(p.brain && !p.base && !p.wait) && !(p.att > 0)); if (!N.length) return; for (const p of N) if (p.D < 16) this.meet(p);
     const speaking = [...G.voice.on.values()].filter(s => s.d < 20).length, near = N.filter(p => hyp(p.x - C.x, p.z - C.z) < 21);
     // chats that run by themselves
     if (speaking < 2 && G.time > (this.next || 0)) { let best = null, bd = 1e9; for (const a of near) for (const b of near) if (a.D <= b.D && a !== b && (a.st === 'talk' ? a.pal === b : a.st !== 'walk' && b.st !== 'walk') && a.v < .2 && b.v < .2) { const d = hyp(a.x - b.x, a.z - b.z); if (d < 3.1 && a.D + d * 2 < bd && G.time - (a.tk || -99) > 16) { bd = a.D + d * 2; best = [a, b]; } } if (best) { const [a, b] = Math.random() < .5 ? best : [best[1], best[0]]; a.tk = b.tk = G.time; this.jobs.push(this.talk(a, b)); this.next = G.time + rnd(5, 9); return; } }

@@ -59,7 +59,7 @@ export class BusLine {
       const r = yield () => { const b = this.me; if (!b) return 'off'; if (b.i !== i) return 'skip'; const d = Math.max(0, b.rem || 0); J.goal = [T[0], `${T[1]} · ${d > 1e8 ? '' : km(d)}`]; J.note = `${num(i)}/${n}`; if (!told && d < 105) { told = true; if (!G.hud.talking) J.say([[COND, `${q.ml}! ${q.ml} ഇറങ്ങാനുണ്ടോ?`, `${q.en}! Anyone for ${q.en}?`]]); } return b.st === 'stop' ? 'here' : false; };
       if (r === 'off') return; if (r === 'skip') { for (const p of ps) p.keep = false; continue; }
       b = this.me; const v = b.v; got++; G.bus.emit('bell', 1); G.hud.pop(q.ml, q.en, `Stop ${num(i)} of ${n}`); J.aim(q.ml, q.en); yield J.wait(.7); this.getDown(v, last ? 4 : R.int(3)); if (ps.length) yield J.getIn(ps, v); v.pax = []; J.peds = J.peds.filter(p => !p.in); yield J.wait(last ? 2.6 : 1.5); if (!this.me) return;
-      if (this.me.want || last) { if (last) { G.hud.ticket('കണ്ണൂർ – അഴീക്കൽ', `Arrived at ${q.en}`, [['സ്റ്റോപ്പ് · Stops seen', `${Math.min(got, n)} / ${n}`], ['ദൂരം · Distance', (RT.L / 1000).toFixed(1) + ' km']], null); G.bus.emit('win'); } J.stop(); return; }
+      if (this.me.want || last) { if (last) { G.hud.ticket('കണ്ണൂർ – അഴീക്കൽ', `Arrived at ${q.en}`, [['സ്റ്റോപ്പ് · Stops seen', `${Math.min(got, n)} / ${n}`], ['ദൂരം · Distance', (RT.L / 1000).toFixed(1) + ' km']], null); G.bus.emit('win'); G.bus.emit('break'); } J.stop(); return; }
       if (this.me.i === i && this.me.st === 'stop') { G.bus.emit('bell', 2); this.go(this.me); }
     }
   }
@@ -97,7 +97,7 @@ export class BusLine {
         J.tgt = null; G.gps.job = null; if (r === 'miss') { missed++; for (const p of ps) { p.keep = false; p.st = 'angry'; } G.bus.emit('toast', `${q.ml} വിട്ടുപോയി!`, `You drove past ${q.en}`); continue; }
         G.bus.emit('bell', 1); G.hud.pop(q.ml, q.en, `Stop ${dir > 0 ? i + 1 : n - i} of ${n}`); J.aim('ആളിറങ്ങട്ടെ, കേറട്ടെ...', 'Passengers getting on and off'); const off = last ? Math.min(on, 5) : Math.min(on, R.int(4)); this.getDown(v, Math.min(off, 4)); on = last ? 0 : on - off; if (ps.length) { yield J.getIn(ps, v); on += ps.length; } else yield J.wait(1.6); v.pax = []; const f = (last ? 40 : 0) + ps.length * 12 + off * 4 + (t < leg / 6.5 + 16 ? 10 : 0); sum += f; served++; m.n = sum; G.save.stats.stops = (G.save.stats.stops || 0) + 1; G.bus.emit('bell', 2); if (!last && !G.hud.talking) J.say([[COND, 'പോട്ടെ... റൈറ്റ്!', 'Right... go!']]);
       }
-      total += sum; G.pay(sum + 60); G.hud.ticket('അഴീക്കൽ ബസ് സർവീസ്', `Arrived at ${D.en}`, [['ടിക്കറ്റ് · Tickets', '₹' + sum], ['ബത്ത · Allowance', '₹60'], ['സ്റ്റോപ്പ് · Stops', `${served}${missed ? ` · ${missed} missed` : ''}`]], sum + 60); G.bus.emit('win'); G.store(); dir = -dir; i = dir > 0 ? 1 : n - 2; J.aim('തിരിച്ചു പോകാം', 'Turn the bus round for the trip back'); yield J.wait(4.5);
+      total += sum; G.pay(sum + 60); G.bus.emit('break'); G.hud.ticket('അഴീക്കൽ ബസ് സർവീസ്', `Arrived at ${D.en}`, [['ടിക്കറ്റ് · Tickets', '₹' + sum], ['ബത്ത · Allowance', '₹60'], ['സ്റ്റോപ്പ് · Stops', `${served}${missed ? ` · ${missed} missed` : ''}`]], sum + 60); G.bus.emit('win'); G.bus.emit('break'); G.store(); dir = -dir; i = dir > 0 ? 1 : n - 2; J.aim('തിരിച്ചു പോകാം', 'Turn the bus round for the trip back'); yield J.wait(4.5);
     }
   }
   // start work at the wheel of a bus that is on the route already

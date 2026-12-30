@@ -13,12 +13,20 @@ tex.wasm      Road, soil, plaster, stone, wood and roof photographs: ambientCG,
              https://ambientcg.com (CC0 1.0, public domain).
              Leaves and bark: ez-tree, https://github.com/dgreenheck/ez-tree
              (MIT, below).
-voice.wasm    185 spoken lines, made with the computer voices "arjun" and "meera"
-             of Piper, https://huggingface.co/rhasspy/piper-voices. No person
-             recorded them for this game. The voices were trained on the Indic TTS
-             Malayalam speech corpus, whose own page states its terms. If you plan
-             to sell the game, check those terms or delete voice.wasm: the lines
-             are then shown without sound.
+voice.wasm    275 spoken lines in Malayalam, made with the computer voices "arjun"
+             and "meera" of Piper, https://huggingface.co/rhasspy/piper-voices.
+             No person recorded them for this game. The voices were trained on
+             the Indic TTS Malayalam speech corpus, whose own page states its
+             terms. If you plan to sell the game, check those terms or delete
+             voice.wasm: the lines are then silent.
+voice-en.wasm The same lines in English: computer speech from the Piper voice
+             "en_GB-vctk-medium", trained on the VCTK corpus by CSTR, University
+             of Edinburgh (CC BY 4.0, https://datashare.ed.ac.uk/handle/10283/3443).
+             The recordings here are generated speech, pitched and paced for the
+             characters.
+voice-hi.wasm The same lines in Hindi: computer speech from Kokoro-82M by hexgrad
+             (Apache License 2.0, https://huggingface.co/hexgrad/Kokoro-82M),
+             pitched and paced for the characters.
 
 ----------------------------------------------------------------------------
 MIT License (Microsoft Rocketbox)    Copyright (c) 2020 Microsoft

@@ -15,7 +15,7 @@ export function buildAtlas() {
   const cell = (k, x, y, w, h, bg, fg, t, wt = 800, pad = .86) => { g.fillStyle = bg; g.fillRect(x, y, w, h); g.fillStyle = fg; let s = h * .74; do { g.font = `${wt} ${s}px ${FONT}`; s -= 1; } while (g.measureText(t).width > w * pad && s > 8); g.fillText(t, x + w / 2, y + h * .55); AT[k] = [(x + 1) / S, 1 - (y + h - 1) / S, (x + w - 1) / S, 1 - (y + 1) / S]; };
   const pl = ['KL 13 AB 4567', 'KL 13 K 1957', 'KL 13 Z 786', 'KL 13 R 2204']; pl.forEach((t, i) => { cell('plW' + i, i * 256, 0, 256, 56, '#f4f4f0', '#101010', t); cell('plY' + i, i * 256, 56, 256, 56, '#f2c21c', '#101010', ['KL 13 AF 3011', 'KL 13 BC 909', 'KL 13 T 6363', 'KL 13 AN 5050'][i]); });
   const rt = ['കണ്ണൂർ – അഴീക്കോട്  AZHIKODE', 'കണ്ണൂർ – അഴീക്കൽ  AZHIKKAL', 'കണ്ണൂർ – തലശ്ശേരി  THALASSERY', 'കണ്ണൂർ – പയ്യന്നൂർ  PAYYANNUR', 'കോഴിക്കോട്  KOZHIKODE']; rt.forEach((t, i) => cell('rt' + i, 0, 112 + i * 64, 1024, 64, '#0d0d0d', i === 4 ? '#ffe14d' : '#ff9a2a', t));
-  cell('ksrtc', 0, 432, 512, 96, '#c3161c', '#fff3c4', 'KSRTC'); cell('ksrtcM', 512, 432, 512, 96, '#c3161c', '#fff3c4', 'കെ.എസ്.ആർ.ടി.സി'); cell('fast', 0, 528, 512, 64, '#f6d873', '#9c0f14', 'FAST PASSENGER'); cell('name0', 512, 528, 512, 96, '#1f8fd6', '#ffffff', 'കടലോരം'); cell('name1', 0, 592, 512, 96, '#1f8fd6', '#fff27a', 'MALABAR QUEEN'); cell('taxi', 512, 624, 256, 64, '#ffd21f', '#111', 'TAXI'); cell('police', 768, 624, 256, 64, '#ffffff', '#0b2a6b', 'POLICE'); cell('policeM', 0, 688, 512, 64, '#ffffff', '#0b2a6b', 'കേരള പോലീസ്  POLICE'); cell('amb', 512, 688, 512, 64, '#ffffff', '#c8151b', 'AMBULANCE'); cell('goods', 0, 752, 512, 64, '#e7b21d', '#8c0f14', 'GOODS CARRIER'); cell('horn', 512, 752, 512, 64, '#1d5a9a', '#ffe14d', 'SOUND HORN  OK'); cell('auto', 0, 816, 512, 64, '#141414', '#ffcf33', 'കണ്ണൂർ സിറ്റി'); cell('love', 512, 816, 512, 64, '#141414', '#ffcf33', 'ഉമ്മയുടെ അനുഗ്രഹം'); cell('stop', 0, 880, 256, 64, '#b3141a', '#fff', 'STOP'); cell('school', 256, 880, 512, 64, '#f7b500', '#111', 'സൂക്ഷിക്കുക  KEEP DISTANCE'); cell('name2', 0, 944, 512, 80, '#12a5a0', '#fff6d0', 'തീരദേശം');
+  cell('ksrtc', 0, 432, 512, 96, '#c3161c', '#fff3c4', 'KSRTC'); cell('ksrtcM', 512, 432, 512, 96, '#c3161c', '#fff3c4', 'കെ.എസ്.ആർ.ടി.സി'); cell('fast', 0, 528, 512, 64, '#f6d873', '#9c0f14', 'FAST PASSENGER'); cell('name0', 512, 528, 512, 96, '#1f8fd6', '#ffffff', 'കടലോരം'); cell('name1', 0, 592, 512, 96, '#1f8fd6', '#fff27a', 'MALABAR QUEEN'); cell('taxi', 512, 624, 256, 64, '#ffd21f', '#111', 'TAXI'); cell('police', 768, 624, 256, 64, '#ffffff', '#0b2a6b', 'POLICE'); cell('policeM', 0, 688, 512, 64, '#ffffff', '#0b2a6b', 'കേരള പോലീസ്  POLICE'); cell('amb', 512, 688, 512, 64, '#ffffff', '#c8151b', 'AMBULANCE'); cell('goods', 0, 752, 512, 64, '#e7b21d', '#8c0f14', 'GOODS CARRIER'); cell('horn', 512, 752, 512, 64, '#1d5a9a', '#ffe14d', 'SOUND HORN  OK'); cell('auto', 0, 816, 512, 64, '#141414', '#ffcf33', 'കണ്ണൂർ സിറ്റി'); cell('love', 512, 816, 512, 64, '#141414', '#ffcf33', 'ഉമ്മയുടെ അനുഗ്രഹം'); cell('fishT', 768, 880, 256, 64, '#1c4f9c', '#ffffff', 'മത്സ്യം FISH'); cell('schoolV', 512, 944, 512, 80, '#f7b500', '#111', 'സ്കൂൾ വാൻ  SCHOOL VAN'); cell('stop', 0, 880, 256, 64, '#b3141a', '#fff', 'STOP'); cell('school', 256, 880, 512, 64, '#f7b500', '#111', 'സൂക്ഷിക്കുക  KEEP DISTANCE'); cell('name2', 0, 944, 512, 80, '#12a5a0', '#fff6d0', 'തീരദേശം');
   atlas = tex(c); atlas.anisotropy = 8; return atlas;
 }
 // place an atlas panel facing +z before rotation
@@ -65,6 +65,7 @@ const hatch = () => car({ L: 3.62, W: 1.6, H: 1.5, zf: 1.13, zr: -1.2, r: .285, 
 const sedan = () => car({ L: 4.3, W: 1.7, H: 1.46, zf: 1.33, zr: -1.25, r: .305, nose: [.66, .73, .82], hood: .95, cowl: .98, wt: .28, rt: -.95, rb: -1.55, boot: 1.0, belt: .93, pillars: [-.32, -1.02], pl: 1, chrome: true });
 const mpv = () => car({ L: 4.7, W: 1.83, H: 1.8, zf: 1.45, zr: -1.35, r: .33, gc: .2, nose: [.82, .9, 1.0], hood: 1.12, cowl: 1.35, wt: .62, rt: -1.85, rb: -2.05, boot: 1.12, belt: 1.08, pillars: [-.12, -1.12, -1.75], wag: true, pl: 2, chrome: true, roofW: .84 });
 const suv = () => car({ L: 4.35, W: 1.82, H: 1.74, zf: 1.33, zr: -1.3, r: .355, gc: .25, nose: [.88, .97, 1.05], hood: 1.14, cowl: 1.0, wt: .42, rt: -1.55, rb: -1.9, boot: 1.15, belt: 1.1, pillars: [-.25, -1.2], wag: true, pl: 3, two: '#15171a', roofW: .85, extra: b => { col(b, '#9aa0a5', .4, .6); for (const s of [1, -1]) b.box(s * .7, 1.8, -.6, .05, .05, 1.9); } });
+const classic = () => car({ L: 3.34, W: 1.46, H: 1.42, zf: 1.08, zr: -1.06, r: .27, gc: .18, nose: [.62, .68, .74], hood: .85, cowl: .8, wt: .36, rt: -1.16, rb: -1.42, boot: .92, belt: .87, pillars: [-.2, -.94], wag: true, pl: 2, taper: .08, roofW: .84, crown: .03 });
 const taxi = () => car({ L: 4.3, W: 1.68, H: 1.58, zf: 1.32, zr: -1.18, r: .315, gc: .22, nose: [.78, .88, .98], hood: 1.06, cowl: .86, wt: .36, rt: -.86, rb: -1.42, boot: 1.04, belt: 1.0, pillars: [-.26, -.92], taper: .24, crown: .12, chrome: true, cab: 1, two: '#f2c21c', roofW: .76, extra: b => { panel(b, 'taxi', 0, 1.86, -.1, .56, .16, 0, true); panel(b, 'taxi', 0, 1.86, -.2, .56, .16, Math.PI, true); chrome(b); b.box(0, .4, 2.18, 1.5, .09, .08); b.box(0, .42, -2.17, 1.5, .09, .08); } });
 
 function van(o) { // ambulance / police / tempo: tall one-box
@@ -89,7 +90,7 @@ function jeep(o = {}) {
 
 // ---------------------------------------------------------------- auto-rickshaw
 function auto(o = {}) {
-  const b = new Geo(), A = q => o.goods ? paint(q) : col(q, '#eda21a', .38), K = q => col(q, '#15161a', .4), hood = q => col(q, '#141416', .86);
+  const b = new Geo(), A = q => o.goods ? paint(q) : col(q, o.ev ? '#e6ece6' : '#eda21a', .38), K = q => col(q, o.ev ? '#1f8a4c' : '#15161a', .4), hood = q => col(q, o.ev ? '#1a5f39' : '#141416', .86);
   // floor and passenger tub
   blk(b); b.box(0, .27, -.2, 1.12, .07, 1.9); const zs = [-.28, -.5, -.95, -1.22, -1.32], tub = zs.map((z, i) => mirror([[.62 - (i > 2 ? .05 * (i - 2) : 0), .3, z], [.655 - (i > 2 ? .05 * (i - 2) : 0), .5, z], [.655 - (i > 2 ? .05 * (i - 2) : 0), .72, z], [.64 - (i > 2 ? .05 * (i - 2) : 0), .93, z]])); loft(b, zs.map((z, i) => tub[i].slice(0, 4)), (i, j) => j === 1 ? K : A, .6); loft(b, zs.map((z, i) => tub[i].slice(3)), (i, j) => j === 0 ? null : j === 2 ? K : A, .6); A(b); b.quad([.55, .3, -1.32], [-.55, .3, -1.32], [-.555, .93, -1.32], [.555, .93, -1.32]); K(b); b.quad([.55, .48, -1.326], [-.55, .48, -1.326], [-.55, .7, -1.326], [.55, .7, -1.326]);
   // front cowl
@@ -127,16 +128,18 @@ function bus(o) {
   col(b, '#b9bec2', .45, .6); for (const s of [1, -1]) { b.box(s * .9, H + .2, -1.6, .04, .04, 4.2); for (let z = -3.6; z <= .5; z += .82) b.box(s * .9, H - .02, z, .035, .24, .035); } for (let z = -3.6; z <= .5; z += .82) b.box(0, H + .06, z, 1.8, .03, .035); blk(b); b.quad([-w, .44, hl], [w, .44, hl], [w, .44, -hl], [-w, .44, -hl]); b.quad([w, .43, hl], [-w, .43, hl], [-w, .43, -hl], [w, .43, -hl]); b.raw(0, .9, 0, LIGHT.CABIN, '#3b3d40'); b.box(0, .5, -.4, 2.2, .9, 8.4); return b;
 }
 // ---------------------------------------------------------------- lorry & mini truck
-function lorry() {
+function lorry(o = {}) {
   const b = new Geo(), W = 2.4, w = W / 2, C = c => q => col(q, c, .4), Z = [3.7, 3.62, 3.4, 2.7, 2.2, 2.05], S = Z.map((z, i) => { const e = i < 2 ? (2 - i) * .05 : 0; return mirror([[w - .06 - e, .72, z], [w - .02 - e, 1.3, z], [w - .02 - e, 1.72, z], [w - .06 - e, 2.5, z], [w - .22 - e, 2.72, z], [0, 2.76, z]]); }); loft(b, S, (i, j) => { const k = j < 5 ? j : 9 - j; return k === 1 ? C('#f1c232') : paint; }, 1.7); { const F = S[0], c = [0, 1.7, 3.7]; for (let j = 0; j < F.length - 1; j++) { paint(b); b.tri(c, F[j], F[j + 1]); } b.tri(c, F[F.length - 1], F[0]); } paint(b); b.quad([w - .06, .72, 2.05], [-w + .06, .72, 2.05], [-w + .06, 2.7, 2.05], [w - .06, 2.7, 2.05]); b.soften(0, 30);
   glass(b); b.quad([-1.0, 1.76, 3.712], [1.0, 1.76, 3.712], [.98, 2.42, 3.712], [-.98, 2.42, 3.712]); paint(b); b.box(0, 1.76, 3.71, .05, .66, .02); for (const s of [1, -1]) { glass(b); const x = s * (w - .012); s > 0 ? b.quad([x, 1.76, 3.45], [x, 1.76, 2.5], [x, 2.42, 2.5], [x, 2.42, 3.45]) : b.quad([x, 1.76, 2.5], [x, 1.76, 3.45], [x, 2.42, 3.45], [x, 2.42, 2.5]); blk(b); b.box(s * (w + .14), 1.8, 3.6, .2, .4, .07); }
   C('#d63a1e')(b); b.box(0, 2.5, 3.78, 2.3, .06, .3); panel(b, 'goods', 0, 2.63, 3.76, 1.9, .22); panel(b, 'horn', 0, .78, -3.78, 2, .24, Math.PI); C('#1c4f9c')(b); b.box(0, 1.02, 3.7, 1.5, .34, .03); chrome(b); for (let i = 0; i < 4; i++) b.box(0, 1.06 + i * .08, 3.72, 1.4, .03, .02); blk(b); b.box(0, .52, 3.72, 2.35, .3, .16); lampPair(b, LIGHT.HEAD, .92, .98, 3.7, .24, .24, .06); indic(b, 1.08, 1.3, 3.69, .16, .1, .05); panel(b, 'plY2', 0, .67, 3.805, .5, .13); blk(b); for (const x of [.42, -.42]) b.box(x, .68, -.8, .12, .2, 5.8);
+  if (o.tipper) tipperBody(b, w, W); else {
   // painted load body
-  const pal = ['#d8542a', '#f1c232', '#2f7d4f', '#1f5fa8']; for (const s of [1, -1]) { for (let i = 0; i < 6; i++) { C(pal[i % 4])(b); b.box(s * (w - .03), 1.0, 1.45 - i * .95, .07, 1.05, .9); C('#7a4a22')(b); b.box(s * (w + .0), .95, .97 - i * .95, .1, 1.25, .07); } C('#f1c232')(b); b.box(s * w, 1.5, -.93, .09, .07, 5.6); } C('#7a4a22')(b); b.box(0, .9, -.93, W, .12, 5.7); C('#d8542a')(b); b.box(0, 1, 1.9, W, 1.25, .08); b.box(0, 1, -3.74, W, 1.05, .07); C('#3e5d46')(b); const t0 = b.count; loft(b, [1.9, 1.6, 0, -1.7, -3.4, -3.7].map((z, i) => { const h = [2.1, 2.55, 2.7, 2.62, 2.5, 2.05][i]; return mirror([[w - .02, 2.02, z], [w - .1, h - .15, z], [w * .5, h, z], [0, h + .08, z]]); }), () => C('#46624c'), 1.5); C('#46624c')(b); b.quad([w - .02, 2.02, -3.7], [-w + .02, 2.02, -3.7], [-w * .5, 2.07, -3.72], [w * .5, 2.07, -3.72]); b.soften(t0, 50); lampPair(b, LIGHT.BRAKE, 1.0, .72, -3.79, .2, .16, .04); panel(b, 'plY2', 0, .56, -3.8, .5, .13, Math.PI); for (const s of [1, -1]) { col(b, '#2a2c2f', .5, .4); b.box(s * .9, .55, .9, .4, .45, 1.1); blk(b); b.quad([s * 1.1, .3, -3.1], [s * .55, .3, -3.1], [s * .55, .85, -3.1], [s * 1.1, .85, -3.1]); } return b;
+  const pal = ['#d8542a', '#f1c232', '#2f7d4f', '#1f5fa8']; for (const s of [1, -1]) { for (let i = 0; i < 6; i++) { C(pal[i % 4])(b); b.box(s * (w - .03), 1.0, 1.45 - i * .95, .07, 1.05, .9); C('#7a4a22')(b); b.box(s * (w + .0), .95, .97 - i * .95, .1, 1.25, .07); } C('#f1c232')(b); b.box(s * w, 1.5, -.93, .09, .07, 5.6); } C('#7a4a22')(b); b.box(0, .9, -.93, W, .12, 5.7); C('#d8542a')(b); b.box(0, 1, 1.9, W, 1.25, .08); b.box(0, 1, -3.74, W, 1.05, .07); C('#3e5d46')(b); const t0 = b.count; loft(b, [1.9, 1.6, 0, -1.7, -3.4, -3.7].map((z, i) => { const h = [2.1, 2.55, 2.7, 2.62, 2.5, 2.05][i]; return mirror([[w - .02, 2.02, z], [w - .1, h - .15, z], [w * .5, h, z], [0, h + .08, z]]); }), () => C('#46624c'), 1.5); C('#46624c')(b); b.quad([w - .02, 2.02, -3.7], [-w + .02, 2.02, -3.7], [-w * .5, 2.07, -3.72], [w * .5, 2.07, -3.72]); b.soften(t0, 50); }
+  lampPair(b, LIGHT.BRAKE, 1.0, .72, -3.79, .2, .16, .04); panel(b, 'plY2', 0, .56, -3.8, .5, .13, Math.PI); for (const s of [1, -1]) { col(b, '#2a2c2f', .5, .4); b.box(s * .9, .55, .9, .4, .45, 1.1); blk(b); b.quad([s * 1.1, .3, -3.1], [s * .55, .3, -3.1], [s * .55, .85, -3.1], [s * 1.1, .85, -3.1]); } return b;
 }
-function mini() {
+function mini(o = {}) {
   const b = new Geo(), w = .75, Z = [1.88, 1.84, 1.7, 1.35, .75, .5], T = [.86, 1.0, 1.16, 1.78, 1.82, 1.8], S = Z.map((z, i) => { const t = T[i], be = Math.min(1.12, t - .03), c = sat((t - be) / .6); return mirror([[w * (i < 2 ? .93 : 1), .42, z], [w * (i < 2 ? .95 : 1), .8, z], [w * (i < 2 ? .92 : .99), be, z], [lerp(w * .9, w * .93, c), lerp(be + .01, t - .08, c), z], [w * .7, t, z], [0, t + .02, z]]); }); loft(b, S, (i, j) => { const k = j < 5 ? j : 9 - j, z = (Z[i] + Z[i + 1]) / 2; return k === 2 && z < 1.4 ? glass : k > 2 && i === 2 ? glass : paint; }, 1); { const F = S[0], c = [0, .7, 1.88]; paint(b); for (let j = 0; j < F.length - 1; j++) b.tri(c, F[j], F[j + 1]); b.tri(c, F[F.length - 1], F[0]); } paint(b); b.quad([w, .42, .5], [-w, .42, .5], [-w * .8, 1.78, .5], [w * .8, 1.78, .5]); b.soften(0, 34);
-  paint(b); b.box(0, .62, -.72, 1.5, .07, 2.4); for (const s of [1, -1]) { b.box(s * .73, .69, -.72, .04, .34, 2.4); blk(b); for (const z of [.3, -.5, -1.3]) b.box(s * .755, .66, z, .02, .36, .06); paint(b); } b.box(0, .69, -1.9, 1.5, .34, .04); b.box(0, .69, .46, 1.5, .5, .04); blk(b); b.box(0, .4, -.5, .8, .2, 2.8); b.box(0, .42, 1.87, 1.36, .18, .07); lampPair(b, LIGHT.HEAD, .54, .82, 1.85, .22, .15, .05); indic(b, .68, .8, 1.8, .07, .12, .08); lampPair(b, LIGHT.BRAKE, .6, .55, -1.93, .2, .1, .03); panel(b, 'plY3', 0, .54, 1.915, .4, .1); panel(b, 'plY3', 0, .52, -1.93, .4, .1, Math.PI); for (const s of [1, -1]) { blk(b); b.box(s * (w + .1), 1.15, 1.2, .14, .2, .05); } const c = ['#e8dfc8', '#c98d3a', '#7da04a', '#b4532f']; for (let i = 0; i < 9; i++) { col(b, c[(i * 3) % 4], .85); b.box(-.46 + (i % 3) * .46, .69, .1 - ((i / 3) | 0) * .72, .42, .32 + ((i * 7) % 3) * .1, .62); } return b;
+  paint(b); b.box(0, .62, -.72, 1.5, .07, 2.4); for (const s of [1, -1]) { b.box(s * .73, .69, -.72, .04, .34, 2.4); blk(b); for (const z of [.3, -.5, -1.3]) b.box(s * .755, .66, z, .02, .36, .06); paint(b); } b.box(0, .69, -1.9, 1.5, .34, .04); b.box(0, .69, .46, 1.5, .5, .04); blk(b); b.box(0, .4, -.5, .8, .2, 2.8); b.box(0, .42, 1.87, 1.36, .18, .07); lampPair(b, LIGHT.HEAD, .54, .82, 1.85, .22, .15, .05); indic(b, .68, .8, 1.8, .07, .12, .08); lampPair(b, LIGHT.BRAKE, .6, .55, -1.93, .2, .1, .03); panel(b, 'plY3', 0, .54, 1.915, .4, .1); panel(b, 'plY3', 0, .52, -1.93, .4, .1, Math.PI); for (const s of [1, -1]) { blk(b); b.box(s * (w + .1), 1.15, 1.2, .14, .2, .05); } if (o.fish) fishLoad(b); else { const c = ['#e8dfc8', '#c98d3a', '#7da04a', '#b4532f']; for (let i = 0; i < 9; i++) { col(b, c[(i * 3) % 4], .85); b.box(-.46 + (i % 3) * .46, .69, .1 - ((i / 3) | 0) * .72, .42, .32 + ((i * 7) % 3) * .1, .62); } } return b;
 }
 // ---------------------------------------------------------------- two-wheelers
 function bullet() {
@@ -158,6 +161,79 @@ function scooter() {
 function cycle() {
   const b = new Geo(), T = (p, r = .013) => b.tube(p, r, 5); paint(b); T([[0, .88, .42], [0, .92, -.14]]); T([[0, .8, .45], [0, .34, .02]], .015); T([[0, .98, -.16], [0, .34, .02]]); for (const s of [1, -1]) { T([[s * .02, .34, .02], [s * .06, .34, -.52]], .009); T([[s * .02, .88, -.13], [s * .06, .34, -.52]], .009); T([[s * .05, .34, .62], [s * .04, .7, .5], [0, .8, .46]], .011); } T([[0, .78, .46], [0, 1.02, .4]]); chrome(b); T([[-.27, 1.0, .16], [-.26, 1.04, .3], [-.1, 1.06, .4], [.1, 1.06, .4], [.26, 1.04, .3], [.27, 1.0, .16]], .011); T([[0, .9, -.13], [0, 1.02, -.17]]); for (const x of [-.12, .12]) T([[x, .74, -.24], [x, .74, -.8]], .008); for (const z of [-.3, -.5, -.7]) b.box(0, .738, z, .26, .012, .02); b.push().move(0, .34, .02).rz(Math.PI / 2); b.cyl(0, .03, 0, .09, .09, .008, 14, 2); b.pop(); b.box(.08, .2, .02, .015, .15, .02); b.box(-.08, .34, .02, .015, .15, .02); blk(b); b.box(.13, .19, .02, .09, .02, .07); b.box(-.13, .48, .02, .09, .02, .07); seat(b, '#2b1a12'); b.push().move(0, 1.02, -.17); b.box(0, 0, -.03, .17, .06, .16); b.box(0, .01, .1, .07, .045, .14); b.pop(); for (const s of [1, -1]) b.box(s * .27, .985, .13, .036, .036, .1); paint(b); for (const [z, a0, a1] of [[.62, .2, 2.3], [-.52, .6, 3]]) for (let i = 0; i < 6; i++) { const a = lerp(a0, a1, i / 6), c = lerp(a0, a1, (i + 1) / 6), p = (t, x) => [x, .34 + Math.sin(t) * .365, z + Math.cos(t) * .365]; b.quad(p(a, -.03), p(a, .03), p(c, .03), p(c, -.03)); b.quad(p(a, .03), p(a, -.03), p(c, -.03), p(c, .03)); } light(b, LIGHT.TAIL, '#a51216'); b.box(0, .6, -.91, .04, .05, .02); light(b, LIGHT.HEAD); b.box(0, .96, .5, .07, .07, .06); return b;
 }
+// ---------------------------------------------------------------- the steel bucket of a tipper, heaped with river sand
+function tipperBody(b, w, W) {
+  const C = c => q => col(q, c, .4), Y = '#e0a21a';
+  C(Y)(b); b.box(0, .92, -.93, W - .04, .1, 5.6);
+  for (const s of [1, -1]) { C(Y)(b); b.box(s * (w - .04), 1.0, -.93, .09, 1.12, 5.55); C('#b87f10')(b); for (let i = 0; i < 6; i++) b.box(s * (w + .015), 1.0, 1.62 - i * 1.02, .05, 1.12, .09); b.box(s * (w - .03), 2.08, -.93, .13, .1, 5.6); }
+  C(Y)(b); b.box(0, 1.0, 1.86, W - .02, 1.72, .1); b.box(0, 2.68, 2.12, W - .1, .07, .5); b.box(0, 1.0, -3.7, W - .02, 1.12, .09);
+  C('#b87f10')(b); b.box(0, 2.08, -3.7, W, .09, .12);
+  const t0 = b.count, H = [1.8, 2.22, 2.46, 2.3, 2.42, 2.14, 1.75];
+  loft(b, [1.78, 1.2, .2, -.9, -2.0, -3.0, -3.62].map((z, i) => mirror([[w - .1, 1.6, z], [w - .36, H[i] - .16, z], [w * .34, H[i], z], [0, H[i] + .03, z]])), () => q => col(q, '#b38f5e', .96), 1.2); b.soften(t0, 60);
+}
+// iced fish in plastic crates and thermocol boxes
+function fishLoad(b) {
+  for (let i = 0; i < 9; i++) {
+    const x = -.46 + (i % 3) * .46, z = .1 - ((i / 3) | 0) * .72, shut = i % 4 === 1;
+    col(b, shut ? '#e9eef2' : ['#2677c9', '#1f5fa8', '#2d8fb5'][i % 3], .6); b.box(x, .69, z, .42, shut ? .42 : .3, .62);
+    if (shut) continue; col(b, '#dfeef6', .35); b.box(x, .97, z, .36, .05, .56);
+    for (let k = 0; k < 4; k++) { col(b, k % 2 ? '#8fa3b2' : '#b9c6d0', .28, .55); b.push().move(x + (k % 2 ? .07 : -.06), 1.04, z - .2 + k * .13).ry(.5 - (k % 3) * .4).scale(.42, .28, 1); b.sphere(0, 0, 0, .17, 8, 5); b.pop(); }
+  }
+  for (const s of [1, -1]) panel(b, 'fishT', s * .762, .86, -.72, .9, .22, s * Math.PI / 2);
+}
+// ---------------------------------------------------------------- farm tractor
+function tractor() {
+  const b = new Geo(), dk = c => q => col(q, c, .55, .4);
+  dk('#2a2c2f')(b); b.box(0, .5, .3, .34, .3, 2.3); b.box(0, .36, .05, .5, .4, .7); b.box(0, .34, 1.25, 1.12, .1, .1); b.box(0, .66, -.7, 1.12, .14, .16);
+  dk('#4a4e53')(b); b.box(0, .58, .86, .42, .3, .66); for (let i = 0; i < 4; i++) b.box(.23, .62 + i * .05, .86, .04, .02, .56);
+  paint(b); b.box(0, .86, .98, .58, .46, 1.22); b.box(0, 1.32, .96, .5, .07, 1.2); b.box(0, .86, .22, .64, .42, .32);
+  blk(b); b.box(0, .9, 1.595, .46, .38, .025); chrome(b); for (let i = 0; i < 4; i++) b.box(0, .96 + i * .08, 1.61, .38, .022, .02);
+  lampPair(b, LIGHT.HEAD, .2, 1.22, 1.6, .12, .09, .05); indic(b, .32, 1.02, 1.52, .05, .07, .05);
+  dk('#2e3033')(b); b.cyl(.2, 1.38, .62, .04, .046, .9, 10); blk(b); b.cyl(.2, 2.26, .62, .055, .055, .12, 10);
+  for (const s of [1, -1]) { // mudguards over the big wheels
+    paint(b); for (let i = 0; i < 6; i++) { const a = .3 + i * .42, c = a + .42, p = (t, x) => [s * x, .72 + Math.sin(t) * .83, -.7 + Math.cos(t) * .83]; b.quad(p(a, .6), p(a, 1.02), p(c, 1.02), p(c, .6)); b.quad(p(a, 1.02), p(a, .6), p(c, .6), p(c, 1.02)); }
+    b.box(s * .6, .86, -.72, .05, .62, .9); dk('#3a3d40')(b); b.box(s * .42, .6, -.12, .34, .05, .62); light(b, LIGHT.BRAKE, '#a51216'); b.box(s * .82, 1.3, -1.45, .12, .09, .04);
+  }
+  dk('#2a2c2f')(b); b.box(0, .8, -.62, .1, .44, .1); b.box(0, .5, -1.5, .5, .1, .34); b.box(0, .36, -1.66, .12, .2, .08);
+  seat(b, '#17181a'); b.box(0, 1.22, -.62, .44, .09, .42); b.box(0, 1.3, -.85, .42, .34, .07);
+  blk(b); b.tube([[0, 1.1, .1], [0, 1.6, -.14]], .022, 5); const ring = []; for (let i = 0; i <= 14; i++) { const t = i / 14 * TAU; ring.push([Math.cos(t) * .19, 1.62 + Math.sin(t) * .05, -.15 - Math.sin(t) * .18]); } b.tube(ring, .016, 5);
+  panel(b, 'plY1', 0, .76, 1.64, .34, .09); panel(b, 'plY1', 0, .7, -1.7, .4, .1, Math.PI);
+  return b;
+}
+// ---------------------------------------------------------------- moped with a carrier
+function moped() {
+  const b = new Geo(); blk(b); b.tube([[0, .82, .4], [0, .46, .2], [0, .34, -.08], [0, .52, -.46]], .022, 5); b.tube([[0, .66, .26], [0, .68, -.66]], .022, 5);
+  for (const s of [1, -1]) { blk(b); b.tube([[s * .06, .28, .62], [s * .07, .88, .4]], .02, 5); b.tube([[s * .06, .28, -.52], [s * .08, .34, -.06]], .015, 4); chrome(b); b.tube([[s * .09, .32, -.5], [s * .1, .66, -.42]], .018, 5); }
+  col(b, '#8d9196', .4, .7); b.box(0, .27, -.02, .18, .18, .24); chrome(b); b.tube([[-.08, .34, .12], [-.13, .24, -.1], [-.14, .27, -.74]], .022, 6);
+  const t0 = b.count; paint(b); loft(b, [[.2, .04, .02], [.1, .1, .1], [-.18, .09, .09], [-.3, .04, .02]].map(([z, x, y]) => mirror([[x * .5, .58, z], [x, .64, z], [x * .8, .7 + y, z], [0, .72 + y, z]])), () => paint, .65); b.soften(t0, 55);
+  seat(b, '#17181a'); b.box(0, .74, -.36, .2, .08, .62);
+  paint(b); for (const [z, r, a0, a1] of [[.62, .32, .5, 2.2], [-.52, .32, .9, 2.8]]) for (let i = 0; i < 5; i++) { const a = lerp(a0, a1, i / 5), c = lerp(a0, a1, (i + 1) / 5), p = (t, x) => [x, .28 + Math.sin(t) * r, z + Math.cos(t) * r]; b.quad(p(a, -.055), p(a, .055), p(c, .055), p(c, -.055)); b.quad(p(a, .055), p(a, -.055), p(c, -.055), p(c, .055)); }
+  b.box(0, .84, .42, .18, .17, .1); light(b, LIGHT.HEAD); b.box(0, .88, .478, .12, .09, .018);
+  blk(b); b.tube([[0, .86, .4], [0, 1.02, .38]], .018, 5); b.tube([[-.3, 1.08, .26], [-.1, 1.02, .4], [.1, 1.02, .4], [.3, 1.08, .26]], .013, 5); for (const s of [1, -1]) b.box(s * .3, 1.065, .26, .1, .03, .03);
+  chrome(b); b.tube([[-.14, .7, -.46], [-.15, .72, -.92], [.15, .72, -.92], [.14, .7, -.46]], .012, 4);
+  col(b, '#c9b48a', .95); b.box(0, .73, -.74, .32, .22, .32); col(b, '#8b6f45', .9); b.box(0, .95, -.74, .1, .07, .1);
+  light(b, LIGHT.BRAKE, '#a51216'); b.box(0, .62, -.95, .09, .07, .03); panel(b, 'plW0', 0, .52, -.93, .22, .07, Math.PI);
+  return b;
+}
+// ---------------------------------------------------------------- faired sports bike
+function sports() {
+  const b = new Geo(); blk(b); b.tube([[0, .86, .46], [0, .56, .2], [0, .36, .05], [0, .42, -.32]], .03, 6);
+  for (const s of [1, -1]) { chrome(b); b.tube([[s * .085, .3, .7], [s * .095, .94, .44]], .026, 6); blk(b); b.tube([[s * .07, .3, -.66], [s * .085, .46, -.08]], .024, 5); }
+  const shell = (S, yc) => { const t0 = b.count; paint(b); loft(b, S.map(([z, x, y0, y1]) => mirror([[x * .45, y0, z], [x, y0 + (y1 - y0) * .55, z], [x * .8, y1, z], [0, y1 + .02, z]])), () => paint, yc); b.soften(t0, 50); };
+  shell([[.8, .05, .82, .9], [.68, .15, .64, 1.04], [.46, .21, .38, 1.1], [.16, .2, .3, .9], [-.06, .12, .34, .68]], .65);
+  shell([[.36, .06, .9, .98], [.2, .15, .8, 1.07], [-.08, .14, .76, 1.0], [-.22, .09, .74, .86]], .9);
+  shell([[-.2, .11, .68, .84], [-.56, .12, .8, .97], [-.94, .05, .94, 1.03]], .85);
+  glass(b); b.quad([-.12, 1.08, .6], [.12, 1.08, .6], [.07, 1.26, .43], [-.07, 1.26, .43]); b.quad([.12, 1.08, .598], [-.12, 1.08, .598], [-.07, 1.26, .428], [.07, 1.26, .428]);
+  seat(b, '#121315'); b.box(0, .78, -.34, .22, .09, .34); b.box(0, .93, -.66, .18, .07, .26);
+  col(b, '#45484c', .45, .7); b.box(0, .28, .02, .24, .3, .38); chrome(b); b.tube([[.08, .34, .16], [.14, .26, -.2], [.17, .4, -.62]], .03, 7, .036); col(b, '#2b2d31', .4, .8); b.tube([[.17, .4, -.62], [.18, .52, -.95]], .055, 8, .06);
+  light(b, LIGHT.HEAD); for (const s of [1, -1]) b.box(s * .06, .89, .79, .07, .045, .03); indic(b, .17, .96, .62, .04, .03, .05);
+  blk(b); for (const s of [1, -1]) { b.box(s * .22, .99, .36, .16, .035, .035); b.tube([[s * .2, 1.06, .52], [s * .3, 1.15, .5]], .008, 4); b.box(s * .31, 1.13, .5, .1, .05, .02); }
+  col(b, '#f4f4f2', .35); for (const s of [1, -1]) b.box(s * .208, .66, .36, .012, .06, .34);
+  paint(b); for (let i = 0; i < 4; i++) { const a = .5 + i * .36, c = a + .36, p = (t, x) => [x, .31 + Math.sin(t) * .37, .7 + Math.cos(t) * .37]; b.quad(p(a, -.07), p(a, .07), p(c, .07), p(c, -.07)); b.quad(p(a, .07), p(a, -.07), p(c, -.07), p(c, .07)); }
+  light(b, LIGHT.BRAKE, '#a51216'); b.box(0, .96, -.95, .09, .05, .03); blk(b); b.box(0, .68, -.82, .06, .22, .04); panel(b, 'plW2', 0, .6, -.85, .2, .07, Math.PI);
+  return b;
+}
+
 // ---------------------------------------------------------------- wheels (axle along x, unit radius scaled later)
 const tyre = (b, R, ri, wd) => { rubber(b); b.push().rz(Math.PI / 2); b.lathe([[ri, -wd / 2], [R * .95, -wd / 2], [R, -wd * .32], [R, wd * .32], [R * .95, wd / 2], [ri, wd / 2]], 20); b.pop(); };
 const W_ = {
@@ -168,7 +244,7 @@ const W_ = {
   scoot: () => { const b = new Geo(); tyre(b, .22, .14, .09); col(b, '#b4b9bd', .4, .7); for (const s of [1, -1]) { b.push().rz(-s * Math.PI / 2); b.lathe([[.14, .035], [.06, .02], [.05, .045], [0, .05]], 12); b.pop(); } return b; },
   cyc: () => { const b = new Geo(); tyre(b, .34, .315, .035); chrome(b); b.push().rz(Math.PI / 2); b.lathe([[.315, -.012], [.305, 0], [.315, .012]], 22); b.pop(); for (let i = 0; i < 16; i++) { b.push().rx(i / 16 * TAU); b.box((i % 2 ? 1 : -1) * .012, .02, 0, .003, .29, .003); b.pop(); } return b; },
 };
-export const PAINTS = { car: ['#f4f4f2', '#d9dadb', '#8d9196', '#1b1d20', '#a3171d', '#1c3f7a', '#6d2f1e', '#e8e2d2', '#3d5a45', '#c7772a'], bike: ['#1a1b1e', '#7a1216', '#1c3f7a', '#3c4a3a', '#8a6a2a', '#2b2c30'], scooter: ['#c9ced2', '#1c5fa8', '#a3171d', '#f0ede4', '#2f8f8a', '#6a2c6e'], cycle: ['#1f5a32', '#7a1216', '#1c3f7a', '#17181a'], jeep: ['#5b1a16', '#2f3d2a', '#1b1d20', '#c9a13a', '#2a3f5a'], lorry: ['#d8542a', '#e0a21c', '#2f6fae', '#a3271d'], mini: ['#f4f4f2', '#e9c23a', '#2a6fb0'], goods: ['#e9b01c', '#2f8f5a', '#2a6fb0'], one: ['#ffffff'] };
+export const PAINTS = { car: ['#f4f4f2', '#d9dadb', '#8d9196', '#1b1d20', '#a3171d', '#1c3f7a', '#6d2f1e', '#e8e2d2', '#3d5a45', '#c7772a'], bike: ['#1a1b1e', '#7a1216', '#1c3f7a', '#3c4a3a', '#8a6a2a', '#2b2c30'], scooter: ['#c9ced2', '#1c5fa8', '#a3171d', '#f0ede4', '#2f8f8a', '#6a2c6e'], cycle: ['#1f5a32', '#7a1216', '#1c3f7a', '#17181a'], jeep: ['#5b1a16', '#2f3d2a', '#1b1d20', '#c9a13a', '#2a3f5a'], lorry: ['#d8542a', '#e0a21c', '#2f6fae', '#a3271d'], mini: ['#f4f4f2', '#e9c23a', '#2a6fb0'], goods: ['#e9b01c', '#2f8f5a', '#2a6fb0'], one: ['#ffffff'], classic: ['#b9322a', '#e9e4d4', '#2f5a8a', '#3b6b55', '#c9a13a', '#7a1e2c'], moped: ['#7a1216', '#1c3f7a', '#2f6a4a', '#1a1b1e'], sports: ['#d7191c', '#1553c7', '#f2a90f', '#12a356', '#1b1d20'] };
 
 const w4 = (t, x, zf, zr, r, s = 1) => [[x, r, zf, 1], [-x, r, zf, 1], [x, r, zr, 0], [-x, r, zr, 0]].map(a => ({ t, x: a[0], y: a[1], z: a[2], st: a[3], s })), w2 = (t, zf, zr, r, s = 1) => [{ t, x: 0, y: r, z: zf, st: 1, s }, { t, x: 0, y: r, z: zr, st: 0, s }];
 // Handling: vmax m/s, acc m/s2, grip, brake, steer(max rad), wheelbase, roll, mass (t)
@@ -193,6 +269,14 @@ export const VEH = {
   bike: { ml: 'ബൈക്ക്', en: 'Motorbike', geo: commuter, paint: 'bike', hl: .98, hw: .34, h: 1.15, vmax: 30, acc: 5.8, grip: 9.4, brake: 10.5, steer: .6, wb: 1.28, roll: 0, mass: .14, snd: 'bike', cam: [4.5, 1.9], seat: [0, .88, -.2, 'bike'], pil: [0, .9, -.58], wheels: w2('bike', .66, -.62, .3, .91), two: true },
   scooter: { ml: 'സ്കൂട്ടർ', en: 'Scooter', geo: scooter, paint: 'scooter', hl: .95, hw: .33, h: 1.15, vmax: 23, acc: 4.7, grip: 8.8, brake: 9.5, steer: .64, wb: 1.24, roll: 0, mass: .11, snd: 'bike', cam: [4.4, 1.9], seat: [0, .83, -.32, 'scoot'], pil: [0, .84, -.68], wheels: w2('scoot', .68, -.62, .22), two: true },
   cycle: { ml: 'സൈക്കിൾ', en: 'Bicycle', geo: cycle, paint: 'cycle', hl: .95, hw: .3, h: 1.1, vmax: 9.5, acc: 2.6, grip: 8, brake: 6.5, steer: .66, wb: 1.14, roll: 0, mass: .03, snd: 'cycle', cam: [4.2, 1.9], seat: [0, 1.06, -.17, 'cycle'], wheels: w2('cyc', .62, -.52, .34), two: true },
+  eauto: { ml: 'ഇലക്ട്രിക് ഓട്ടോ', en: 'Electric auto', geo: () => auto({ ev: true }), paint: 'one', hl: 1.34, hw: .66, h: 1.74, vmax: 15.5, acc: 4.7, grip: 6.6, brake: 8.5, steer: .62, wb: 1.9, roll: .09, mass: .45, snd: 'ev', cam: [5.4, 2.1], seat: [0, .68, .02, 'auto'], pax: [[.28, .7, -.78], [-.28, .7, -.78]], wheels: [{ t: 'auto', x: 0, y: .215, z: 1.0, st: 1, s: 1 }, { t: 'auto', x: .56, y: .215, z: -.88, st: 0, s: 1 }, { t: 'auto', x: -.56, y: .215, z: -.88, st: 0, s: 1 }], open: true },
+  fish: { ml: 'മീൻ വണ്ടി', en: 'Fish pickup', geo: () => mini({ fish: true }), paint: 'mini', hl: 1.93, hw: .78, h: 1.86, vmax: 27, acc: 4.2, grip: 6.8, brake: 8, steer: .58, wb: 2.25, roll: .07, mass: .95, snd: 'jeep', cam: [6.6, 2.5], seat: [-.34, .72, .95, 'car'], wheels: w4('car', .62, 1.15, -1.1, .27, .9) },
+  tipper: { ml: 'ടിപ്പർ ലോറി', en: 'Tipper lorry', geo: () => lorry({ tipper: true }), paint: 'lorry', hl: 3.8, hw: 1.24, h: 2.9, vmax: 26, acc: 2, grip: 6, brake: 6.2, steer: .56, wb: 4.5, roll: .055, mass: 11, snd: 'bus', cam: [11, 4], seat: [-.6, 1.32, 2.6, 'car'], wheels: w4('bus', 1.0, 2.7, -2.0, .5), big: true },
+  tractor: { ml: 'ട്രാക്ടർ', en: 'Tractor', geo: tractor, paint: 'one', tint: '#b3261b', hl: 1.74, hw: 1.02, h: 2.4, vmax: 11.5, acc: 2.6, grip: 7, brake: 6, steer: .68, wb: 1.95, roll: .04, mass: 2.4, snd: 'tractor', cam: [7, 3], seat: [0, 1.36, -.62, 'car'], wheels: [[.62, .36, 1.25, 1, .72], [-.62, .36, 1.25, 1, .72], [.8, .72, -.7, 0, 1.44], [-.8, .72, -.7, 0, 1.44]].map(([x, y, z, st, s]) => ({ t: 'bus', x, y, z, st, s })), open: true },
+  moped: { ml: 'മോപ്പഡ്', en: 'Moped', geo: moped, paint: 'moped', hl: .96, hw: .32, h: 1.12, vmax: 15.5, acc: 3.4, grip: 8.4, brake: 8, steer: .66, wb: 1.18, roll: 0, mass: .08, snd: 'bike', cam: [4.3, 1.9], seat: [0, .8, -.28, 'bike'], wheels: w2('bike', .62, -.52, .285, .86), two: true },
+  sports: { ml: 'സ്പോർട്സ് ബൈക്ക്', en: 'Sports bike', geo: sports, paint: 'sports', hl: 1.04, hw: .34, h: 1.28, vmax: 48, acc: 8.6, grip: 10.4, brake: 12, steer: .55, wb: 1.36, roll: 0, mass: .17, snd: 'sport', cam: [4.6, 1.9], seat: [0, .86, -.3, 'bike'], pil: [0, .98, -.64], wheels: w2('bike', .7, -.66, .31, .94), two: true },
+  school: { ml: 'സ്കൂൾ വാൻ', en: 'School van', geo: () => van({ stripe: '#17181a', txt: 'schoolV' }), paint: 'one', tint: '#f4b400', hl: 2.52, hw: .97, h: 2.4, vmax: 29, acc: 3.8, grip: 7.6, brake: 9, steer: .55, wb: 2.9, roll: .07, mass: 2.1, snd: 'jeep', cam: [8, 3], seat: [-.42, .95, 1.0, 'car'], wheels: w4('car', .82, 1.45, -1.45, .36, 1.2) },
+  classic: { ml: 'പഴയ കാർ', en: 'Old hatchback', geo: classic, paint: 'classic', hl: 1.68, hw: .75, h: 1.44, vmax: 31, acc: 4.2, grip: 8, brake: 9, steer: .6, wb: 2.17, roll: .06, mass: .7, snd: 'car', cam: [6.2, 2.1], seat: [-.33, .47, .02, 'car'], wheels: w4('car', .62, 1.08, -1.06, .27, .9) }
 };
 export const WHEELS = W_;
 export function buildVehicles() { const G = {}, W = {}; for (const k in VEH) G[k] = VEH[k].geo().build(); for (const k in W_) W[k] = W_[k]().build(); return { G, W }; }
