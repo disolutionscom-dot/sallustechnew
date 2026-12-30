@@ -1,6 +1,6 @@
 // Every surface in the game is painted in code: no image files, no licences to worry about.
 import * as THREE from '../../vendor/three.module.js';
-import { rng, TAU, sat, lerp } from '../util.js';
+import { rng, TAU, sat, lerp, fetchPack } from '../util.js';
 import { SIGNS, BOARDS } from '../data/signs.js';
 import { ROADSIDE } from '../data/roadside.js';
 
@@ -31,7 +31,7 @@ const mul = k => { R *= k; G *= k; B *= k; };
 const mixc = (r, g, b, t) => { R = lerp(R, r, t); G = lerp(G, g, t); B = lerp(B, b, t); };
 
 // Layer ids used by geometry builders.
-export const L = { FLAT: 0, PLASTER: 1, TILE: 2, LATERITE: 3, CONCRETE: 4, SHUTTER: 5, SHEET: 6, WIN: 7, WINM: 8, DOOR: 9, PAVER: 10, WOOD: 11, CURTAIN: 12, WALL: 13, SHOP: 14, JALI: 15, KERB: 16, RAIL: 17, MOSS: 18, PLANK: 19, BUNK: 20, ZIG: 21, TARP: 22, PANEL: 23, SCALLOP: 24, SIGN: 40, BOARD: 41, RSIGN: 42 };
+export const L = { FLAT: 0, PLASTER: 1, TILE: 2, LATERITE: 3, CONCRETE: 4, SHUTTER: 5, SHEET: 6, WIN: 7, WINM: 8, DOOR: 9, PAVER: 10, WOOD: 11, CURTAIN: 12, WALL: 13, SHOP: 14, JALI: 15, KERB: 16, RAIL: 17, MOSS: 18, PLANK: 19, BUNK: 20, ZIG: 21, TARP: 22, PANEL: 23, SCALLOP: 24, CLAD: 25, TILES: 26, GRAVEL: 27, THATCH: 28, BRICK: 29, SIGN: 40, BOARD: 41, RSIGN: 42 };
 
 const layers = [
   // 0 flat paint
@@ -126,10 +126,18 @@ const gLayers = [
   (x, y) => { const n = rd(x * 2, y * 2), m = fb(x * 5, y * 5), p = st(.7, .92, rd(x * 6, y * 6)); set(140, 78, 50, 240, n * 5 - p * 3); mul(.55 + n * .55 + m * .15); mixc(50, 32, 26, p * .7); mixc(60, 70, 40, st(.55, .8, fb(x, y)) * .5); },
 ];
 
-function buildArray(defs, size, nrmAmp) {
-  const n = defs.length, col = new Uint8Array(size * size * 4 * n), nrm = new Uint8Array(size * size * 4 * n), ht = new Float32Array(size * size);
+// photographed surfaces that take the place of the drawn ones: layer number -> pixels
+const PHOTO = {}, PHOTO_N = 30;
+export async function loadSurfaces(src, size) {
+  let b = src instanceof ArrayBuffer ? src : await fetchPack(src); const n = new DataView(b).getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), o = 8 + n;
+  const px = async (k, W = size, Ht = size) => { const [i, l] = H.tex[k], im = new Image(); im.src = URL.createObjectURL(new Blob([new Uint8Array(b, o + i, l)], { type: 'image/webp' })); await im.decode().catch(() => new Promise((r, j) => { im.onload = r; im.onerror = j; })); const c = document.createElement('canvas'); c.width = W; c.height = Ht; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.translate(0, Ht); g.scale(1, -1); g.drawImage(im, 0, 0, W, Ht); URL.revokeObjectURL(im.src); return g.getImageData(0, 0, W, Ht).data; };
+  const leaf = async () => { const W = size >= 512 ? 2048 : 1024, [c, a] = await Promise.all([px('f_c', W, W / 2), px('f_a', W, W / 2)]); for (let i = 0; i < c.length; i += 4) c[i + 3] = a[i]; PHOTO.leaf = [new Uint8Array(c.buffer), W, W / 2]; };
+  await Promise.all([leaf()].concat(Object.keys(H.tex).filter(k => k[0] === 'c').map(async k => { const l = +k.slice(2), [c, m] = await Promise.all([px(k), px('n_' + l)]); for (let i = 0; i < c.length; i += 4) { c[i + 3] = m[i + 2]; const x = m[i] / 127.5 - 1, y = m[i + 1] / 127.5 - 1; m[i + 2] = 127.5 + 127.5 * Math.sqrt(Math.max(0, 1 - x * x - y * y)); m[i + 3] = 255; } PHOTO[l] = [c, m]; })));
+}
+function buildArray(defs, size, nrmAmp, base = 0, count = defs.length) {
+  const n = count, col = new Uint8Array(size * size * 4 * n), nrm = new Uint8Array(size * size * 4 * n), ht = new Float32Array(size * size);
   for (let l = 0; l < n; l++) {
-    const f = defs[l]; let o = l * size * size * 4;
+    let o = l * size * size * 4; const ph = PHOTO[base + l]; if (ph) { col.set(ph[0], o); nrm.set(ph[1], o); continue; } const f = defs[l] || defs[0];
     for (let y = 0, i = 0; y < size; y++) for (let x = 0; x < size; x++, i++, o += 4) { f((x + .5) / size, (y + .5) / size); col[o] = R < 0 ? 0 : R > 255 ? 255 : R; col[o + 1] = G < 0 ? 0 : G > 255 ? 255 : G; col[o + 2] = B < 0 ? 0 : B > 255 ? 255 : B; col[o + 3] = A; ht[i] = H; }
     o = l * size * size * 4; const k = nrmAmp * size / 512;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++, o += 4) {
@@ -168,13 +176,16 @@ function boardAtlas(S) {
 }
 // Boards of the bus road, packed on one sheet. UV[id] = [u0, v0, u1, v1]
 export const UV = {};
-function roadsideAtlas(S) {
-  const c = canvas(S, S), g = c.getContext('2d'), k = S / 2048, list = Object.entries(ROADSIDE).map(([id, [w, h, bg, fg, ln, o = {}]]) => { const px = (o.px || 68) * k; return { id, W: Math.min(S - 4, Math.round(w * px)), H: Math.max(12, Math.round(h * px)), bg, fg, ln, o }; }).sort((a, b) => b.H - a.H || b.W - a.W); g.fillStyle = '#777'; g.fillRect(0, 0, S, S); let x = 2, y = 2, row = 0;
+// boards that do not all fit are painted a little smaller
+function roadsideAtlas(S) { for (let f = 1; ; f *= .95) { const t = paintBoards(S, f); if (t || f < .6) return t || paintBoards(S, f, true); } }
+function paintBoards(S, fit, force) {
+  const c = canvas(S, S), g = c.getContext('2d'), k = S / 2048 * fit, list = Object.entries(ROADSIDE).map(([id, [w, h, bg, fg, ln, o = {}]]) => { const px = (o.px || 68) * k; return { id, W: Math.min(S - 4, Math.round(w * px)), H: Math.max(12, Math.round(h * px)), bg, fg, ln, o }; }).sort((a, b) => b.H - a.H || b.W - a.W); g.fillStyle = '#777'; g.fillRect(0, 0, S, S); let x = 2, y = 2, row = 0;
   for (const q of list) {
-    if (x + q.W + 2 > S) { x = 2; y += row + 4; row = 0; } if (y + q.H + 2 > S) { console.warn('roadside sheet full at', q.id); UV[q.id] = [0, 0, .01, .01]; continue; } const { W, H, o, ln } = q; row = Math.max(row, H); g.save(); g.translate(x, y); g.beginPath(); g.rect(-2, -2, W + 4, H + 4); g.clip(); if (o.g) { const l = g.createLinearGradient(0, 0, W * .25, H); l.addColorStop(0, q.bg); l.addColorStop(1, o.g); g.fillStyle = l; } else g.fillStyle = q.bg; g.fillRect(-2, -2, W + 4, H + 4);
+    if (x + q.W + 2 > S) { x = 2; y += row + 4; row = 0; } if (y + q.H + 2 > S) { if (!force) return null; console.warn('roadside sheet full at', q.id); UV[q.id] = [0, 0, .01, .01]; continue; } const { W, H, o, ln } = q; row = Math.max(row, H); g.save(); g.translate(x, y); g.beginPath(); g.rect(-2, -2, W + 4, H + 4); g.clip(); if (o.g) { const l = g.createLinearGradient(0, 0, W * .25, H); l.addColorStop(0, q.bg); l.addColorStop(1, o.g); g.fillStyle = l; } else g.fillStyle = q.bg; g.fillRect(-2, -2, W + 4, H + 4);
     if (o.paint) { const r = rng(W); for (let i = 0; i < W / 3; i++) { g.fillStyle = `rgba(${r() < .5 ? '90,86,74' : '255,253,244'},${.05 + r() * .12})`; g.fillRect(r() * W, r() * H * .6, 1 + r() * 9 * k, H * (.2 + r() * .8)); } }
     if (o.b) { g.strokeStyle = o.b; g.lineWidth = Math.max(1.5, H * .035); g.strokeRect(g.lineWidth, g.lineWidth, W - 2 * g.lineWidth, H - 2 * g.lineWidth); }
-    let lx = 0, rw = W; if (o.e) { g.fillStyle = q.fg; if (o.e === 'F') { const cx = W - H * .55, cy = H * .5; for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#ffd9e6' : '#ffffff'; g.beginPath(); g.ellipse(cx + Math.cos(i * 1.047) * H * .17, cy + Math.sin(i * 1.047) * H * .17, H * .17, H * .1, i * 1.047, 0, TAU); g.fill(); } g.fillStyle = '#ffd24a'; g.beginPath(); g.arc(cx, cy, H * .08, 0, TAU); g.fill(); rw = W - H * 1.05; } else if (o.e === 'U') { g.globalAlpha = .16; g.beginPath(); g.arc(W * .84, H * .5, H * .4, 0, TAU); g.fill(); g.globalAlpha = 1; } else { const s2 = H * .62; g.fillRect(H * .2, H * .19, s2, s2); g.fillStyle = q.bg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${s2 * .8}px ${FONT}`; g.fillText(o.e, H * .2 + s2 / 2, H * .53); lx = H * .85; rw = W - lx; } }
+    let lx = 0, rw = W; if (o.e && o.e[0] !== 'T') { g.fillStyle = q.fg; if (o.e === 'F') { const cx = W - H * .55, cy = H * .5; for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#ffd9e6' : '#ffffff'; g.beginPath(); g.ellipse(cx + Math.cos(i * 1.047) * H * .17, cy + Math.sin(i * 1.047) * H * .17, H * .17, H * .1, i * 1.047, 0, TAU); g.fill(); } g.fillStyle = '#ffd24a'; g.beginPath(); g.arc(cx, cy, H * .08, 0, TAU); g.fill(); rw = W - H * 1.05; } else if (o.e === 'U') { g.globalAlpha = .16; g.beginPath(); g.arc(W * .84, H * .5, H * .4, 0, TAU); g.fill(); g.globalAlpha = 1; } else { const s2 = H * .62; g.fillRect(H * .2, H * .19, s2, s2); g.fillStyle = q.bg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${s2 * .8}px ${FONT}`; g.fillText(o.e, H * .2 + s2 / 2, H * .53); lx = H * .85; rw = W - lx; } }
+    if (o.e === 'T' || o.e === 'TT') { const cat = (cx, dir) => { const R0 = H * .40, cy = H * .52; g.save(); g.translate(cx, cy); g.scale(dir, 1); for (const s of [-1, 1]) { g.fillStyle = '#d9781c'; g.beginPath(); g.arc(s * R0 * .62, -R0 * .62, R0 * .30, 0, TAU); g.fill(); g.fillStyle = '#2a1a10'; g.beginPath(); g.arc(s * R0 * .62, -R0 * .62, R0 * .15, 0, TAU); g.fill(); } g.fillStyle = '#e88a24'; g.beginPath(); g.ellipse(0, 0, R0 * .94, R0 * .88, 0, 0, TAU); g.fill(); g.fillStyle = '#f7ead2'; g.beginPath(); g.ellipse(0, R0 * .42, R0 * .52, R0 * .40, 0, 0, TAU); g.fill(); g.strokeStyle = '#1c120c'; g.lineWidth = R0 * .10; g.lineCap = 'round'; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(s * R0 * .88, (-.28 + i * .30) * R0); g.lineTo(s * R0 * .50, (-.16 + i * .24) * R0); g.stroke(); } for (const x of [-.18, 0, .18]) { g.beginPath(); g.moveTo(x * R0 * 1.3, -R0 * .80); g.lineTo(x * R0, -R0 * .48); g.stroke(); } g.fillStyle = '#f2d23c'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * R0 * .32, -R0 * .12, R0 * .15, R0 * .11, s * .3, 0, TAU); g.fill(); } g.fillStyle = '#120c08'; for (const s of [-1, 1]) { g.beginPath(); g.arc(s * R0 * .32, -R0 * .12, R0 * .06, 0, TAU); g.fill(); } g.beginPath(); g.moveTo(-R0 * .13, R0 * .20); g.lineTo(R0 * .13, R0 * .20); g.lineTo(0, R0 * .36); g.fill(); g.lineWidth = R0 * .05; g.beginPath(); g.moveTo(0, R0 * .36); g.lineTo(0, R0 * .52); g.stroke(); g.restore(); }; cat(H * .56, 1); lx = H * 1.05; rw = W - lx; if (o.e === 'TT') { cat(W - H * .56, -1); rw -= H * 1.05; } }
     g.textAlign = 'center'; g.textBaseline = 'middle'; const n = ln.length, ws = n === 1 ? [1] : n === 2 ? [o.s ?? .62, 1 - (o.s ?? .62)] : n === 3 ? [.42, .34, .24] : [.2, .2, .4, .2]; let yy = H * .06; const HH = H * .88; ln.forEach((t, i) => { const hh = HH * ws[i], cx = lx + rw / 2; g.fillStyle = q.fg; fitText(g, t, rw * .92, hh * (n === 1 ? .74 : .82), i ? 700 : 800); g.fillText(t, cx, yy + hh * .56); yy += hh; });
     if (o.paint) { g.globalCompositeOperation = 'source-atop'; const r = rng(W + 5); for (let i = 0; i < W / 5; i++) { g.fillStyle = `rgba(216,210,192,${r() * .35})`; g.fillRect(r() * W, r() * H, 1 + r() * 5 * k, 1 + r() * 9 * k); } g.globalCompositeOperation = 'source-over'; }
     g.restore(); UV[q.id] = [x / S, 1 - (y + H) / S, (x + W) / S, 1 - y / S]; x += W + 4;
@@ -186,6 +197,7 @@ export function tex(c, srgb = true) { const t = new THREE.CanvasTexture(c); if (
 // --- foliage ------------------------------------------------------------------
 // One 4x2 atlas: palm frond, broad leaf clump, banana leaf, fern/grass, bush, hibiscus, casuarina, palm crown (card)
 function foliageAtlas(S) {
+  if (PHOTO.leaf) { const t = new THREE.DataTexture(PHOTO.leaf[0], PHOTO.leaf[1], PHOTO.leaf[2], THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }
   const c = canvas(S, S / 2), g = c.getContext('2d'), q = S / 4, r = rng(5);
   const cell = (i, f) => { g.save(); g.translate((i % 4) * q, ((i / 4) | 0) * q); g.beginPath(); g.rect(1, 1, q - 2, q - 2); g.clip(); f(q); g.restore(); };
   const col = (h, s, l) => `hsl(${h},${s}%,${l}%)`;
@@ -212,8 +224,8 @@ function foliageAtlas(S) {
 export const T = {};
 export function buildTextures(q) {
   baseNoise();
-  [T.arr, T.arrN] = buildArray(layers, q.tex, 1.0);
-  [T.gnd, T.gndN] = buildArray(gLayers, q.tex, 1.1);
+  [T.arr, T.arrN] = buildArray(layers, q.tex, 1.0, 0, PHOTO_N);
+  [T.gnd, T.gndN] = buildArray(gLayers, q.tex, 1.1, 40);
   T.sign = signAtlas(q.tex >= 512 ? 2048 : 1024); T.board = boardAtlas(q.tex >= 512 ? 2048 : 1024); T.route = roadsideAtlas(q.tex >= 512 ? 2048 : 1024); T.leaf = foliageAtlas(q.tex >= 512 ? 2048 : 1024);
   // shared tileable noise: r fbm, g ridged, b white, a fbm2
   const n = new Uint8Array(NS * NS * 4); for (let i = 0; i < NS * NS; i++) { n[i * 4] = sat(FB[i]) * 255; n[i * 4 + 1] = sat(RG[i]) * 255; n[i * 4 + 2] = WH[i] * 255; n[i * 4 + 3] = sat(FB[(i * 7 + 4099) % (NS * NS)]) * 255; }

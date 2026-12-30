@@ -23,7 +23,7 @@ function roadMaterial() {
       float lane=step(2.5,cls); float kind=lane*(step(sd,.17)+2.*step(.17,sd)*step(sd,.29));
       float rt=step(1.1,cls)*step(cls,1.4), shw=vS.x;
       float edge=hw+(n2-.55)*mix(mix(.35,.6,rt),.85,step(1.5,cls))+(n3-.5)*mix(.35,.55,rt); float asp=smoothstep(edge+.12,edge-.12,au);
-      float sh=1.-smoothstep(hw+shw*mix(.35,.62,rt),hw+shw,au+(n1-.5)*1.7+(n3-.5)*.5);
+      float sh=1.-smoothstep(hw+shw*mix(.35,.62,rt),hw+shw,au+(n1-.5)*1.7+(n3-.5)*.5); sh*=mix(1.,smoothstep(-.8,.2,e),step(hw,30.)); // no soil across the mouth of a side road
       vec4 A=texture(tG,vec3(w/2.4,0.)), S=texture(tG,vec3(w/3.7,1.)); vec3 soil=S.rgb*(.80+.42*n1)*mix(vec3(1.),vec3(1.02,.96,.88),n4);
       // sun-bleached tar, lighter where wheels polish it, with cut-and-filled repairs
       vec3 col=A.rgb*mix(vec3(.74,.73,.71),vec3(.94,.90,.84),smoothstep(0.,2.6,cls)*.75+n4*.35)*(.86+.28*n1); col*=mix(.93,1.08,texture2D(tN,w/9.7).r)*mix(vec3(1.02,1.,.96),vec3(1.13,1.02,.90),step(.6,cls));
@@ -36,7 +36,7 @@ function roadMaterial() {
       // markings
       float mk=0., yl=0.; float wear=smoothstep(.12,.55,n3*.5+n2*.45-.02+(cls<.5?.12:0.)); float ds=step(fract(s/7.5),.42);
       if(cls<.5){ mk=ds*smoothstep(.09,.055,abs(au-4.05)); mk=max(mk,smoothstep(.085,.05,abs(au-hw+.42))); yl=smoothstep(.085,.05,abs(au-.72)); }
-      else if(rt>.5){ float k1=texture2D(tN,vec2(s/310.+sd,.3)).r, k2=texture2D(tN,vec2(s/270.+sd+.5*step(0.,u),.7)).r; mk=.75*ds*smoothstep(.075,.045,au)*smoothstep(.46,.50,k1); mk=max(mk,.8*smoothstep(.07,.04,abs(au-hw+.34))*smoothstep(.49,.52,k2)); }
+      else if(rt>.5){ float k1=texture2D(tN,vec2(s/310.+sd,.3)).r, k2=texture2D(tN,vec2(s/270.+sd+.5*step(0.,u),.7)).r; mk=.75*ds*smoothstep(.075,.045,au)*smoothstep(.46,.50,k1); mk=max(mk,.8*smoothstep(.07,.04,abs(au-hw+.34))*smoothstep(.57,.60,k2)); }
       else if(cls<1.5){ mk=ds*smoothstep(.085,.05,au); mk=max(mk,.8*smoothstep(.075,.045,abs(au-hw+.3))*(.35+.65*town)); }
       else if(cls<2.5) mk=.55*ds*smoothstep(.08,.045,au);
       mk*=step(.6,e); yl*=step(5.,e);

@@ -110,13 +110,15 @@ function roundCorners(p, R) {
 function buildRoads(D) {
   const { X0, Z0 } = M, N = D.nodes, nodes = [];
   for (let i = 0; i < N.length; i += 2) nodes.push({ x: X0 + N[i] / 4, z: Z0 + N[i + 1] / 4, e: [], r: 0 });
+  // Colony Gate: the lane to the west meets the road beside the painted wall, 7 m nearer to Kannur than the map has it
+  const cg = nodes[1604], cx = cg.x, cz = cg.z, cdx = 4.08, cdz = 6.05; cg.x += cdx; cg.z += cdz;
   const edges = [], E = D.edges; let q = 0;
   // Poothappara: the bus road runs straight on; the two short links beside it are side lanes
   E[1531 * 5 + 2] = 1; E[1531 * 5 + 3] = E[158 * 5 + 3]; E[1529 * 5 + 2] = 2; E[1529 * 5 + 3] = 0; E[1532 * 5 + 2] = 3; E[1532 * 5 + 3] = 0; E[93 * 5 + 2] = 1; E[3277 * 5 + 2] = 1; E[33 * 5 + 2] = 1;
   for (let i = 0, id = 0; i < E.length; i += 5, id++) {
     const a = E[i], b = E[i + 1], c = E[i + 2], n = E[i + 3], m = E[i + 4], raw = [];
     for (let k = 0; k < m; k++, q += 2) raw.push([X0 + D.epts[q] / 4, Z0 + D.epts[q + 1] / 4]);
-    raw[0] = [nodes[a].x, nodes[a].z]; raw[m - 1] = [nodes[b].x, nodes[b].z];
+    raw[0] = [nodes[a].x, nodes[a].z]; raw[m - 1] = [nodes[b].x, nodes[b].z]; if (id === 1609) for (let k = 1; k < m - 1; k++) { const w = Math.min(1, Math.max(0, 1 - (hyp(raw[k][0] - cx, raw[k][1] - cz) - 20) / 38)); raw[k][0] += cdx * w; raw[k][1] += cdz * w; }
     const sm = roundCorners(raw, CORNER[c]), P = [sm[0]];
     for (let k = 1; k < sm.length; k++) {
       const u = P[P.length - 1], v = sm[k], l = hyp(v[0] - u[0], v[1] - u[1]);

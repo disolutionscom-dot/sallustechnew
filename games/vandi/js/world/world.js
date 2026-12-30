@@ -8,6 +8,7 @@ import { buildFlora, KINDS, TREE_KEYS } from './flora.js';
 import { PROPS } from './props.js';
 import { lin } from './geo.js';
 import { proj, inYard } from './corridor.js';
+import { footprint, place as setFp, Grid, touch, hit, STEP, HEAD } from './solid.js';
 import { rng, h01, hash2, clamp, lerp, TAU, hyp, sat } from '../util.js';
 
 const CS = 128, F = 12;
@@ -32,10 +33,12 @@ class Clear {
   push(...l) { for (const c of l) { const R = c[2] + 6; for (let i = Math.floor((c[0] - R) / 32); i <= Math.floor((c[0] + R) / 32); i++) for (let j = Math.floor((c[1] - R) / 32); j <= Math.floor((c[1] + R) / 32); j++) { const k = i * 8192 + j; let a = this.g.get(k); if (!a) this.g.set(k, a = []); a.push(c); } } }
   hit(x, z, r) { const a = this.g.get(Math.floor(x / 32) * 8192 + Math.floor(z / 32)); if (a) for (const c of a) if ((c[0] - x) ** 2 + (c[1] - z) ** 2 < (c[2] + r) ** 2) return true; return false; }
 }
+// props that stop a body, and those too flat or too high to matter
+const HARD = new Set(['wallL', 'wallP', 'wallH', 'wallM', 'wallW', 'wallC', 'wallB', 'wallS', 'wallN', 'gate', 'gateB', 'rail', 'picket', 'pot', 'well', 'stall', 'shelter', 'hoard', 'stone', 'bench', 'bin', 'lamp2', 'xfmr']), NOFLOOR = new Set(['rail', 'picket', 'pot', 'hoard', 'lamp2', 'xfmr', 'stone']);
 const UNDER = new Set(['bush', 'hibi', 'grass', 'fern', 'shrub', 'vine', 'fallen']), WORSHIP = ['temple', 'mosque', 'church'], FINE = new Set(['rail', 'gate', 'gateB', 'picket', 'pot', 'stall', 'lampArm', 'bench', 'bin']), FLATP = new Set(['rail', 'picket', 'pot', 'lampArm']);
 export class World {
   constructor(scene, renderer, q) {
-    this.scene = scene; this.q = q; this.cells = new Map(); this.stat = staticMaterial(); this.depth = instDepth(); this.leafDepth = instDepth(true); this.pools = {}; this.last = { x: 1e9, z: 0, yaw: 9, p: 9 }; this.queue = []; this.clear = new Clear(); this.extra = []; this.fixed = new Map();
+    this.scene = scene; this.q = q; this.cells = new Map(); this.stat = staticMaterial(); this.depth = instDepth(); this.leafDepth = instDepth(true); this.pools = {}; this.last = { x: 1e9, z: 0, yaw: 9, p: 9 }; this.queue = []; this.clear = new Clear(); this.extra = []; this.fixed = new Map(); this.fps = {}; this.hard = new Grid(); this.stamp = 0;
     const near = buildProtos(1), far = buildProtos(0); for (const k in PROTO) { this.pools[k] = [new Pool(scene, near[k], this.stat, this.depth, { cast: true }), new Pool(scene, far[k], this.stat, this.depth, { cast: false })]; }
     const fl = this.flora = buildFlora(renderer); for (const k in KINDS) { const f = fl[k]; this.pools[k] = TREE_KEYS.includes(k) ? [new Pool(scene, f.near, fl.leafMat, this.leafDepth, { cast: true }), new Pool(scene, f.mid, fl.leafMat, this.leafDepth, { cast: false }), new Pool(scene, f.far, fl.farMat, null, {})] : [new Pool(scene, f.near, fl.leafMat, this.leafDepth, { cast: k !== 'grass' && k !== 'fern' && k !== 'fallen' })]; }
     for (const k in PROPS) this.pools[k] = [new Pool(scene, PROPS[k]().build(), this.stat, this.depth, { cast: !FLATP.has(k) })];
@@ -59,7 +62,18 @@ export class World {
   // hand-placed things: instances, colliders and parking spots that belong to a cell
   at(x, z) { const k = Math.floor((z - M.Z0) / CS) * 4096 + Math.floor((x - M.X0) / CS); let f = this.fixed.get(k); if (!f) this.fixed.set(k, f = { inst: [], park: [], col: [] }); return f; }
   put(k, x, z, h = 0, { y = null, s = 1, sx = s, sy = s, sz = s, seed = .5, c = [1, 1, 1], idx = 0, dy = 0 } = {}) { this.at(x, z).inst.push([k, x, (y ?? ground(x, z)) + dy, z, h, sx, sy, sz, seed, c[0], c[1], c[2], idx]); }
-  solid(x, z, hw, hd, h, top = 99, y = 0) { this.at(x, z).col.push({ x, z, hw, hd, c: Math.cos(h), s: Math.sin(h), top, r: hyp(hw, hd), kind: 'b', y }); }
+  solid(x, z, hw, hd, h, top = 99, y = 0) { const o = { x, z, hw, hd, c: Math.cos(h), s: Math.sin(h), top, ty: top > 50 ? 1e9 : ground(x, z) + y + top, r: hyp(hw, hd), kind: 'b', y }; this.at(x, z).col.push(o); return o; }
+  // the shape of a house or prop as boxes, worked out once from its triangles
+  shape(k) { let f = this.fps[k]; if (!f) { const p = this.pools[k]; f = this.fps[k] = p ? footprint(p[0].src, { floors: !NOFLOOR.has(k) }) : { w: [], f: [] }; } return f; }
+  // The real footprint knows nothing of steps and porches: ease a house back until all of it is off the road, or leave the plot empty
+  ease(i, k, sx, sz) {
+    const f = this.shape(k), B = M.B, C = Math.cos(B.a[i]), S = Math.sin(B.a[i]); if (!f.ext) { const e = f.ext = [1e9, -1e9, 1e9, -1e9]; for (const L of [f.w, f.f]) for (const q of L) { e[0] = Math.min(e[0], q[0] - q[2]); e[1] = Math.max(e[1], q[0] + q[2]); e[2] = Math.min(e[2], q[1] - q[3]); e[3] = Math.max(e[3], q[1] + q[3]); } }
+    const [a, b, c, d] = f.ext, R = hyp(Math.max(-a, b) * sx, Math.max(-c, d) * sz), o = {}; let x = B.x[i], z = B.z[i], ok = false;
+    for (let n = 0; n < 7; n++) { if (roadClear(x, z, R + 2) > R + .3) { ok = true; break; } let need = 0, nx = 0, nz = 0; for (let j = 0; j < 16; j++) { const t = (j % 4) / 4, sd = j >> 2, u = sd === 0 ? lerp(a, b, t) : sd === 1 ? b : sd === 2 ? lerp(b, a, t) : a, v = sd === 0 ? c : sd === 1 ? lerp(c, d, t) : sd === 2 ? d : lerp(d, c, t), px = x + C * u * sx + S * v * sz, pz = z - S * u * sx + C * v * sz; if (!nearRoad(px, pz, 14, 3, o) || !o.e) continue; const g = Math.sign((x - o.px) * o.tz - (z - o.pz) * o.tx) || 1, w = o.e.hw + .3 - ((px - o.px) * o.tz - (pz - o.pz) * o.tx) * g; o.e = null; if (w > need) { need = w; nx = o.tz * g; nz = -o.tx * g; } } if (need < .02) { ok = true; break; } x += nx * need; z += nz * need; }
+    const mv = hyp(x - B.x[i], z - B.z[i]); if (!ok || mv > 6.5) return false; if (mv < .01) return true;
+    if (mv > 1) { let hit = false; M.bg.near(x, z, 26, j => { if (j === i || B.t[j] === 99) return; const cc = Math.cos(B.a[j]), ss = Math.sin(B.a[j]), dx = x - B.x[j], dz = z - B.z[j], m = Math.min(b * sx, d * sz) * .6; if (Math.abs(cc * dx - ss * dz) < B.w[j] / 2 + m && Math.abs(ss * dx + cc * dz) < B.d[j] / 2 + m) { hit = true; return true; } }); if (hit) return false; }
+    B.x[i] = x; B.z[i] = z; return true;
+  }
   post(x, z, r, top = 8) { this.at(x, z).col.push({ x, z, r, kind: 'p', cyl: 1, top }); }
   blocked(x, z, r) { return this.clear.hit(x, z, r) || inYard(x, z, r); }
   gen(ci, cj) {
@@ -73,9 +87,9 @@ export class World {
     for (const i of own) {
       const t = B.t[i]; if (t === 99 || self.blocked(B.x[i], B.z[i], 2)) continue; const cand = TYPES[t] || TYPES[1], w = B.w[i], d = B.d[i]; let best = cand[0], bs = 1e9; const j = r();
       cand.forEach((k, q) => { const [a, b] = PROTO[k], s = Math.abs(Math.log(w / a)) + Math.abs(Math.log(d / b)) + ((j * cand.length + q) % cand.length) * .22; if (s < bs) { bs = s; best = k; } });
-      const [a, b] = PROTO[best], sx = clamp(w / a, .55, 1.9), sz = clamp(d / b, .55, 1.9), sy = clamp(Math.sqrt((sx + sz) / 2), .84, 1.12) * (.96 + r() * .1), x = B.x[i], z = B.z[i], c = lin(r.pick(PAINT)), y = ground(x, z);
+      const [a, b] = PROTO[best], sx = clamp(w / a, .55, 1.9), sz = clamp(d / b, .55, 1.9), sy = clamp(Math.sqrt((sx + sz) / 2), .84, 1.12) * (.96 + r() * .1), c = lin(r.pick(PAINT)); if (!self.ease(i, best, sx, sz)) { B.t[i] = 99; continue; } const x = B.x[i], z = B.z[i], y = ground(x, z);
       put(best, x, y, z, B.a[i], sx, sy, sz, r(), c, r.int(64) / 255); box(x, z, a * sx / 2, b * sz / 2, B.a[i], 99, 'b'); mine.push(i);
-      if (t < 6 && r() < .17) put('well', x + Math.cos(B.a[i]) * (a * sx / 2 + 3), y, z - Math.sin(B.a[i]) * (a * sx / 2 + 3), 0);
+      if (t < 6 && r() < .17) { const X = x + Math.cos(B.a[i]) * (a * sx / 2 + 3), Z = z - Math.sin(B.a[i]) * (a * sx / 2 + 3); if (roadClear(X, Z, 6) > 1.4) put('well', X, y, Z, 0); }
       if (t < 6 && w > 9 && r() < .22) { const f = b * sz / 2 + 3, X = x + Math.sin(B.a[i]) * f, Z = z + Math.cos(B.a[i]) * f; if (roadClear(X, Z, 12) > 2.4) park.push({ x: X, z: Z, h: B.a[i] + (r() < .5 ? 0 : Math.PI), home: 1 }); }
     }
     for (const w of this.worship) if (inside(w.x, w.z)) { put(w.k, w.x, ground(w.x, w.z), w.z, w.h, w.s, w.s, w.s, .5, null, 0); const [a, b] = PROTO[w.k]; box(w.x, w.z, a * w.s / 2, b * w.s / 2, w.h, 99, 'b'); }
@@ -112,24 +126,35 @@ export class World {
         each(260, 90 + (id % 5) * 9, (k, s) => { const sd = k % 2 ? 1 : -1, [x, z] = side(sd * (e.hw + 3.4)); if (onBridge(s) || roadClear(x, z, 9, id) < 3 || col.some(c => c.kind === 'b' && inBox(c, x, z, 3.2))) return; const h = Math.atan2(-p.tz * -sd, p.tx * -sd) + Math.PI; const f = Math.atan2(p.x - x, p.z - z); put('shelter', x, ground(x, z), z, f, 1, 1, 1, .4, null, (id * 7 % 64) / 255); box(x, z, 3, 1.3, f, 2.6, 'b'); });
         each(170, 60 + (id % 7) * 11, (k, s, a) => { const sd = a < .5 ? 1 : -1, [x, z] = side(sd * (e.hw + 5.2)); if (onBridge(s) || roadClear(x, z, 9, id) < 3 || shore(x, z) < 20 || col.some(c => c.kind === 'b' && inBox(c, x, z, 4))) return; put('hoard', x, ground(x, z), z, Math.atan2(p.tx, p.tz) + (sd > 0 ? Math.PI : 0) - sd * .35, 1, 1, 1, a, null, ((id * 3 + k) % 8) / 255); col.push({ x, z, r: .5, kind: 'p', cyl: 1, top: 7 }); });
         each(58, 21, (k, s, a, b) => { const sd = b < .5 ? 1 : -1, [x, z] = side(sd * (e.hw + 2.6)); if (onBridge(s) || a > .42 || roadClear(x, z, 7, id) < 1.5 || col.some(c => c.kind === 'b' && inBox(c, x, z, 1))) return; const f = Math.atan2(p.x - x, p.z - z); put('stall', x, ground(x, z) + .02, z, f, 1, 1, 1, a, lin(['#2f7fc4', '#d9772b', '#3f9a5a', '#c0392b', '#e8c13a'][(b * 91 | 0) % 5])); box(x, z, 1.3, .6, f, 2.3, 'w'); });
-        each(1000, 14, (k, s) => { const [x, z] = side(e.hw + .9); put('stone', x, ground(x, z), z, Math.atan2(-p.tx, -p.tz)); });
+        each(1000, 14, (k, s) => { const [x, z] = side(e.hw + .9); if (roadClear(x, z, 6) > .5) put('stone', x, ground(x, z), z, Math.atan2(-p.tx, -p.tz)); });
         // avenue trees
         if (e.c === 1 || town < .3) for (const sd of [1, -1]) each(27, 13 + sd * 5, (k, s, a, b) => { const [x, z] = side(sd * (e.hw + 3.2 + b * 2)); if (a > .34 || onBridge(s) || density(x, z) > .42 || shore(x, z) < 30 || roadClear(x, z, 9, id) < 2 || col.some(c => c.kind === 'b' && inBox(c, x, z, 1.4))) return; const kk = a < .1 ? 'rain' : a < .22 ? 'mango' : 'teak', q = .8 + b * .35; put(kk, x, ground(x, z), z, b * 6.3, q, q, q, a, [1, 1, 1]); col.push({ x, z, r: KINDS[kk][1] * q, kind: 't', cyl: 1, top: 9 }); });
       } else each(11, 5, (k, s, a, b) => { if (a < .035 && !onBridge(s)) { const [x, z] = side(e.hw - .75); park.push({ x, z, h: Math.atan2(p.tx, p.tz), r: b, small: 1 }); } });
     }
     // --- plants in the plots between
-    const FX = this.fixed.get(cj * 4096 + ci); if (FX) for (const c of FX.col) col.push(c); const place = (n, pick, clr, minShore) => { for (let i = 0; i < n; i++) { const x = x0 + r() * CS, z = z0 + r() * CS, s = shore(x, z); if (s < minShore) continue; const k = pick(x, z, s); if (!k) continue; const rad = KINDS[k][1]; if (roadClear(x, z, 7) < clr + rad || railDist(x, z) < 5.5 || self.blocked(x, z, 1) || (self.route && proj(x, z, 17))) continue; let bad = false; for (const c of col) if (c.kind === 'b' ? inBox(c, x, z, rad ? 1.1 : .5) : rad && c.kind === 't' && (c.x - x) ** 2 + (c.z - z) ** 2 < 6) { bad = true; break; } if (bad) continue; const q = .82 + r() * .4, v = .84 + r() * .3; put(k, x, ground(x, z), z, r() * TAU, q, q * (.92 + r() * .16), q, r(), [v * (.95 + r() * .12), v, v * (.86 + r() * .14)]); if (rad) col.push({ x, z, r: rad * q, kind: 't', cyl: 1, top: 9 }); } };
+    const FX = this.fixed.get(cj * 4096 + ci); if (FX) for (const c of FX.col) { if (!c.cyl) c.fix = 1; col.push(c); } const place = (n, pick, clr, minShore) => { for (let i = 0; i < n; i++) { const x = x0 + r() * CS, z = z0 + r() * CS, s = shore(x, z); if (s < minShore) continue; const k = pick(x, z, s); if (!k) continue; const rad = KINDS[k][1]; if (roadClear(x, z, 7) < clr + rad || railDist(x, z) < 5.5 || self.blocked(x, z, 1) || (self.route && proj(x, z, 17))) continue; let bad = false; for (const c of col) if (c.kind === 'b' ? inBox(c, x, z, rad ? 1.1 : .5) : rad && c.kind === 't' && (c.x - x) ** 2 + (c.z - z) ** 2 < 6) { bad = true; break; } if (bad) continue; const q = .82 + r() * .4, v = .84 + r() * .3; put(k, x, ground(x, z), z, r() * TAU, q, q * (.92 + r() * .16), q, r(), [v * (.95 + r() * .12), v, v * (.86 + r() * .14)]); if (rad) col.push({ x, z, r: rad * q, kind: 't', cyl: 1, top: 9 }); } };
     const cx = x0 + 64, cz = z0 + 64, dn = density(cx, cz), sh = shore(cx, cz), sea = seaDist(cx, cz); if (sh > -80 && cx < M.X1 + 1200) {
       const k = this.q.trees, g = sat(1 - dn * 1.35); place(Math.round((12 + 66 * g) * k), (x, z, s) => { const u = r(); if (seaDist(x, z) < 190 && s < 140) return u < .62 ? 'palmA' : u < .9 ? 'casu' : 'palmB'; return u < .30 ? 'palmA' : u < .58 ? 'palmB' : u < .68 ? 'areca' : u < .77 ? 'banana' : u < .92 ? 'mango' : u < .96 ? 'teak' : 'rain'; }, .5, sea < 260 ? 62 : 7);
       place(Math.round((18 + 150 * g) * k), () => { const u = r(); return u < .34 ? 'bush' : u < .44 ? 'hibi' : u < .74 ? 'fern' : 'grass'; }, .35, sea < 260 ? 66 : 5);
     }
     const fx = this.fixed.get(cj * 4096 + ci); if (fx) { for (const [k, ...a] of fx.inst) (L[k] || (L[k] = [])).push(...a); for (const q of fx.park) park.push(q); if (fx.wires) for (const v of fx.wires) wires.push(v); }
+    // the hard version of all of it: houses, walls, gates, railings and wells from their own triangles, trunks and posts as circles
+    const hard = new Grid(), solidAt = o => hard.add(o); for (const c of col) if (c.cyl || (c.fix && !c.prop)) { if (c.ty == null) c.ty = c.top > 7 ? 1e9 : ground(c.x, c.z) + c.top; if (c.r > 22) { if (!c.glob) { c.glob = 1; this.hard.add(c); } } else solidAt(c); }
+    for (const k in L) if (PROTO[k] || HARD.has(k)) { const fp = this.shape(k), a = L[k]; for (let i = 0; i < a.length; i += F) for (const o of setFp(fp, a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5], a[i + 6], [], PROTO[k] ? 'b' : 'w')) solidAt(o); }
     for (const k in L) L[k] = new Float32Array(L[k]);
     let wl = null; if (wires.length) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3)); g.computeBoundingSphere(); wl = new THREE.LineSegments(g, this.wireMat); wl.matrixAutoUpdate = false; wl.visible = false; this.scene.add(wl); }
-    return { ci, cj, cx, cz, y: ground(cx, cz), L, col, park, wl, seen: 0 };
+    return { ci, cj, cx, cz, y: ground(cx, cz), L, hard, park, wl, seen: 0 };
   }
   // nearest collider scan around a point
-  near(x, z, r, fn) { const a = Math.floor((x - r - M.X0) / CS), b = Math.floor((x + r - M.X0) / CS), c = Math.floor((z - r - M.Z0) / CS), d = Math.floor((z + r - M.Z0) / CS); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const k = this.cells.get(j * 4096 + i); if (k) for (const o of k.col) if ((o.x - x) ** 2 + (o.z - z) ** 2 < (o.r + r) ** 2) fn(o); } for (const o of this.extra) if ((o.x - x) ** 2 + (o.z - z) ** 2 < (o.r + r) ** 2) fn(o); }
+near(x, z, r, fn) { const q = ++this.stamp, a = Math.floor((x - r - 24 - M.X0) / CS), b = Math.floor((x + r + 24 - M.X0) / CS), c = Math.floor((z - r - 24 - M.Z0) / CS), d = Math.floor((z + r + 24 - M.Z0) / CS); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const k = this.cells.get(j * 4096 + i); if (k) k.hard.near(x, z, r, fn, q); } this.hard.near(x, z, r, fn, q); for (const o of this.extra) if (!o.off && (o.x - x) ** 2 + (o.z - z) ** 2 < (o.r + r) ** 2) fn(o); }
+  // move a round body out of everything it stands in. y is the height of its feet; low things are stepped on, high ones walked under
+  push(x, z, r, y, out) { let any = false; for (let k = 0; k < 4; k++) { let m = 0; this.near(x, z, r, o => { if (o.fl || (o.ty != null && o.ty <= y + STEP) || (o.by != null && o.by > y + HEAD) || !touch(o, x, z, r)) return; x += hit.x; z += hit.z; m++; }); if (!m) break; any = true; } out[0] = x; out[1] = z; return any; }
+  // the highest thing under the feet that can be stood on, or -1e9
+  floor(x, z, y) { let f = -1e9; this.near(x, z, .12, o => { if (o.cyl || o.ty == null || o.ty > y + STEP || o.ty <= f) return; const dx = x - o.x, dz = z - o.z; if (Math.abs(o.c * dx - o.s * dz) < o.hw + .1 && Math.abs(o.s * dx + o.c * dz) < o.hd + .1) f = o.ty; }); return f; }
+  // is there room for a body here?
+  room(x, z, r, y) { let ok = true; this.near(x, z, r, o => { if (ok && !o.fl && !(o.ty != null && o.ty <= y + STEP) && touch(o, x, z, r)) ok = false; }); return ok; }
+  // can one see from a to b? used by the camera, by witnesses and by thrown punches
+  sight(ax, az, bx, bz, y) { const d = hyp(bx - ax, bz - az), n = Math.ceil(d / .5); for (let i = 1; i < n; i++) { const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t; let h = false; this.near(x, z, .05, o => { if (!o.fl && !o.cyl && (o.ty == null || o.ty > y) && touch(o, x, z, .05)) h = true; }); if (h) return false; } return true; }
   load(x, z, R, budget) {
     const ci = Math.floor((x - M.X0) / CS), cj = Math.floor((z - M.Z0) / CS), n = Math.ceil(R / CS); let made = 0;
     if (this.ring !== n) { this.ring = n; this.off = []; for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const d = Math.hypot(i, j); if (d <= n + .5) this.off.push([d, i, j]); } this.off.sort((a, b) => a[0] - b[0]); }

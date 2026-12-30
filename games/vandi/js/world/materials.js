@@ -105,7 +105,7 @@ export function leafMaterial({ map = null, inst = true, alphaTest = .42, side = 
     f = rep(f, '#include <color_fragment>', `{ vec2 ts=vec2(textureSize(map,0)), qx=dFdx(vMapUv*ts), qy=dFdy(vMapUv*ts); float ml=max(0.,.5*log2(max(max(dot(qx,qx),dot(qy,qy)),1e-6))); diffuseColor.a*=1.+ml*.13; } diffuseColor.rgb*=vColor.rgb*vI.rgb; diffuseColor.rgb*=1.-uWet*.22;`);
     // leaves glow a little when the sun is behind them; normals stay soft on both faces
     f = rep(f, '#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\nnormal*=faceDirection;\n#endif');
-    f = rep(f, '#include <emissivemap_fragment>', `{ vec3 vd=(vec4(normalize(vFogV),0.)*viewMatrix).xyz; float bk=pow(max(dot(vd,uSunDir),0.),3.)*vBk; totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*(.10+bk*.60)*vBk; }`);
+    f = rep(f, '#include <emissivemap_fragment>', `{ vec3 vd=(vec4(normalize(vFogV),0.)*viewMatrix).xyz; float bk=pow(max(dot(vd,uSunDir),0.),3.)*vBk; totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*(.04+bk*.34)*vBk; }`);
     if (Q.std) f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.35,uWet*.7);');
     sh.fragmentShader = f; sh.uniforms.uSunCol = U.uSunCol;
   };
@@ -120,7 +120,7 @@ export function vehicleMaterial(atlas) {
   m.onBeforeCompile = sh => {
     common(sh); sh.uniforms.tAt = { value: atlas };
     sh.vertexShader = rep(sh.vertexShader, '#include <common>', '#include <common>\nattribute vec4 aM; attribute vec2 aUv; attribute vec4 iLit; attribute vec3 iPaint; varying vec4 vM; varying vec2 vT; varying vec4 vLt; varying vec3 vPn; varying float vHy;');
-    sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\nvM=aM; vT=aUv; vLt=iLit; vPn=iPaint; vHy=position.y;');
+    sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\nvM=aM; vT=aUv; vLt=iLit; float pk=floor(iPaint.x*.5+.001); vPn=vec3(iPaint.x-pk*2.,iPaint.yz); if(aM.w>8.5&&aUv.y>.8906) vT.x=fract(vT.x+pk*.25); vHy=position.y;'); // the whole part of the paint picks one of four number plates
     let f = sh.fragmentShader;
     f = rep(f, '#include <common>', '#include <common>\nuniform sampler2D tAt; uniform vec3 uHor,uMid; uniform float uTime,uNight,uWet; varying vec4 vM; varying vec2 vT; varying vec4 vLt; varying vec3 vPn; varying float vHy;');
     f = rep(f, '#include <color_fragment>', `diffuseColor.rgb*=vColor.rgb*mix(vec3(1.),vPn,step(.5,vM.z)); float lk=floor(vM.w+.5); if(lk>8.5) diffuseColor.rgb*=texture2D(tAt,vT).rgb; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.2,.12),(1.-smoothstep(.12,.62,vHy))*.34*step(.5,vM.z));`);

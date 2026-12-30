@@ -1,6 +1,6 @@
 // Things that move in the air and the light: rain, dust, smoke, fire, birds, markers, signal lamps, headlight pools.
 import * as THREE from '../../vendor/three.module.js';
-import M, { surface, ground, shore, seaDist } from '../world/map.js';
+import M, { surface, ground, shore, seaDist, roadClear } from '../world/map.js';
 import { U, common } from '../world/materials.js';
 import { clamp, lerp, sat, hyp, TAU, rng } from '../util.js';
 const R = rng(404), soft = (stops, n = 64) => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); stops.forEach(([a, b]) => q.addColorStop(a, b)); g.fillStyle = q; g.fillRect(0, 0, n, n); return new THREE.CanvasTexture(c); };
@@ -23,7 +23,7 @@ export class Fx {
   }
   // ---- traffic lights
   lamps() {
-    const T = this.G.traffic, W = this.G.world, L = this.L = []; for (const s of T.signals) for (const a of s.arms) { const n = s.n, r = (a.end ? a.e.rb : a.e.ra) + 1.2, u = a.e.hw + .75, x = n.x + a.dx * r - a.dz * u, z = n.z + a.dz * r + a.dx * u, h = Math.atan2(a.dz, -a.dx); W.put('signal', x, z, h); W.post(x, z, .16, 6); const y = ground(x, z); for (const [py, pz] of [[2.7, .2], [5.2, 3.4], [5.2, 4.6]]) L.push({ s, a, x: x + a.dz * pz + a.dx * .17, y: y + py, z: z - a.dx * pz + a.dz * .17, h: Math.atan2(a.dx, a.dz) }); }
+    const T = this.G.traffic, W = this.G.world, L = this.L = []; for (const s of T.signals) for (const a of s.arms) { const n = s.n, u = a.e.hw + .75, h = Math.atan2(a.dz, -a.dx); let r = (a.end ? a.e.rb : a.e.ra) + 1.2, x, z, k = 0; do { x = n.x + a.dx * r - a.dz * u; z = n.z + a.dz * r + a.dx * u; r += .9; } while (roadClear(x, z, 12) < .4 && k++ < 22); if (k > 22) continue; /* never on the tar of another road */ W.put('signal', x, z, h); W.post(x, z, .16, 6); const y = ground(x, z); for (const [py, pz] of [[2.7, .2], [5.2, 3.4], [5.2, 4.6]]) L.push({ s, a, x: x + a.dz * pz + a.dx * .17, y: y + py, z: z - a.dx * pz + a.dz * .17, h: Math.atan2(a.dx, a.dz) }); }
     const n = Math.max(1, L.length * 3), g = new THREE.CircleGeometry(.125, 14), m = new THREE.MeshBasicMaterial({ toneMapped: false }); m.onBeforeCompile = common; const I = this.lm = new THREE.InstancedMesh(g, m, n); const q = new THREE.Object3D(); L.forEach((l, i) => { for (let k = 0; k < 3; k++) { q.position.set(l.x, l.y + .2 + (2 - k) * .29, l.z); q.rotation.y = l.h; q.updateMatrix(); I.setMatrixAt(i * 3 + k, q.matrix); I.setColorAt(i * 3 + k, _c.set(0x111111)); } }); I.frustumCulled = false; this.S.add(I);
   }
   // ---- light pools thrown by headlamps

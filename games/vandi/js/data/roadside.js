@@ -72,3 +72,9 @@ Object.assign(B, {
   post1: [1, 1.4, '#c4281c', '#ffe14d', ['നാടകോത്സവം', 'ടൗൺ സ്ക്വയർ'], { px: 130 }], post2: [1, 1.4, '#10506e', '#ffffff', ['വള്ളംകളി', 'അഴീക്കൽ'], { g: '#2f9fc4', px: 130 }], post3: [1, 1.4, '#f2b81c', '#5a120c', ['പുതിയ', 'പടം!'], { g: '#e8641c', px: 130 }], post4: [1, 1.4, '#f4f1e4', '#17713f', ['രക്തദാന', 'ക്യാമ്പ്'], { b: '#17713f', px: 130 }],
   no1: [.7, .5, '#0c3f8f', '#ffffff', ['വെള്ളം', 'അതോറിറ്റി'], { px: 130 }], sos: [.9, .8, '#f4c21c', '#141414', ['സ്കൂൾ', 'SLOW'], { b: '#141414', px: 130 }],
 });
+// Colony Gate
+Object.assign(B, {
+cgDiana: [4.75, .72, '#1b2a7a', '#ffffff', ['In Loving Memory of Princess DIANA'], { g: '#2c3d9c', b: '#2f8fe0', px: 165, e: 'F' }], cgTigers: [1.75, .62, '#14223c', '#dfe6ee', ['TIGERS', 'Colony Gate'], { b: '#2a6ab8', px: 150, e: 'T' }], cgTigerLong: [5.3, .66, '#15161b', '#f2c21c', ['"TIGERS" COLONY GATE'], { b: '#2a2c34', px: 150, e: 'TT' }],
+  cgBooks: [1.9, .72, '#c42a24', '#ffffff', ['ലീല സ്റ്റോർ', 'BOOKS & STATIONERY'], { px: 135 }], cgFlex: [.52, 1.75, '#6a2a8a', '#ffe14a', ['പേന', 'ബുക്ക്', 'സിറോക്സ്', '₹2'], { g: '#d9407a', px: 120 }], cgHard: [3.7, .62, '#f0b81c', '#1a1a1c', ['ഗേറ്റ് ഹാർഡ്‌വെയർസ്', 'HARDWARE · TOOLS · PAINT'], { px: 105 }], cgFresh: [3.7, .62, '#1f7a44', '#ffffff', ['അമ്മൂസ് സ്റ്റോർ', 'PROVISIONS · FRUIT · VEGETABLES'], { px: 105 }], cgCool: [3.5, .62, '#1c74b8', '#ffffff', ['കുളിർമ കൂൾബാർ', 'SODA · SARBATH · SNACKS'], { px: 105 }],
+  cgKids: [2, 1, '#eceae2', '#1c5a34', ['കുട്ടികൾ', 'സുരക്ഷിതരാവട്ടെ', 'SLOW · CHILDREN'], { b: '#c9a03a', px: 90 }], cgNote: [.62, .72, '#f2efe4', '#3a3a3c', ['അറിയിപ്പ്', 'NOTICE'], { px: 90 }], cgNote2: [.5, .82, '#f6f0c8', '#7a2a2a', ['ശുചിത്വം', 'KEEP CLEAN'], { px: 90 }], cgWay: [.82, .62, '#0f6a42', '#ffffff', ['കോളനി റോഡ്', '→'], { px: 120 }],
+});

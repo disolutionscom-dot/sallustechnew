@@ -7,7 +7,7 @@ const C = new THREE.Color();
 const cache = {};
 export const lin = h => cache[h] || (cache[h] = (C.set(h), [C.r, C.g, C.b]));
 // metres covered by one texture repeat, per layer
-const SZ = { [L.FLAT]: [2, 2], [L.PLASTER]: [3.4, 3.4], [L.TILE]: [1.88, 1.6], [L.LATERITE]: [1.52, 1.2], [L.CONCRETE]: [3, 3], [L.SHEET]: [1.07, 2.1], [L.PAVER]: [2.4, 2.4], [L.WOOD]: [1.2, 2], [L.CURTAIN]: [4.8, 4.8], [L.WALL]: [3, 1], [L.JALI]: [1, 1], [L.MOSS]: [4, 1], [L.PLANK]: [1.6, 2.4], [L.ZIG]: [2, 2], [L.TARP]: [3, 3], [L.PANEL]: [2.1, 1], [L.SCALLOP]: [1.25, 1] };
+const SZ = { [L.FLAT]: [2, 2], [L.PLASTER]: [3.4, 3.4], [L.TILE]: [1.88, 1.6], [L.LATERITE]: [1.52, 1.2], [L.CONCRETE]: [3.2, 3.2], [L.SHEET]: [1.07, 2.1], [L.PAVER]: [2.4, 2.4], [L.WOOD]: [1.2, 2], [L.CURTAIN]: [4.8, 4.8], [L.WALL]: [3, 1], [L.JALI]: [1, 1], [L.MOSS]: [4, 1], [L.PLANK]: [1.6, 2.4], [L.ZIG]: [2, 2], [L.TARP]: [3, 3], [L.PANEL]: [2.1, 1], [L.SCALLOP]: [1.25, 1], [L.CLAD]: [2.2, 2.2], [L.TILES]: [3, 3], [L.GRAVEL]: [1.8, 1.8], [L.THATCH]: [1.6, 1.6], [L.BRICK]: [1.7, 1.7] };
 const FIT = new Set([L.SHUTTER, L.WIN, L.WINM, L.DOOR, L.SHOP, L.BUNK, L.SIGN, L.BOARD]), TALL = new Set([L.WALL, L.MOSS, L.PANEL, L.SCALLOP]);
 
 export class Geo {

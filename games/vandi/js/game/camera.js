@@ -1,7 +1,7 @@
 // Chase camera with collision, speed feel and a few driving views.
 import * as THREE from '../../vendor/three.module.js';
 import { surface } from '../world/map.js';
-import { inBox } from '../world/world.js';
+import { touch } from '../world/solid.js';
 import { clamp, damp, lerp, wrapPi, hyp, sat } from '../util.js';
 export class ChaseCam {
   constructor(cam, world) { this.cam = cam; this.world = world; this.yaw = 0; this.pitch = .16; this.d = 5; this.mode = 0; this.shake = 0; this.t = new THREE.Vector3(); this.fov = 62; this.roll = 0; this.k = 1; }
@@ -16,7 +16,7 @@ export class ChaseCam {
     D *= 1 + inp.zoom; const k = v ? 14 : 18; this.t.x = damp(this.t.x, tx, k, dt); this.t.y = damp(this.t.y, ty, 9, dt); this.t.z = damp(this.t.z, tz, k, dt); if (hyp(this.t.x - tx, this.t.z - tz) > 9) this.t.set(tx, ty, tz); if (v) { this.t.x = lerp(this.t.x, tx, .7); this.t.z = lerp(this.t.z, tz, .7); }
     const cp = Math.cos(this.pitch), sx = Math.sin(this.yaw) * cp, sy = Math.sin(this.pitch), sz = Math.cos(this.yaw) * cp; const side = v ? 0 : -.42, ox = this.t.x - Math.cos(this.yaw) * side * -1, oz = this.t.z + Math.sin(this.yaw) * side * -1;
     // pull in when a wall is in the way
-    let lim = D; for (let q = .8; q <= D; q += .45) { const x = ox + sx * q, y = this.t.y + sy * q, z = oz + sz * q; let hit = y < surface(x, z, y + 1) + .28; if (!hit) this.world.near(x, z, .3, c => { if (!hit && !c.cyl && y < (c.top > 50 ? 9 : c.top) + 30 * (c.top > 50) && inBox(c, x, z, .22)) hit = true; }); if (hit) { lim = Math.max(.9, q - .5); break; } } this.d = lim < this.d ? damp(this.d, lim, 22, dt) : damp(this.d, lim, 3.2, dt);
+    let lim = D; for (let q = .5; q <= D; q += .3) { const x = ox + sx * q, y = this.t.y + sy * q, z = oz + sz * q; let hit = y < surface(x, z, y + 1) + .28; if (!hit) this.world.near(x, z, .3, c => { if (!hit && !c.fl && !(c.cyl && c.r < .3) && (c.ty == null || y < c.ty + .1) && (c.by == null || y > c.by - .1) && touch(c, x, z, .2)) hit = true; }); if (hit) { lim = Math.max(.9, q - .5); break; } } this.d = lim < this.d ? damp(this.d, lim, 22, dt) : damp(this.d, lim, 3.2, dt);
     const c = this.cam; c.position.set(ox + sx * this.d, this.t.y + sy * this.d, oz + sz * this.d); const gy = surface(c.position.x, c.position.z, c.position.y + 1) + .32; if (c.position.y < gy) c.position.y = gy; if (this.shake > .001) { this.shake *= Math.exp(-dt * 6); c.position.x += (Math.random() - .5) * this.shake; c.position.y += (Math.random() - .5) * this.shake; }
     c.up.set(0, 1, 0); c.lookAt(ox, this.t.y + (v ? .1 : .04), oz); if (Math.abs(this.roll) > .001) c.rotateZ(this.roll); this.setFov((v ? 60 : 58) + sat(sp / 42) * 17, dt); c.updateMatrixWorld();
   }

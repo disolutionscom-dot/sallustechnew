@@ -65,3 +65,9 @@ export class Bus {
   on(k, f) { (this.m[k] || (this.m[k] = [])).push(f); }
   emit(k, a, b) { const l = this.m[k]; if (l) for (const f of l) f(a, b); }
 }
+// One of the packed files in assets/. Some hosts serve only the file types they know, so a pack that
+// travels inside a .wasm file (as its one custom section) is unwrapped here as well.
+export async function fetchPack(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); const b = await r.arrayBuffer(), v = new DataView(b); if (v.getUint32(0, true) !== 0x6d736100) return b;
+  let o = 9, n = 0, s = 0, c; do { c = v.getUint8(o++); n |= (c & 127) << s; s += 7; } while (c & 128); const end = o + n; return b.slice(o + 1 + v.getUint8(o), end);
+}
