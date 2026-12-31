@@ -34,6 +34,7 @@ export const TOOLS = [
 
 export const GAMES = [
   { id: 'vandi', key: 'V', kind: 'game', icon: 'auto', name: 'VANDI', ml: 'വണ്ടി', line: 'Drive the real roads of Kannur in anything with wheels.', more: 'Plays on a phone or a computer. Nothing to install.', href: 'games/vandi/', page: 'games.html', isNew: true, find: 'game vandi kannur drive driving auto rickshaw bus ksrtc bullet kerala azhikkal azhikode theyyam gta open world play car' },
+  { id: 'number-parkour', key: 'J', kind: 'game', icon: 'jump', name: 'Number Parkour', line: 'Jump to the right answer. A maths adventure for ages 5 to 13.', more: 'Five worlds, four languages and no ads. Nothing to install.', href: 'number-parkour.html', page: 'number-parkour.html', open: 'See the game', isNew: true, find: 'game maths math numbers sums times tables kids kid children child learning school education obby parkour runner jump run animals hindi arabic malayalam play' },
 ];
 
 export const APPS = [

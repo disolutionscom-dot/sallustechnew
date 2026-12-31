@@ -23,7 +23,7 @@ function pick(k, from) {
 }
 
 // until someone touches it, the board shows itself off, one key at a time
-const DEMO = ['V', 'I', 'N', 'O', 'M', 'F', 'A', 'G', 'S', 'T', 'P']; let d = 0;
+const DEMO = ['V', 'I', 'N', 'J', 'O', 'M', 'F', 'A', 'G', 'S', 'T', 'P']; let d = 0;
 const demo = () => { timer = setTimeout(() => { if (touched) return; if (!document.hidden && scrollY < innerHeight * .7) kb.press(DEMO[d++ % DEMO.length], 'demo'); demo(); }, 2600); };
 
 // ---------------------------------------------------------------- the headline: each letter gives a little when the page loads and when keys go down

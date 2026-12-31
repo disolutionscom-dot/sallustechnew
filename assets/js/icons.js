@@ -1,4 +1,4 @@
-// Icons: Lucide (ISC licence, lucide.dev) plus brand marks and an auto-rickshaw drawn for this site.
+// Icons: Lucide (ISC licence, lucide.dev) plus brand marks, an auto-rickshaw and a jumping runner drawn for this site.
 // Use: icon("files") returns an <svg> string that takes the colour of the text around it.
 export const ICONS = {
   "files": "<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\" /><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\" /><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\" />",
@@ -112,6 +112,7 @@ export const ICONS = {
   "library": "<path d=\"m16 6 4 14\" /><path d=\"M12 6v14\" /><path d=\"M8 8v12\" /><path d=\"M4 4v16\" />",
   "code": "<path d=\"m16 18 6-6-6-6\" /><path d=\"m8 6-6 6 6 6\" />",
   "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /><path d=\"m9 15 6-6\" />",
+  "jump": "<circle cx=\"15.2\" cy=\"4.3\" r=\"2\"/><path d=\"M13.6 8.2 11.2 13\"/><path d=\"m13.6 8.2 3.5 2.3 3-1.6\"/><path d=\"M13.6 8.2 9.5 7.3 7.2 10\"/><path d=\"m11.2 13 3.8 1.3.6 3.5\"/><path d=\"M11.2 13 8.7 15.6l-3.9-.5\"/><path d=\"M2.5 21h7\"/><path d=\"M14.5 21h7\"/>",
   "auto": "<path d=\"M3 16.5V9.2A3.7 3.7 0 0 1 6.7 5.5H14l4.3 5.8 1.7.9a1.6 1.6 0 0 1 1 1.5v2.8h-1.6\"/><path d=\"M8.9 16.5h6.2\"/><path d=\"M14 5.5v5.8h4.3\"/><path d=\"M6 9h4.5v3.8H6z\"/><circle cx=\"7\" cy=\"17\" r=\"1.9\"/><circle cx=\"17.2\" cy=\"17\" r=\"1.9\"/>",
   "youtube": "<path fill=\"currentColor\" stroke=\"none\" d=\"M21.800 8s-.2-1.400-.8-2c-.8-.8-1.600-.8-2-.9C16.600 5 12 5 12 5s-4.600 0-7 .1c-.4.1-1.200.1-2 .9-.6.6-.8 2-.8 2S2 9.500 2 11v1.500c0 1.500.2 3 .2 3s.2 1.400.8 2c.8.8 1.800.8 2.300.8 1.500.1 6.700.1 6.700.1s4.600 0 7-.2c.4-.1 1.200-.1 2-.9.6-.6.8-2 .8-2S22 13 22 11.500V10c0-1.500-.2-2-.2-2zM9.800 14.700V9.300l5.400 2.700z\"/>",
   "instagram": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.300\" cy=\"6.700\" r=\"1.100\" fill=\"currentColor\" stroke=\"none\"/>",

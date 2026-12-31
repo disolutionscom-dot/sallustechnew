@@ -17,7 +17,7 @@ const COLOURS = {
 const FULL = ['QWERTYUIOP', [...'ASDFGHJKL', 'enter'], [...'ZXCVBNM', 'prev', 'next', 'shuffle']];
 const EXTRA = { enter: 'corner-down-left', prev: 'chevron-left', next: 'chevron-right', shuffle: 'dices', theme: 'sun-moon', sound: 'volume-2' };
 // the compact board for phones: [key, column, row, width]
-const PAD = [['P', 0, 0], ['O', 1, 0], ['I', 2, 0], ['E', 3, 0], ['F', 0, 1], ['G', 1, 1], ['N', 2, 1], ['S', 3, 1], ['A', 0, 2], ['V', 1, 2, 2], ['M', 3, 2], ['C', 0, 3], ['W', 1, 3], ['R', 2, 3], ['T', 3, 3], [' ', 0, 4, 3], ['H', 3, 4]];
+const PAD = [['P', 0, 0], ['O', 1, 0], ['I', 2, 0], ['E', 3, 0], ['F', 0, 1], ['G', 1, 1], ['N', 2, 1], ['S', 3, 1], ['A', 0, 2], ['V', 1, 2, 2], ['M', 3, 2], ['C', 0, 3], ['W', 1, 3], ['R', 2, 3], ['T', 3, 3], [' ', 0, 4, 2], ['J', 2, 4], ['H', 3, 4]];
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -56,7 +56,7 @@ async function capTexture(k, max) {
   const S = 256, w = Math.round(S * k.w), c = document.createElement('canvas'), x = c.getContext('2d'), col = COLOURS[k.kind]; c.width = w; c.height = S;
   x.fillStyle = col.cap; x.fillRect(0, 0, w, S); x.fillStyle = col.ink; x.textBaseline = 'middle';
   if (k.kind === 'find') {
-    const im = await picture('search', col.ink); x.font = '700 60px "Anek Latin", sans-serif'; const t = 'Search everything', tw = x.measureText(t).width, ox = (w - tw - 78) / 2; if (im) x.drawImage(im, ox, S / 2 - 32, 60, 60); x.fillText(t, ox + 78, S / 2 + 6);
+    const im = await picture('search', col.ink); x.font = '700 60px "Anek Latin", sans-serif'; const t = k.w > 2 ? 'Search everything' : 'Search', tw = x.measureText(t).width, ox = (w - tw - 78) / 2; if (im) x.drawImage(im, ox, S / 2 - 32, 60, 60); x.fillText(t, ox + 78, S / 2 + 6);
   } else if (EXTRA[k.ch]) { const im = await picture(EXTRA[k.ch], col.ink); if (im) x.drawImage(im, (w - 104) / 2, (S - 104) / 2 + 4, 104, 104);
   } else if (k.item) {
     const im = await picture(k.item.icon, col.ink), big = k.kind === 'game' ? 150 : 104;

@@ -29,7 +29,7 @@ export function thock(low = false) {
 // ---------------------------------------------------------------- search everything
 const LIST = [...TOOLS, ...GAMES, ...APPS, ...EXTRAS.filter(e => e.id !== 'apps'), ...PAGES.map(p => ({ ...p, kind: 'page', line: '' }))].map(x => ({ ...x, hay: `${x.name} ${x.ml || ''} ${x.line} ${x.find || ''}`.toLowerCase() }));
 const KIND = { tool: 'Free tool', game: 'Game', app: 'Made to order', talk: 'Reach Sallu', page: 'Page' };
-const FIRST = ['pdf-studio', 'image-studio', 'vandi', 'name-caller', 'account-statement', 'signature-maker'];
+const FIRST = ['pdf-studio', 'image-studio', 'vandi', 'number-parkour', 'name-caller', 'account-statement', 'signature-maker'];
 function rank(q) {
   q = q.trim().toLowerCase(); if (!q) return FIRST.map(id => LIST.find(x => x.id === id)); const w = q.split(/\s+/);
   return LIST.map(x => { const n = x.name.toLowerCase(); let s = 0; for (const t of w) { if (n.startsWith(t)) s += 9; else if (n.includes(t)) s += 6; else if (new RegExp('(^|\\s)' + t.replace(/[^\p{L}\p{N}]/gu, '\\$&'), 'u').test(x.hay)) s += 4; else if (t.length > 2 && x.hay.includes(t)) s += 2; else return null; } return [s, x]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 9).map(r => r[1]);
