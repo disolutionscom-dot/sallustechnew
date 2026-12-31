@@ -19,6 +19,7 @@ export class Ads {
     const G = this.G, P = G.player, v = P.v, J = G.jobs;
     if (G.state !== 'play' || G.paused || G.freeze || G.race?.on || J.cur?.race || J.cur?.m || G.menu.on || !G.atlas.el.hidden || G.deal.cur || G.deal.conv) return false;
     if (G.police.h || G.fight.on || G.line.me || J.meter || J.t != null || G.hud.talking) return false;
+    if (J.cur?.task || P.swim || P.climb || (P.drawn && P.arm === 'gun') || !G.hud.el.splash.hidden) return false; // a task under way, in the water, shooting cans, or the reward still on the screen
     return v ? Math.hypot(v.vx, v.vz) < .8 : P.sp < .5 && !P.air;
   }
   update(dt) {

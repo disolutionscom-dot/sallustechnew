@@ -1,6 +1,7 @@
 // Ground: laterite soil, undergrowth, sand and rock blended by the real coastline and town density.
 import * as THREE from '../../vendor/three.module.js';
-import M, { ground, shore, seaDist } from './map.js';
+import M, { ground } from './map.js';
+import { SIZE, tile } from './top.js';
 import { T } from './textures.js';
 import { U, Q, common, rep, base, DNRM } from './materials.js';
 
@@ -18,10 +19,10 @@ export const fieldU = sh => { sh.uniforms.tSD = { value: T.sd }; sh.uniforms.tSe
 export function terrainMaterial(far = false) {
   const m = base({ envMapIntensity: .6 });
   m.onBeforeCompile = sh => {
-    common(sh); fieldU(sh); sh.uniforms.tG = { value: T.gnd }; sh.uniforms.tGN = { value: T.gndN }; sh.uniforms.tN = { value: T.noise };
+    common(sh); fieldU(sh); sh.uniforms.tG = { value: T.gnd }; sh.uniforms.tGN = { value: T.gndN }; sh.uniforms.tN = { value: T.noise }; if (!far) { sh.uniforms.tArr = { value: T.arr }; sh.uniforms.tArrN = { value: T.arrN }; }
     sh.vertexShader = rep(sh.vertexShader, '#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vNw;'); sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\nvW=position; vNw=normal;');
     let f = sh.fragmentShader;
-    f = rep(f, '#include <common>', `#include <common>\nuniform mediump sampler2DArray tG,tGN; uniform sampler2D tN; uniform float uWet,uTime; varying vec3 vW; varying vec3 vNw; ${FIELD()} ${DNRM} vec4 gG; vec3 gN; float gR;
+    f = rep(f, '#include <common>', `#include <common>\nuniform mediump sampler2DArray tG,tGN;${far ? '' : ' uniform mediump sampler2DArray tArr,tArrN;'} uniform sampler2D tN; uniform float uWet,uTime; varying vec3 vW; varying vec3 vNw; ${FIELD()} ${DNRM} vec4 gG; vec3 gN; float gR;
       // sample with the tile-sized blotches divided out, so repeats do not show from a distance
       vec4 TG(vec2 u,float l){ vec4 t=texture(tG,vec3(u,l)); ${Q.std ? 'vec3 lo=textureLod(tG,vec3(u,l),'+(Math.log2(Q.tex||512)-3.2).toFixed(1)+').rgb, mn=textureLod(tG,vec3(u,l),12.).rgb; t.rgb*=mix(vec3(1.),mn/max(lo,vec3(.004)),.85);' : ''} return t; }`);
     f = rep(f, '#include <color_fragment>', `
@@ -32,9 +33,13 @@ export function terrainMaterial(far = false) {
       ${far ? 'a.rgb=mix(a.rgb,vec3(.07,.115,.035),.55); soil*=.45;' : ''}
       a.rgb*=mix(.72,1.28,n3)*mix(vec3(1.),vec3(1.25,1.12,.8),smoothstep(.5,.8,texture2D(tN,w/91.).a)*.6);
       gG=mix(a,b,soil); float town=smoothstep(.2,.5,dn+(n1-.5)*.34+(n2-.5)*.16); vec3 yard=mix(b.rgb*vec3(.95,.98,1.),vec3(dot(c.rgb,vec3(.34)))*vec3(.50,.44,.365),.42); yard=mix(yard,a.rgb*1.05,smoothstep(.44,.62,texture2D(tN,wv/19.).b*.6+n2*.4)*.72); gG=mix(gG,vec4(yard,.93),town*.9); gG=mix(gG,c,sand); gG=mix(gG,r,rock);
+      ${far ? '' : '// loose stones on bare ground, from the gravel photograph\n      float peb=smoothstep(.50,.72,texture2D(tN,wv/23.).g*.65+n2*.35)*max(town,soil*.8)*(1.-sand)*(1.-rock); gG.rgb*=mix(vec3(1.),.34+texture(tArr,vec3(w/4.3,27.)).rgb*3.0,peb);'}
       float wl=coast*smoothstep(26.+sin(uTime*.45+w.x*.02)*5.,5.,sd)*(1.-rock); gG.rgb*=mix(1.,.46,wl); gG.rgb*=.86+.28*n2; gG.rgb*=1.-uWet*.34*(1.-sand*.4);
-      gR=mix(gG.a,.13,wl*.92); gR=mix(gR,.3,uWet*smoothstep(.52,.7,n2)*(1.-sand)); diffuseColor.rgb*=gG.rgb;
-      ${Q.nrm && !far ? 'gN=mix(mix(mix(texture(tGN,vec3(w/4.6,2.)).xyz,texture(tGN,vec3(wq/7.9+.37,2.)).xyz,bq),texture(tGN,vec3(w/3.7,1.)).xyz,max(soil,town)),texture(tGN,vec3(w/5.3,3.)).xyz,sand)*2.-1.; gN=mix(gN,vec3(0.,0.,1.),wl*.9);' : ''}`);
+      float uw=smoothstep(.04,-.22,vW.y)*step(sd,6.); gR=mix(gG.a,.2,wl*.92); gR=mix(gR,.3,uWet*smoothstep(.52,.7,n2)*(1.-sand)); gR=mix(gR,.94,uw);
+      if(uw>0.){ float ca=texture2D(tN,w*.11+uTime*vec2(.019,.011)).r, cb=texture2D(tN,w*.093-uTime*vec2(.013,.021)).r; gG.rgb*=1.+uw*coast*pow(max(0.,1.-abs(ca-cb)*3.2),6.)*.55*exp(vW.y*.45); }
+      diffuseColor.rgb*=gG.rgb;
+      ${Q.nrm && !far ? (Q.nrm > 1 ? 'gN=mix(mix(mix(texture(tGN,vec3(w/4.6,2.)).xyz,texture(tGN,vec3(wq/7.9+.37,2.)).xyz,bq),texture(tGN,vec3(w/3.7,1.)).xyz,max(soil,town)),texture(tGN,vec3(w/5.3,3.)).xyz,sand)*2.-1.; gN.xy+=(texture(tArrN,vec3(w/4.3,27.)).xy*2.-1.)*peb*.9;'
+        : 'gN=mix(texture(tGN,vec3(w/3.7,1.)).xyz,texture(tGN,vec3(w/5.3,3.)).xyz,sand)*2.-1.;') + ' gN.xy*=1.45; gN=normalize(mix(gN,vec3(0.,0.,1.),max(wl*.9,uw)));' : ''}`);
     if (Q.std) f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=gR;');
     if (Q.nrm && !far) f = rep(f, '#include <normal_fragment_maps>', 'normal=dnrm(normal,-vViewPosition,vW.xz*vec2(1.,-1.),vec3(gN.x,-gN.y,gN.z));');
     sh.fragmentShader = f;
@@ -42,7 +47,6 @@ export function terrainMaterial(far = false) {
   m.customProgramCacheKey = () => 'terr' + far + Q.std + Q.nrm; return m;
 }
 
-const SIZE = 256;
 export class Terrain {
   constructor(scene, q) {
     this.scene = scene; this.r = q.terrain; this.map = new Map(); this.mat = terrainMaterial(); this.queue = []; this.group = new THREE.Group(); scene.add(this.group);
@@ -53,8 +57,7 @@ export class Terrain {
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(I); const far = new THREE.Mesh(g, terrainMaterial(true)); far.renderOrder = -31; far.frustumCulled = false; far.receiveShadow = false; scene.add(far);
   }
   build(ci, cj) {
-    const x0 = M.X0 + ci * SIZE, z0 = M.Z0 + cj * SIZE; let near = 1e9; for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1], [.5, .5]]) near = Math.min(near, Math.abs(shore(x0 + a * SIZE, z0 + b * SIZE)));
-    const n = near < 200 ? (seaDist(x0 + 128, z0 + 128) < 400 ? 48 : 32) : 14, st = SIZE / n, W = n + 3, H = new Float32Array(W * W); for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) H[j * W + i] = ground(x0 + (i - 1) * st, z0 + (j - 1) * st);
+    const { x0, z0, n, st, W, H } = tile(ci, cj);
     const V = (n + 1) ** 2, P = new Float32Array(V * 3), N = new Float32Array(V * 3), I = new Uint16Array(n * n * 6); let k = 0, q = 0;
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++, k += 3) { const c = (j + 1) * W + i + 1, a = H[c - 1] - H[c + 1], b = H[c - W] - H[c + W], l = Math.hypot(a, b, 2 * st); P[k] = x0 + i * st; P[k + 1] = H[c]; P[k + 2] = z0 + j * st; N[k] = a / l; N[k + 1] = 2 * st / l; N[k + 2] = b / l; }
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; I[q++] = a; I[q++] = a + n + 1; I[q++] = a + 1; I[q++] = a + 1; I[q++] = a + n + 1; I[q++] = a + n + 2; }

@@ -21,6 +21,7 @@
 </head>
 <body class="boot">
 <canvas id="gl" aria-label="Game view"></canvas>
+<div id="film" aria-hidden="true"></div>
 <div id="fade"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -52,11 +53,17 @@
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></symbol>
 <symbol id="i-sit" viewBox="0 0 24 24"><path d="M7 4v9h9.500V20M7 13v7M10 9.500h4"/></symbol>
 <symbol id="i-wave" viewBox="0 0 24 24"><path d="M8 13V5.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-6a1.500 1.500 0 0 1 3 0V11M14 11V6.500a1.500 1.500 0 0 1 3 0V15c0 3.300-2.200 5.500-5.300 5.500-2.700 0-4-1.200-5.200-3.400L4.300 13c.9-1 2.300-.8 3 .2l.7 1M19.500 4c1 .8 1.500 1.800 1.600 3"/></symbol>
+<symbol id="i-gun" viewBox="0 0 24 24"><path d="M3 7h15v5h-7.500l-1.500 7H4.500L6 12H3zM18 8.500h3v2h-3M10.500 12v2.500h2.500L13.500 12"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.500 11.500 12 4l8.500 7.500M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 15h18v4M21 15v-2.500a3 3 0 0 0-3-3h-8V15M6.500 12.500a1.600 1.600 0 1 0 0-3.200 1.600 1.600 0 0 0 0 3.200z"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><path d="M4 4h13v5H4zM17 6.500h3.500v5.500H11v3M9.500 15h3v6h-3z"/></symbol>
+<symbol id="i-use" viewBox="0 0 24 24"><path d="M9 12V5.500a1.500 1.500 0 0 1 3 0V11M12 10.500a1.500 1.500 0 0 1 3 0V12M15 11.500a1.500 1.500 0 0 1 3 0V16c0 3-2 5-5 5-2.600 0-3.800-1-5-3.200L6 14c.8-1 2.100-.9 3 .2"/></symbol>
 <symbol id="i-mundu" viewBox="0 0 24 24"><path d="M6 4h12l1.500 15h-15zM6 7h12M12 7l2.500 12"/></symbol>
 </defs></svg>
 
 <!-- title -->
 <main id="title">
+  <span class="ver">v1.3</span>
   <div class="sign">
     <p class="route"><span data-en="Azhikkal">അഴീക്കൽ</span><i></i><span data-en="Azhikode">അഴീക്കോട്</span><i></i><span data-en="Kannur">കണ്ണൂർ</span></p>
     <h1><span class="ml">വണ്ടി</span><span class="plate">KL 13 VANDI</span></h1>
@@ -80,8 +87,12 @@
 <div id="hud" hidden>
   <div id="mini"><canvas aria-label="Map"></canvas><button id="b-map" aria-label="Open the map"></button></div>
   <div id="where"><b></b><span></span></div>
-  <div id="stat"><div id="cash"><i>₹</i><b>0</b></div><div id="delta"></div><div id="time"><b>16:30</b><span id="wx"></span></div><div id="heat" aria-label="Police alert"><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg></div></div>
+  <div id="stat"><div id="cash"><i>₹</i><b>0</b></div><div id="delta"></div><div id="time"><b>16:30</b><span id="wx"></span></div><div id="heat" aria-label="Police alert"><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg><svg><use href="#i-siren"/></svg></div><div id="wanted"><b></b><span></span></div></div>
   <div id="goal"><b></b><span></span><em></em><div id="dots" hidden></div></div>
+  <div id="tasks" hidden><header><b></b><span></span><i aria-hidden="true"></i></header><div class="rows"></div></div>
+  <div id="cross" aria-hidden="true"></div>
+  <div id="ammo"><svg><use href="#i-gun"/></svg><b>0</b></div>
+  <div id="pow" aria-hidden="true"></div>
   <div id="foes" aria-hidden="true"></div>
   <div id="bubs"></div>
   <div id="toast" role="status"></div>
@@ -131,6 +142,16 @@
   </div>
 </section>
 
+<!-- the lock-up -->
+<section id="jail" hidden aria-live="polite">
+  <h2><b></b><span></span></h2>
+  <div class="lv"></div><p class="lvt"></p><ul class="why"></ul>
+  <div class="sum"><p class="bail"></p><p class="have"></p></div>
+  <div class="clock"><div class="ring"></div><b class="left"></b></div>
+  <p class="note"></p><button class="btn pay" hidden></button>
+</section>
+<div id="splash" hidden><i></i><b></b><span></span><em></em><p></p></div>
+<div id="shout"><b></b><span></span></div>
 <div id="ticket" hidden></div>
 <div id="nogl" hidden><div><h2>3D graphics are switched off</h2><p>This game needs WebGL 2. Turn on hardware acceleration in your browser settings, or open it in an up-to-date Chrome, Edge, Firefox or Safari.</p></div></div>
 <script type="module" src="js/main.js"></script>

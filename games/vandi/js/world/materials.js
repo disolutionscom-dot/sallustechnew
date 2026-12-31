@@ -6,11 +6,20 @@ export const U = {
   uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uFogSun: { value: new THREE.Color(1, .8, .5) },
   uNight: { value: 0 }, uWet: { value: 0 }, uWind: { value: .35 }, uLit: { value: 0 }, uSunCol: { value: new THREE.Color(1, 1, 1) },
   uZen: { value: new THREE.Color() }, uMid: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uCloud: { value: .4 }, uCloudCol: { value: new THREE.Color(1, 1, 1) }, uCloudDark: { value: new THREE.Color(.5, .5, .6) },
-  uFocus: { value: new THREE.Vector3() }, uFlash: { value: 0 },
+  uFocus: { value: new THREE.Vector3() }, uFlash: { value: 0 }, uCloudRot: { value: -.483 },
+  tProbe: { value: null }, uProbe: { value: 0 }, uProbeP: { value: new THREE.Vector3() }, uProbeLod: { value: 0 }, // the live street reflection (game/probe.js)
+  uBounce: { value: null }, uBounceR: { value: new THREE.Vector4(0, 0, 0, 0) }, uBounceL: { value: new THREE.Color(0, 0, 0) }, // sunlight off the ground (world/bounce.js)
 };
 export const Q = { std: true, nrm: true };
 
 // --- haze: warm towards the sun, thinner with height --------------------------
+// --- the final grade, the render-becomes-film step: richer colour, a soft S-curve, warm highlights over cool shadows,
+// and lifted warm blacks. Low and Medium run it as the tone curve; High and Ultra call it from game/post.js.
+export const FILM = `vec3 film(vec3 c){ float l=dot(c,vec3(.299,.587,.114)); c=max(mix(vec3(l),c,1.08),0.); c=mix(c,c*c*(3.-2.*c),.17);
+  c+=mix(vec3(-.008,.002,.014),vec3(.030,.010,-.026),smoothstep(.12,.78,l)); return clamp(c*.972+vec3(.018,.013,.011),0.,1.); }`;
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',
+  `${FILM}
+  vec3 CustomToneMapping( vec3 color ) { vec3 g=film(sqrt(ACESFilmicToneMapping(color))); return g*g; }`);
 THREE.ShaderChunk.fog_pars_vertex = '#ifdef USE_FOG\nvarying vec3 vFogV;\n#endif';
 THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\nvFogV = mvPosition.xyz;\n#endif';
 THREE.ShaderChunk.fog_pars_fragment = `#ifdef USE_FOG
@@ -18,13 +27,22 @@ uniform vec3 fogColor; uniform float fogDensity; uniform vec3 uSunDir; uniform v
 vec3 haze(vec3 c){
   float fd=length(vFogV); vec3 d=(vec4(vFogV/fd,0.)*viewMatrix).xyz;
   float top=cameraPosition.y+d.y*fd; float f=1.-exp(-pow(fd*fogDensity,1.3)); f*=mix(1.,.55,smoothstep(12.,140.,top));
-  float s=max(dot(d,uSunDir),0.); vec3 fc=mix(fogColor,uFogSun,.75*pow(s,5.)*step(-.2,uSunDir.y));
+  float s=max(dot(d,uSunDir),0.); vec3 fc=mix(fogColor,uFogSun,.5*pow(s,6.)*step(-.2,uSunDir.y));
   return mix(c,fc,clamp(f,0.,1.));
 }
 #endif`;
 THREE.ShaderChunk.fog_fragment = '#ifdef USE_FOG\ngl_FragColor.rgb=haze(gl_FragColor.rgb);\n#endif';
 
-export function common(sh) { for (const k of ['uTime', 'uSunDir', 'uFogSun', 'uNight', 'uWet', 'uWind', 'uLit', 'uFlash']) sh.uniforms[k] = U[k]; }
+export function common(sh) { for (const k of ['uTime', 'uSunDir', 'uFogSun', 'uNight', 'uWet', 'uWind', 'uLit', 'uFlash']) sh.uniforms[k] = U[k]; if (Q.std) bounce(sh); }
+// faked light bounce: whatever faces the ground, or stands beside it, picks up the colour of the sunlit ground there
+function bounce(sh) {
+  const at = '#include <lights_fragment_end>'; if (!sh.fragmentShader.includes(at)) return; for (const k of ['uBounce', 'uBounceR', 'uBounceL']) sh.uniforms[k] = U[k];
+  sh.fragmentShader = 'uniform sampler2D uBounce; uniform vec4 uBounceR; uniform vec3 uBounceL;\n' + sh.fragmentShader.replace(at, `${at}
+  #ifdef USE_FOG
+  { vec3 bw=cameraPosition+(vec4(vFogV,0.)*viewMatrix).xyz; float bn=(vec4(normal,0.)*viewMatrix).y; vec2 bu=(bw.xz-uBounceR.xy)*uBounceR.z, be=abs(bu-.5); vec4 bs=texture2D(uBounce,bu);
+    float bh=bw.y-(uBounceR.w+bs.a*32.); reflectedLight.indirectDiffuse+=diffuseColor.rgb*bs.rgb*uBounceL*(clamp(.6-.66*bn,0.,1.)*(1.-smoothstep(.4,6.5,bh))*(1.-smoothstep(.4,.5,max(be.x,be.y)))); }
+  #endif`);
+}
 const rep = (s, a, b) => { if (!s.includes(a)) console.warn('shader hook missing', a); return s.replace(a, b); };
 
 // GLSL for yaw + scale instancing: iPos = xyz + heading, iScl = scale xyz + seed, iCol = tint rgb + index
@@ -43,11 +61,11 @@ export function staticMaterial({ inst = true } = {}) {
   const m = base({ vertexColors: true, envMapIntensity: .9 });
   m.onBeforeCompile = sh => {
     common(sh); sh.uniforms.tArr = { value: T.arr }; sh.uniforms.tArrN = { value: T.arrN }; sh.uniforms.tSign = { value: T.sign }; sh.uniforms.tBoard = { value: T.board }; sh.uniforms.tRoute = { value: T.route }; sh.uniforms.tNo = { value: T.noise };
-    sh.vertexShader = rep(sh.vertexShader, '#include <common>', `#include <common>\n#define IS_INST ${inst ? 1 : 0}\nattribute vec4 aM; attribute vec2 aUv; ${inst ? INST_ATTR : ''} varying vec4 vM; varying vec2 vT; varying vec4 vI; varying vec3 vL;`);
-    sh.vertexShader = rep(sh.vertexShader, '#include <beginnormal_vertex>', `#include <beginnormal_vertex>\nvM=aM; vT=aUv; ${inst ? 'vI=vec4(iCol.rgb,iScl.w); vL=vec3(position.y*iScl.y,iCol.w,objectNormal.y);' + INST_NRM : 'vI=vec4(1.,1.,1.,.5); vL=vec3(position.y,aM.w,objectNormal.y);'}`);
+    sh.vertexShader = rep(sh.vertexShader, '#include <common>', `#include <common>\n#define IS_INST ${inst ? 1 : 0}\nattribute vec4 aM; attribute vec2 aUv; ${inst ? INST_ATTR : 'attribute float aH;'} varying vec4 vM; varying vec2 vT; varying vec4 vI; varying vec3 vL; varying float vH;`);
+    sh.vertexShader = rep(sh.vertexShader, '#include <beginnormal_vertex>', `#include <beginnormal_vertex>\nvM=aM; vT=aUv; ${inst ? 'vI=vec4(iCol.rgb,iScl.w); vL=vec3(position.y*iScl.y,iCol.w,objectNormal.y); vH=100.+position.y*iScl.y;' + INST_NRM : 'vI=vec4(1.,1.,1.,.5); vL=vec3(position.y,aM.w,objectNormal.y); vH=aH;'}`);
     if (inst) sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', `#include <begin_vertex>\n${INST_POS}`);
     let f = sh.fragmentShader;
-    f = rep(f, '#include <common>', `#include <common>\nuniform mediump sampler2DArray tArr; uniform mediump sampler2DArray tArrN; uniform sampler2D tSign; uniform sampler2D tBoard; uniform sampler2D tRoute; uniform sampler2D tNo; uniform float uNight,uWet,uLit,uTime; varying vec4 vM; varying vec2 vT; varying vec4 vI; varying vec3 vL; vec4 gT; float gLay; ${DNRM}
+    f = rep(f, '#include <common>', `#include <common>\nuniform mediump sampler2DArray tArr; uniform mediump sampler2DArray tArrN; uniform sampler2D tSign; uniform sampler2D tBoard; uniform sampler2D tRoute; uniform sampler2D tNo; uniform float uNight,uWet,uLit,uTime; varying vec4 vM; varying vec2 vT; varying vec4 vI; varying vec3 vL; varying float vH; vec4 gT; float gLay; ${DNRM}
       float hsh(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5); }`);
     f = rep(f, '#include <color_fragment>', `
       gLay=floor(vM.x+.5);
@@ -61,10 +79,12 @@ export function staticMaterial({ inst = true } = {}) {
       float wk=(step(.5,gLay)*step(gLay,1.5)+step(2.5,gLay)*step(gLay,4.5))*(1.-smoothstep(.3,.8,abs(vL.z)));
       if(wk>.01){ vec2 gp=vT+vI.w*7.3+vM.w*3.7; vec4 g1=texture2D(tNo,gp*vec2(.62,.06)); float gb=${Q.std ? 'texture2D(tNo,gp*vec2(.21,.17)+.37).a' : 'g1.a'}, gc=${Q.std ? 'texture2D(tNo,gp*vec2(1.9,.11)).g' : 'g1.g'}; vec3 q=diffuseColor.rgb;
         q=mix(q,q*vec3(.40,.39,.35),smoothstep(.47,.76,g1.r*.62+gc*.38)*.62*wk); q=mix(q,q*vec3(.70,.67,.60),smoothstep(.46,.70,gb)*.5*wk); q=mix(q,vec3(.30,.175,.105),smoothstep(.85,.05,vL.x+gb*.9-.35)*step(-.5,vL.x)*.55*wk); diffuseColor.rgb=q; }
+      // ambient occlusion: the foot of a wall sees less sky, and so does the underside of anything
+      if(vH>.5) diffuseColor.rgb*=1.-.34*(1.-smoothstep(.35,.85,abs(vL.z)))*(1.-smoothstep(0.,1.,vH-100.))-.2*smoothstep(.45,.9,-vL.z);
       diffuseColor.rgb*=1.-uWet*.32*(1.-step(6.5,gLay)*step(gLay,8.5));`);
     if (Q.std) {
       f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=mix(gT.a,min(gT.a,.42),uWet*.75);');
-      if (Q.nrm) f = rep(f, '#include <normal_fragment_maps>', 'if(gLay<39.5){ vec3 mn=texture(tArrN,vec3(vT,gLay)).xyz*2.-1.; normal=dnrm(normal,-vViewPosition,vT,mn)*1.; }');
+      if (Q.nrm) f = rep(f, '#include <normal_fragment_maps>', 'if(gLay<39.5){ vec3 mn=texture(tArrN,vec3(vT,gLay)).xyz*2.-1.; mn.xy*=1.5; normal=dnrm(normal,-vViewPosition,vT,normalize(mn)); }');
     }
     f = rep(f, '#include <emissivemap_fragment>', `
       float ek=floor(vM.z+.5); totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.7,.42)*uNight*.13*exp(-max(vL.x,0.)*.16);
@@ -73,6 +93,7 @@ export function staticMaterial({ inst = true } = {}) {
         if(ek<1.5){ float on=step(r,.58*uLit)*uLit; vec3 lc=mix(vec3(1.,.62,.28),vec3(.78,.92,1.),step(.62,fract(r*17.3))); totalEmissiveRadiance+=lc*on*(.35+.65*vT.y)*1.25*smoothstep(.42,.24,gT.a); }
         else if(ek<2.5) totalEmissiveRadiance+=vec3(1.,.8,.5)*uNight*3.2;
         else if(ek<3.5) totalEmissiveRadiance+=diffuseColor.rgb*uLit*step(r,.8)*1.5;
+        else if(ek>4.5) totalEmissiveRadiance+=diffuseColor.rgb*mix(vec3(.26,.25,.235),vec3(.40,.31,.20),uLit); // indoors: daylight from the windows, a lamp at night
         else totalEmissiveRadiance+=diffuseColor.rgb*(.16+uLit*2.4)*vec3(1.,.9,.72);
       }`);
     sh.fragmentShader = f;
@@ -118,15 +139,15 @@ export function leafMaterial({ map = null, inst = true, alphaTest = .42, side = 
 export function vehicleMaterial(atlas) {
   const m = Q.std ? new THREE.MeshStandardMaterial({ vertexColors: true, envMapIntensity: 1.15 }) : new THREE.MeshLambertMaterial({ vertexColors: true });
   m.onBeforeCompile = sh => {
-    common(sh); sh.uniforms.tAt = { value: atlas };
+    common(sh); sh.uniforms.tAt = { value: atlas }; for (const k of ['tProbe', 'uProbe', 'uProbeP', 'uProbeLod']) sh.uniforms[k] = U[k];
     sh.vertexShader = rep(sh.vertexShader, '#include <common>', '#include <common>\nattribute vec4 aM; attribute vec2 aUv; attribute vec4 iLit; attribute vec3 iPaint; varying vec4 vM; varying vec2 vT; varying vec4 vLt; varying vec3 vPn; varying float vHy;');
     sh.vertexShader = rep(sh.vertexShader, '#include <begin_vertex>', '#include <begin_vertex>\nvM=aM; vT=aUv; vLt=iLit; float pk=floor(iPaint.x*.5+.001); vPn=vec3(iPaint.x-pk*2.,iPaint.yz); if(aM.w>8.5&&aUv.y>.8906) vT.x=fract(vT.x+pk*.25); vHy=position.y;'); // the whole part of the paint picks one of four number plates
     let f = sh.fragmentShader;
-    f = rep(f, '#include <common>', '#include <common>\nuniform sampler2D tAt; uniform vec3 uHor,uMid; uniform float uTime,uNight,uWet; varying vec4 vM; varying vec2 vT; varying vec4 vLt; varying vec3 vPn; varying float vHy;');
+    f = rep(f, '#include <common>', '#include <common>\nuniform sampler2D tAt; uniform vec3 uHor,uMid; uniform float uTime,uNight,uWet; varying vec4 vM; varying vec2 vT; varying vec4 vLt; varying vec3 vPn; varying float vHy;' + (Q.std ? '\nuniform samplerCube tProbe; uniform vec3 uProbeP; uniform float uProbe,uProbeLod;' : ''));
     f = rep(f, '#include <color_fragment>', `diffuseColor.rgb*=vColor.rgb*mix(vec3(1.),vPn,step(.5,vM.z)); float lk=floor(vM.w+.5); if(lk>8.5) diffuseColor.rgb*=texture2D(tAt,vT).rgb; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.2,.12),(1.-smoothstep(.12,.62,vHy))*.34*step(.5,vM.z));`);
     if (Q.std) { f = rep(f, '#include <roughnessmap_fragment>', 'float roughnessFactor=mix(vM.y,vM.y*.6,uWet);'); f = rep(f, '#include <metalnessmap_fragment>', 'float metalnessFactor=vM.x;'); }
     f = rep(f, '#include <emissivemap_fragment>', `
-      { vec3 V=normalize(vViewPosition), R=(vec4(reflect(-V,normal),0.)*viewMatrix).xyz; float gl=step(vM.y,.1)*(1.-step(.5,vM.z)), pt=step(.5,vM.z), k=pow(1.-clamp(dot(normal,V),0.,1.),4.); vec3 sk=mix(uHor,uMid,smoothstep(.12,.6,R.y)); vec3 en=mix(vec3(.10,.085,.06)*(uHor.r+uHor.g)*.6,mix(uHor*vec3(.20,.27,.13),sk,smoothstep(.10,.26,R.y+.05*sin(R.x*17.+R.z*13.))),smoothstep(-.04,.03,R.y)); totalEmissiveRadiance+=en*(gl*(.10+.62*k)+pt*(.035+.42*k))*(1.-uNight*.9); }
+      { vec3 V=normalize(vViewPosition), R=(vec4(reflect(-V,normal),0.)*viewMatrix).xyz; float gl=step(vM.y,.1)*(1.-step(.5,vM.z)), pt=step(.5,vM.z), k=pow(1.-clamp(dot(normal,V),0.,1.),4.); vec3 sk=mix(uHor,uMid,smoothstep(.12,.6,R.y)); vec3 en=mix(vec3(.10,.085,.06)*(uHor.r+uHor.g)*.6,mix(uHor*vec3(.20,.27,.13),sk,smoothstep(.10,.26,R.y+.05*sin(R.x*17.+R.z*13.))),smoothstep(-.04,.03,R.y)); en*=1.-uNight*.9;${Q.std ? ' if(uProbe>0.){ vec3 wp=cameraPosition+(vec4(-vViewPosition,0.)*viewMatrix).xyz; float nw=uProbe*(1.-smoothstep(12.,30.,distance(wp,uProbeP))); vec3 st=textureLod(tProbe,R,clamp(vM.y*7.+uProbeLod-.4,0.,6.)).rgb; en=mix(en,min(st,vec3(3.)),nw); }' : ''} totalEmissiveRadiance+=en*(gl*(.14+.66*k)+pt*(.06+.46*k)); }
       if(lk>.5){ float bl=step(.5,fract(uTime*1.5));
         if(lk<1.5) totalEmissiveRadiance+=vec3(1.,.93,.76)*vLt.x*5.;
         else if(lk<2.5) totalEmissiveRadiance+=vec3(1.,.04,.02)*vLt.x*1.6;

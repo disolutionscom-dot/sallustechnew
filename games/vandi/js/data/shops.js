@@ -20,6 +20,7 @@ export const GOODS = {
   stick: { ml: 'വടി', en: 'Stick', p: 120, arm: 'stick' },
   hammer: { ml: 'ചുറ്റിക', en: 'Hammer', p: 180, arm: 'hammer' },
   knife: { ml: 'കത്തി', en: 'Kitchen knife', p: 140, arm: 'knife' },
+  gun: { ml: 'പൊട്ടാസ് തോക്ക്', en: 'Pop gun', p: 0, arm: 'gun' },
   umbrella: { ml: 'കുട', en: 'Umbrella', p: 250, hold: 'umbrella', wear: 'umbrella' },
   helmet: { ml: 'ഹെൽമറ്റ്', en: 'Helmet', p: 900, wear: 'helmet' },
   firstaid: { ml: 'ഫസ്റ്റ് എയ്ഡ്', en: 'First-aid kit', p: 220, hp: 100 },

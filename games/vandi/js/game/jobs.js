@@ -30,13 +30,13 @@ export class Jobs {
   // ---------------------------------------------------------------- engine
   start(o, gen) { this.stop(); this.cur = o; this.gen = gen; this.hurt = 0; this.step(); }
   step(v) { const r = this.gen.next(v); if (r.done) { if (this.cur) this.stop(); } else this.cond = r.value; }
-  stop() { const ride = this.cur && this.cur.ride; this.cur = null; this.gen = null; this.cond = null; this.meter = null; this.tgt = null; this.t = null; this.goal = null; this.alt = null; this.veh = null; this.lost = 0; this.note = ''; this.prog = 0; this.G.gps.job = null; for (const p of this.peds) p.keep = false; this.peds = []; for (const v of this.cars) { v.keep = 0; if (v.mode === 'chase') v.mode = 'left'; } this.cars = []; const v = this.G.player.v; if (v) v.siren = v.k === 'amb' && false; this.G.camFn = null; this.G.freeze = false; if (ride) this.G.line.leave(); }
+  stop() { const ride = this.cur && this.cur.ride, g = this.gen; this.cur = null; this.gen = null; try { g?.return(); } catch { /* it ended by itself */ } this.cond = null; this.meter = null; this.tgt = null; this.t = null; this.goal = null; this.alt = null; this.veh = null; this.lost = 0; this.note = ''; this.prog = 0; this.G.gps.job = null; for (const p of this.peds) p.keep = false; this.peds = []; for (const v of this.cars) { v.keep = 0; if (v.mode === 'chase') v.mode = 'left'; } this.cars = []; const v = this.G.player.v; if (v) v.siren = v.k === 'amb' && false; this.G.camFn = null; this.G.freeze = false; if (ride) this.G.line.leave(); }
   fail(ml, en) { const c = this.cur; if (!c) return; this.stop(); this.G.bus.emit('fail'); this.G.hud.say([], true); this.G.bus.emit('toast', ml, en); if (c.m) this.G.bus.emit('retry', c.m); }
   done(pay, rows = []) { const c = this.cur, G = this.G; if (c.m) { G.save.done[c.m.id] = 1; } G.pay(pay); G.hud.ticket(c.ml, c.en, rows, pay); G.bus.emit('win'); G.bus.emit('break'); this.stop(); G.store(); }
   update(dt) {
     const G = this.G, P = G.player, H = G.hud; if (this.cur) { if (this.t != null && !this.hold) { this.t -= dt; if (this.t <= 0) { this.fail('സമയം കഴിഞ്ഞു!', 'Out of time'); return; } } if (this.veh) { const v = this.veh; if (v.gone || v.hp <= 0) { this.fail('വണ്ടി കേടായി!', 'The vehicle is wrecked'); return; } if (P.v !== v && this.must) { this.lost += dt; if (this.lost > 45 || hyp(v.x - P.x, v.z - P.z) > 130) { this.fail('വണ്ടി ഉപേക്ഷിച്ചു', 'You left the vehicle behind'); return; } } else this.lost = 0; } const r = this.cond && this.cond(dt); if (r) this.step(r); }
     if (this.cur && this.goal) { const g = this.alt || this.goal, d = G.gps.job ? G.gps.dist : 0, tm = this.t != null ? `${Math.floor(this.t / 60)}:${String(Math.floor(this.t % 60)).padStart(2, '0')}` : ''; const far = this.tgt && !this.alt && d > 60 ? ` · ${d < 1000 ? Math.round(d / 10) * 10 + ' m' : (d / 1000).toFixed(1) + ' km'}` : ''; H.goal(g[0], g[1] + far, tm || this.note, this.t != null && this.t < 15); } else H.goal(''); H.line(this.cur && this.cur.line);
-    const T = this.tgt, V = this.alt && this.veh; if (V) G.fx.show(0, V.x, V.z, Math.max(1.5, V.d.hl + .7), V.y); else if (T) G.fx.show(0, T.x, T.z, T.r); else G.fx.show(0); this.starts(dt);
+    const T = this.tgt, V = this.alt && this.veh; if (V) G.fx.show(0, V.x, V.z, Math.max(1.5, V.d.hl + .7), V.y); else if (T) G.fx.show(0, T.x, T.z, T.r, T.y); else G.fx.show(0); this.starts(dt);
   }
   // mission and race start rings
   starts(dt) {
@@ -106,7 +106,7 @@ export class Jobs {
         if (!q.fin) {
           const at = along(q, q.wi); chase(G, q, { x: r.to[0], z: r.to[1] }, dt, { race: 1, avoid: v, vmax: q.d.vmax * (at - mine > 60 ? .62 : riv.length === 1 ? .87 : .8 + j * .045) });
           // a rival that has stopped getting anywhere is put back on the road
-          if (at > q.far + 8) { q.far = at; q.still = 0; } else if ((q.still += dt) > 5 && hyp(q.x - v.x, q.z - v.z) > 9) { q.still = 0; put(q, q.far + 9); }
+          if (at > q.far + 8) { q.far = at; q.still = 0; } else if ((q.still += dt) > 5) { q.still = 0; put(q, Math.max(q.far + 9, hyp(q.x - v.x, q.z - v.z) < 18 ? mine + v.d.hl + q.d.hl + 5 : 0)); }
           if (hyp(q.x - finish[0], q.z - finish[1]) < 14) { q.fin = 1; q.mode = 'dyn'; }
         }
         if (q.fin || along(q, q.wi) > mine) pos++;

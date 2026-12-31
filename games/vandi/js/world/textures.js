@@ -1,4 +1,4 @@
-// Every surface in the game is painted in code: no image files, no licences to worry about.
+// Surfaces are photographs where assets/tex.pak has one (credits in assets/LICENSES.txt), otherwise painted here in code.
 import * as THREE from '../../vendor/three.module.js';
 import { rng, TAU, sat, lerp, fetchPack } from '../util.js';
 import { SIGNS, BOARDS } from '../data/signs.js';
@@ -30,12 +30,21 @@ const set = (r, g, b, a, h) => { R = r; G = g; B = b; A = a; H = h; };
 const mul = k => { R *= k; G *= k; B *= k; };
 const mixc = (r, g, b, t) => { R = lerp(R, r, t); G = lerp(G, g, t); B = lerp(B, b, t); };
 
+// Real grain for the surfaces drawn in code: the light and dark of photograph layer `l`, laid over the painted colour.
+const GRAIN = {};
+function grain(l, x, y, strength, bump = 0) {
+  let g = GRAIN[l];
+  if (!g) { const ph = PHOTO[l]; if (!ph) return; const c = ph[0], n = c.length / 4, a = new Float32Array(n); let m = 0; for (let i = 0; i < n; i++) m += a[i] = c[i * 4] * .3 + c[i * 4 + 1] * .59 + c[i * 4 + 2] * .11; m /= n; for (let i = 0; i < n; i++) a[i] = a[i] / m - 1; g = GRAIN[l] = [a, Math.round(Math.sqrt(n))]; }
+  const W = g[1], v = g[0][(Math.floor(fr(y) * W) % W) * W + (Math.floor(fr(x) * W) % W)];
+  mul(1 + v * strength); H += v * bump;
+}
+
 // Layer ids used by geometry builders.
 export const L = { FLAT: 0, PLASTER: 1, TILE: 2, LATERITE: 3, CONCRETE: 4, SHUTTER: 5, SHEET: 6, WIN: 7, WINM: 8, DOOR: 9, PAVER: 10, WOOD: 11, CURTAIN: 12, WALL: 13, SHOP: 14, JALI: 15, KERB: 16, RAIL: 17, MOSS: 18, PLANK: 19, BUNK: 20, ZIG: 21, TARP: 22, PANEL: 23, SCALLOP: 24, CLAD: 25, TILES: 26, GRAVEL: 27, THATCH: 28, BRICK: 29, SIGN: 40, BOARD: 41, RSIGN: 42 };
 
 const layers = [
-  // 0 flat paint
-  (x, y) => { const n = fb(x, y); set(250, 250, 250, 175 + n * 30, n * .2); mul(.97 + n * .05); },
+  // 0 painted surface: pillars, poles, roofs, benches, boats. Plaster grain and a little concrete mottling under the paint
+  (x, y) => { const n = fb(x, y); set(243, 243, 242, 175 + n * 30, n * .2); mul(.97 + n * .05); grain(1, x, y, 1.5, 1.6); grain(4, x * 2 + .37, y * 2 + .11, .2); },
   // 1 painted plaster with rain streaks
   (x, y) => { const n = fb(x, y), s = fb(x * 7, y * .0 + x) * .5 + fb(x * 13, y + .3) * .5; const m = fb(x * 4 + .3, y * 4); set(247, 246, 243, 225, n * .6 + m * .5 + wh(x * 2, y * 2) * .25); mul(.86 + n * .12 + m * .08); mixc(120, 112, 98, st(.6, .95, s) * .2); mixc(150, 140, 124, st(.62, .8, m) * .16);},
   // 2 Mangalore roof tiles
@@ -92,11 +101,11 @@ const layers = [
     const v = Math.min(x, 1 - x) * 5; mul(.42 + .5 * sat(v) * (.6 + .4 * (1 - Math.abs(y - .55)))); if (y > .95) set(236, 230, 206, 120, 0);
   },
   // 15 cement jali blocks
-  (x, y) => { const u = x * 5, v = y * 5, f = fr(u) - .5, g = fr(v) - .5, d = Math.abs(f) + Math.abs(g), q = Math.max(Math.abs(f), Math.abs(g)); const hole = d < .36 && Math.min(Math.abs(f), Math.abs(g)) > .035; if (hole) set(26, 24, 22, 220, 0); else { set(236, 232, 222, 220, 3); mul(.86 + fb(x * 2, y * 2) * .2); if (q > .46) mul(.7); } },
+  (x, y) => { const u = x * 5, v = y * 5, f = fr(u) - .5, g = fr(v) - .5, d = Math.abs(f) + Math.abs(g), q = Math.max(Math.abs(f), Math.abs(g)); const hole = d < .36 && Math.min(Math.abs(f), Math.abs(g)) > .035; if (hole) set(26, 24, 22, 220, 0); else { set(236, 232, 222, 220, 3); mul(.86 + fb(x * 2, y * 2) * .2); grain(4, x * 2, y * 2, .6, 1.5); if (q > .46) mul(.7); } },
   // 16 painted kerb, black and white
-  (x, y) => { const n = fb(x * 2, y * 2), k = fr(x * 2) < .5; if (k) set(236, 234, 226, 190, n); else set(34, 34, 36, 190, n); mul(.8 + n * .3); mixc(132, 88, 58, st(.5, .85, fb(x, y + .3)) * .55 + st(.3, 0, y) * .3); },
+  (x, y) => { const n = fb(x * 2, y * 2), k = fr(x * 2) < .5; if (k) set(236, 234, 226, 190, n); else set(34, 34, 36, 190, n); mul(.8 + n * .3); grain(4, x * 2, y * 2, .9, 2); mixc(132, 88, 58, st(.5, .85, fb(x, y + .3)) * .55 + st(.3, 0, y) * .3); },
   // 17 railway bed: ballast with concrete sleepers every 60 cm (y runs along the track)
-  (x, y) => { const w = wh(x * 2, y * 2), n = fb(x * 4, y * 4), f = fr(y * 4), slp = f > .3 && f < .66 && x > .12 && x < .88; if (slp) { set(172, 166, 154, 225, 3); mul(.72 + n * .4); } else { set(134, 116, 102, 240, w * 3); mul(.46 + w * .62 + n * .1); } mixc(92, 52, 34, st(.18, .02, Math.min(Math.abs(x - .22), Math.abs(x - .78))) * .4); },
+  (x, y) => { const w = wh(x * 2, y * 2), n = fb(x * 4, y * 4), f = fr(y * 4), slp = f > .3 && f < .66 && x > .12 && x < .88; if (slp) { set(172, 166, 154, 225, 3); mul(.72 + n * .4); grain(4, x * 2, y * 2, .8, 1.5); } else { set(134, 116, 102, 240, w); mul(.7 + w * .25 + n * .1); grain(27, x * 2, y * 2, .8, 3); } mixc(92, 52, 34, st(.18, .02, Math.min(Math.abs(x - .22), Math.abs(x - .78))) * .4); },
   // 18 old compound wall: cement gone black with mould, laterite where it has fallen off (fits vertically)
   (x, y) => { const n = fb(x * 2, y), m = fb(x * 5 + .2, y * 2.4), s = fb(x * 4 + .2, y * .9) * .62 + fb(x * 11, y * .5) * .38, bare = st(.60, .64, fb(x * 1 + .55, y * .8 + .2) + (m - .5) * .16 + (y < .2 ? .05 : 0)); set(196, 188, 170, 240, n * 1.2 + m); mul(.72 + n * .3 + m * .12); mixc(78, 77, 68, st(.42, .68, s) * (.30 + .5 * y)); mixc(42, 44, 38, st(.46, .72, n + (y - .6) * .22) * .72); mixc(86, 98, 58, st(.55, .72, fb(x * 3 + .7, y)) * st(.55, 0, y) * .6);
     if (bare > 0) { const v = y * 7, r = Math.floor(v), f = v - r, u = x * 10 + (r % 2) * .5, c = Math.floor(u), g = u - c, e = Math.min(Math.min(g, 1 - g) * 1.8, Math.min(f, 1 - f)), t = hs(c, r + 3); H = lerp(H, st(.02, .1, e) * 2 - 2.2, bare); const k = .7 + n * .4; mixc((146 + t * 34) * k, (92 + t * 22) * k, (68 + t * 14) * k, bare); if (e < .05) mixc(84, 68, 56, bare * .8); } mixc(136, 84, 54, st(.16, 0, y) * .6); if (y > .96) mul(.7); },
@@ -114,7 +123,7 @@ const layers = [
   // 23 precast panel wall: posts and stacked slabs (fits vertically)
   (x, y) => { const f = fr(x), post = f < .055 || f > .945, r = y * 5, g = fr(r), e = Math.min(g, 1 - g), n = fb(x * 2, y), s = fb(x * 3 + .1, y * .9) * .6 + fb(x * 9, y * .5) * .4, t = hs(Math.floor(x), Math.floor(r)); set(176, 172, 160, 235, post ? 4 : st(0, .09, e) * 2.4 + n); mul(.76 + n * .26 + (post ? .1 : t * .1)); if (!post && e < .05) mul(.5); if (Math.abs(f - .06) < .012 || Math.abs(f - .94) < .012) mul(.5); mixc(66, 66, 58, st(.4, .72, s) * (.25 + .5 * y)); mixc(140, 92, 62, st(.2, 0, y) * .55); },
   // 24 grey wall with white scalloped outlines (fits vertically)
-  (x, y) => { const u = fr(x) - .5, w = .36, top = .74, r = y > top - .22 ? Math.hypot(u / w, (y - top + .22) / .24) : Math.abs(u) / w, n = fb(x * 2, y), ln = Math.abs(r - 1) < .06 && y < top + .06; set(150, 156, 164, 225, n); if (r < 1 && y < top + .04) set(118, 124, 136, 225, n); if (ln) set(236, 238, 238, 225, n + .6); if (y > .9) set(236, 236, 232, 225, 1.4); mul(.84 + n * .2); mixc(80, 82, 74, st(.5, .8, fb(x * 7, y * .4)) * .4); mixc(140, 96, 66, st(.14, 0, y) * .5); },
+  (x, y) => { const u = fr(x) - .5, w = .36, top = .74, r = y > top - .22 ? Math.hypot(u / w, (y - top + .22) / .24) : Math.abs(u) / w, n = fb(x * 2, y), ln = Math.abs(r - 1) < .06 && y < top + .06; set(150, 156, 164, 225, n); if (r < 1 && y < top + .04) set(118, 124, 136, 225, n); if (ln) set(236, 238, 238, 225, n + .6); if (y > .9) set(236, 236, 232, 225, 1.4); mul(.84 + n * .2); grain(1, x, y, 1.6, 2); mixc(80, 82, 74, st(.5, .8, fb(x * 7, y * .4)) * .4); mixc(140, 96, 66, st(.14, 0, y) * .5); },
 ];
 
 // Ground layers: asphalt, laterite soil, undergrowth, sand, rock
@@ -132,7 +141,8 @@ export async function loadSurfaces(src, size) {
   let b = src instanceof ArrayBuffer ? src : await fetchPack(src); const n = new DataView(b).getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), o = 8 + n;
   const px = async (k, W = size, Ht = size) => { const [i, l] = H.tex[k], im = new Image(); im.src = URL.createObjectURL(new Blob([new Uint8Array(b, o + i, l)], { type: 'image/webp' })); await im.decode().catch(() => new Promise((r, j) => { im.onload = r; im.onerror = j; })); const c = document.createElement('canvas'); c.width = W; c.height = Ht; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.translate(0, Ht); g.scale(1, -1); g.drawImage(im, 0, 0, W, Ht); URL.revokeObjectURL(im.src); return g.getImageData(0, 0, W, Ht).data; };
   const leaf = async () => { const W = size >= 512 ? 2048 : 1024, [c, a] = await Promise.all([px('f_c', W, W / 2), px('f_a', W, W / 2)]); for (let i = 0; i < c.length; i += 4) c[i + 3] = a[i]; PHOTO.leaf = [new Uint8Array(c.buffer), W, W / 2]; };
-  await Promise.all([leaf()].concat(Object.keys(H.tex).filter(k => k[0] === 'c').map(async k => { const l = +k.slice(2), [c, m] = await Promise.all([px(k), px('n_' + l)]); for (let i = 0; i < c.length; i += 4) { c[i + 3] = m[i + 2]; const x = m[i] / 127.5 - 1, y = m[i + 1] / 127.5 - 1; m[i + 2] = 127.5 + 127.5 * Math.sqrt(Math.max(0, 1 - x * x - y * y)); m[i + 3] = 255; } PHOTO[l] = [c, m]; })));
+  const clouds = async () => { if (!H.tex.sky) return; const [i, l] = H.tex.sky, im = new Image(); im.src = URL.createObjectURL(new Blob([new Uint8Array(b, o + i, l)], { type: 'image/webp' })); await im.decode().catch(() => new Promise((r, j) => { im.onload = r; im.onerror = j; })); const n = size >= 512 ? 768 : 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, n, n); URL.revokeObjectURL(im.src); PHOTO.sky = c; };
+  await Promise.all([leaf(), clouds()].concat(Object.keys(H.tex).filter(k => k[0] === 'c').map(async k => { const l = +k.slice(2), [c, m] = await Promise.all([px(k), px('n_' + l)]); for (let i = 0; i < c.length; i += 4) { c[i + 3] = m[i + 2]; const x = m[i] / 127.5 - 1, y = m[i + 1] / 127.5 - 1; m[i + 2] = 127.5 + 127.5 * Math.sqrt(Math.max(0, 1 - x * x - y * y)); m[i + 3] = 255; } PHOTO[l] = [c, m]; })));
 }
 function buildArray(defs, size, nrmAmp, base = 0, count = defs.length) {
   const n = count, col = new Uint8Array(size * size * 4 * n), nrm = new Uint8Array(size * size * 4 * n), ht = new Float32Array(size * size);
@@ -226,6 +236,8 @@ export function buildTextures(q) {
   baseNoise();
   [T.arr, T.arrN] = buildArray(layers, q.tex, 1.0, 0, PHOTO_N);
   [T.gnd, T.gndN] = buildArray(gLayers, q.tex, 1.1, 40);
+  // the photographed cloud layer (sky disc seen from below); without it the sky is simply clear
+  { const t = PHOTO.sky ? new THREE.CanvasTexture(PHOTO.sky) : new THREE.DataTexture(new Uint8Array(4), 1, 1); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; T.clouds = t; }
   T.sign = signAtlas(q.tex >= 512 ? 2048 : 1024); T.board = boardAtlas(q.tex >= 512 ? 2048 : 1024); T.route = roadsideAtlas(q.tex >= 512 ? 2048 : 1024); T.leaf = foliageAtlas(q.tex >= 512 ? 2048 : 1024);
   // shared tileable noise: r fbm, g ridged, b white, a fbm2
   const n = new Uint8Array(NS * NS * 4); for (let i = 0; i < NS * NS; i++) { n[i * 4] = sat(FB[i]) * 255; n[i * 4 + 1] = sat(RG[i]) * 255; n[i * 4 + 2] = WH[i] * 255; n[i * 4 + 3] = sat(FB[(i * 7 + 4099) % (NS * NS)]) * 255; }

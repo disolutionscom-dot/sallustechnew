@@ -1,7 +1,7 @@
 // One input state fed by keyboard + mouse, gamepad and touch.
 import { clamp, hyp } from '../util.js';
 const KEY = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'walk', KeyK: 'block' };
-const ACT = { KeyE: 'use', KeyJ: 'hit', KeyX: 'arm', KeyZ: 'sit', KeyI: 'bag', KeyO: 'greet', ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => [['Digit' + n, 'n' + n], ['Numpad' + n, 'n' + n]])), KeyF: 'enter', Enter: 'enter', KeyH: 'horn', KeyL: 'lights', KeyV: 'cam', KeyR: 'radio', KeyM: 'map', KeyG: 'mundu', KeyQ: 'duty', KeyP: 'pause', Escape: 'pause', KeyT: 'time', KeyY: 'weather', KeyB: 'back', KeyN: 'next', Tab: 'map' };
+const ACT = { KeyE: 'use', KeyJ: 'hit', KeyX: 'arm', KeyZ: 'sit', KeyI: 'bag', KeyO: 'greet', ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => [['Digit' + n, 'n' + n], ['Numpad' + n, 'n' + n]])), KeyF: 'enter', Enter: 'enter', KeyH: 'horn', KeyL: 'lights', KeyV: 'cam', KeyR: 'radio', KeyM: 'map', KeyG: 'mundu', KeyQ: 'duty', KeyP: 'pause', Escape: 'pause', KeyT: 'tasks', KeyY: 'weather', KeyB: 'back', KeyN: 'next', Tab: 'map' };
 export class Input {
   constructor(el, bus) {
     this.k = {}; this.el = el; this.bus = bus; this.lookX = 0; this.lookY = 0; this.touch = false; this.stick = { x: 0, y: 0, on: false }; this.gas = 0; this.brake = 0; this.tb = {}; this.pad = null; this.locked = false; this.sens = 1; this.enabled = false; this.lastLook = 0; this.zoom = 0;

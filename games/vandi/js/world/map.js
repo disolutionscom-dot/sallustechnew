@@ -113,6 +113,8 @@ function buildRoads(D) {
   // Colony Gate: the lane to the west meets the road beside the painted wall, 7 m nearer to Kannur than the map has it
   const cg = nodes[1604], cx = cg.x, cz = cg.z, cdx = 4.08, cdz = 6.05; cg.x += cdx; cg.z += cdz;
   const edges = [], E = D.edges; let q = 0;
+  // small lanes that the map takes through the fort walls and through two bus stand buildings: closed to everybody, and not drawn
+  const SHUT = new Set([80, 348, 3260]);
   // Poothappara: the bus road runs straight on; the two short links beside it are side lanes
   E[1531 * 5 + 2] = 1; E[1531 * 5 + 3] = E[158 * 5 + 3]; E[1529 * 5 + 2] = 2; E[1529 * 5 + 3] = 0; E[1532 * 5 + 2] = 3; E[1532 * 5 + 3] = 0; E[93 * 5 + 2] = 1; E[3277 * 5 + 2] = 1; E[33 * 5 + 2] = 1;
   for (let i = 0, id = 0; i < E.length; i += 5, id++) {
@@ -128,7 +130,7 @@ function buildRoads(D) {
     }
     const e = { id, a, b, c, name: n ? M.names[n - 1] : '', hw: c === 1 && n && /Azhikkal/.test(M.names[n - 1]) ? 3.7 : HALF[c], n: P.length, x: new Float32Array(P.length), z: new Float32Array(P.length), s: new Float32Array(P.length), y: null, br: null, ra: 0, rb: 0 };
     for (let k = 0; k < P.length; k++) { e.x[k] = P[k][0]; e.z[k] = P[k][1]; e.s[k] = k ? e.s[k - 1] + hyp(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]) : 0; }
-    e.L = e.s[P.length - 1]; edges.push(e); nodes[a].e.push(id); nodes[b].e.push(id);
+    e.L = e.s[P.length - 1]; edges.push(e); if (SHUT.has(id)) { e.off = 1; continue; } nodes[a].e.push(id); nodes[b].e.push(id);
   }
   M.nodes = nodes; M.edges = edges;
   // Bridges: raise the deck over water with ramps on both sides.
@@ -169,7 +171,7 @@ function buildRoads(D) {
   for (const n of nodes) for (const A of n.arms) A.r = A.end ? A.e.rb : A.e.ra;
   // Spatial index of road segments: id = edge * 4096 + segment
   M.rg = new Grid(M.X0, M.Z0, 11200, 11400, 32);
-  for (const e of edges) for (let k = 0; k < e.n - 1; k++) M.rg.addBox(e.x[k], e.z[k], e.x[k + 1], e.z[k + 1], e.id * 4096 + k);
+  for (const e of edges) if (!e.off) for (let k = 0; k < e.n - 1; k++) M.rg.addBox(e.x[k], e.z[k], e.x[k + 1], e.z[k + 1], e.id * 4096 + k);
 }
 function dirAt(e, end) {
   // average direction over the first ~7 m, pointing away from the node
@@ -219,9 +221,9 @@ export function roadClear(x, z, r = 24, skip = -1) {
   });
   return best;
 }
-// Surface height for something at height y: bridge decks count only from above.
-const _r = {};
+// Surface height for something at height y: bridge decks count only from above. Once world/top.js is ready this is the height of what is drawn.
 export function surface(x, z, y = 1e3) {
+  if (M.top) return M.top(x, z, y);
   let g = ground(x, z); if (M.decks) for (const d of M.decks) { const dx = x - d.x, dz = z - d.z; if (dx * dx + dz * dz > 6e4) continue; const s = Math.sin(d.h), c = Math.cos(d.h); if (Math.abs(dx * c - dz * s) < d.hw && Math.abs(dx * s + dz * c) < d.hd && d.top > g) g = d.top; }
   for (const b of M.bridges) {
     if (x < b.x0 - 9 || x > b.x1 + 9 || z < b.z0 - 9 || z > b.z1 + 9) continue;

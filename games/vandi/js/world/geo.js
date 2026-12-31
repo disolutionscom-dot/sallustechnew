@@ -11,8 +11,10 @@ const SZ = { [L.FLAT]: [2, 2], [L.PLASTER]: [3.4, 3.4], [L.TILE]: [1.88, 1.6], [
 const FIT = new Set([L.SHUTTER, L.WIN, L.WINM, L.DOOR, L.SHOP, L.BUNK, L.SIGN, L.BOARD]), TALL = new Set([L.WALL, L.MOSS, L.PANEL, L.SCALLOP]);
 
 export class Geo {
-  constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.M = new THREE.Matrix4(); this.st = []; this.col = [1, 1, 1]; this.lay = 0; this.tint = 0; this.em = 0; this.rnd = 0; this.v = new THREE.Vector3(); this.q = new THREE.Vector3(); this.k = 1; }
+  constructor() { this.p = []; this.n = []; this.u = []; this.c = []; this.m = []; this.h = []; this.gy = null; this.hasH = false; this.M = new THREE.Matrix4(); this.st = []; this.col = [1, 1, 1]; this.lay = 0; this.tint = 0; this.em = 0; this.rnd = 0; this.v = new THREE.Vector3(); this.q = new THREE.Vector3(); this.k = 1; }
   // --- state
+  // height above the ground of whatever is being modelled, for the contact shading of one-off meshes (0 = unknown, else 100 + metres)
+  floorAt(y) { this.gy = y; if (y !== null) this.hasH = true; return this; }
   color(h) { this.col = typeof h === 'string' ? lin(h) : h; return this; }
   mat(layer, color = '#ffffff', tint = 0, em = 0, rnd = 0) { this.lay = layer; this.color(color); this.tint = tint; this.em = em; this.rnd = rnd; return this; }
   raw(a, b, c, d, color) { this.lay = a; this.tint = b; this.em = c; this.rnd = d; if (color) this.color(color); return this; }
@@ -26,7 +28,7 @@ export class Geo {
   // --- primitives
   vert(x, y, z, nx, ny, nz, u, v, k = 1) {
     const e = this.M.elements, a = e[0] * x + e[4] * y + e[8] * z + e[12], b = e[1] * x + e[5] * y + e[9] * z + e[13], c = e[2] * x + e[6] * y + e[10] * z + e[14];
-    this.p.push(a, b, c); this.q.set(nx, ny, nz).transformDirection(this.M); this.n.push(this.q.x, this.q.y, this.q.z); this.u.push(u, v); this.c.push(this.col[0] * k, this.col[1] * k, this.col[2] * k); this.m.push(this.lay, this.tint, this.em, this.rnd);
+    this.p.push(a, b, c); this.h.push(this.gy === null ? 0 : 100 + b - this.gy); this.q.set(nx, ny, nz).transformDirection(this.M); this.n.push(this.q.x, this.q.y, this.q.z); this.u.push(u, v); this.c.push(this.col[0] * k, this.col[1] * k, this.col[2] * k); this.m.push(this.lay, this.tint, this.em, this.rnd);
   }
   // quad a(bottom-left) b(bottom-right) c(top-right) d(top-left), counter-clockwise from outside
   quad(a, b, c, d, uv, ka = 1, kb = ka) {
@@ -38,7 +40,7 @@ export class Geo {
     this.vert(a[0], a[1], a[2], nx, ny, nz, uv[0], uv[1], ka); this.vert(b[0], b[1], b[2], nx, ny, nz, uv[2], uv[3], ka); this.vert(c[0], c[1], c[2], nx, ny, nz, uv[4], uv[5], kb);
     this.vert(a[0], a[1], a[2], nx, ny, nz, uv[0], uv[1], ka); this.vert(c[0], c[1], c[2], nx, ny, nz, uv[4], uv[5], kb); this.vert(d[0], d[1], d[2], nx, ny, nz, uv[6], uv[7], kb); return this;
   }
-  tri(a, b, c, uv) { this.quad(a, b, c, c, uv || [0, 0, 1, 0, .5, 1, .5, 1]); this.p.length -= 9; this.n.length -= 9; this.u.length -= 6; this.c.length -= 9; this.m.length -= 12; return this; }
+  tri(a, b, c, uv) { this.quad(a, b, c, c, uv || [0, 0, 1, 0, .5, 1, .5, 1]); this.p.length -= 9; this.n.length -= 9; this.u.length -= 6; this.c.length -= 9; this.m.length -= 12; this.h.length -= 3; return this; }
   // axis box from centre-bottom. f: which faces to skip, e.g. 'yY' ; low/high shade for wall gradients
   box(x, y, z, w, h, d, skip = '', lo = 1, hi = 1) {
     const a = x - w / 2, b = x + w / 2, e = y, f = y + h, g = z - d / 2, i = z + d / 2;
@@ -109,23 +111,23 @@ export class Geo {
   get count() { return this.p.length / 3; }
   // fast build for one-off meshes: shares corners only with the triangles just before
   quick() {
-    const N = this.count, { p, n, u, c, m } = this, idx = new Uint32Array(N), P = new Float32Array(N * 3), Nn = new Float32Array(N * 3), Uv = new Float32Array(N * 2), Cc = new Float32Array(N * 3), Mm = new Float32Array(N * 4), src = new Uint32Array(N); let k = 0;
+    const N = this.count, { p, n, u, c, m } = this, idx = new Uint32Array(N), P = new Float32Array(N * 3), Nn = new Float32Array(N * 3), Uv = new Float32Array(N * 2), Cc = new Float32Array(N * 3), Mm = new Float32Array(N * 4), Hh = new Float32Array(N), src = new Uint32Array(N); let k = 0;
     for (let i = 0; i < N; i++) {
       const a = i * 3, b = i * 2, q = i * 4; let hit = -1;
       for (let j = i - 1; j >= 0 && j >= i - 5; j--) { const d = j * 3, e = j * 2, f = j * 4; if (p[a] === p[d] && p[a + 1] === p[d + 1] && p[a + 2] === p[d + 2] && n[a] === n[d] && n[a + 1] === n[d + 1] && n[a + 2] === n[d + 2] && u[b] === u[e] && u[b + 1] === u[e + 1] && c[a] === c[d] && c[a + 1] === c[d + 1] && c[a + 2] === c[d + 2] && m[q] === m[f] && m[q + 3] === m[f + 3]) { hit = src[j]; break; } }
-      if (hit < 0) { hit = k++; P[hit * 3] = p[a]; P[hit * 3 + 1] = p[a + 1]; P[hit * 3 + 2] = p[a + 2]; Nn[hit * 3] = n[a]; Nn[hit * 3 + 1] = n[a + 1]; Nn[hit * 3 + 2] = n[a + 2]; Uv[hit * 2] = u[b]; Uv[hit * 2 + 1] = u[b + 1]; Cc[hit * 3] = c[a]; Cc[hit * 3 + 1] = c[a + 1]; Cc[hit * 3 + 2] = c[a + 2]; Mm[hit * 4] = m[q]; Mm[hit * 4 + 1] = m[q + 1]; Mm[hit * 4 + 2] = m[q + 2]; Mm[hit * 4 + 3] = m[q + 3]; }
+      if (hit < 0) { hit = k++; P[hit * 3] = p[a]; P[hit * 3 + 1] = p[a + 1]; P[hit * 3 + 2] = p[a + 2]; Nn[hit * 3] = n[a]; Nn[hit * 3 + 1] = n[a + 1]; Nn[hit * 3 + 2] = n[a + 2]; Uv[hit * 2] = u[b]; Uv[hit * 2 + 1] = u[b + 1]; Cc[hit * 3] = c[a]; Cc[hit * 3 + 1] = c[a + 1]; Cc[hit * 3 + 2] = c[a + 2]; Mm[hit * 4] = m[q]; Mm[hit * 4 + 1] = m[q + 1]; Mm[hit * 4 + 2] = m[q + 2]; Mm[hit * 4 + 3] = m[q + 3]; Hh[hit] = this.h[i]; }
       src[i] = hit; idx[i] = hit;
     }
-    const g = new THREE.BufferGeometry(), A = (nm, a, s) => g.setAttribute(nm, new THREE.BufferAttribute(a.slice(0, k * s), s)); A('position', P, 3); A('normal', Nn, 3); A('aUv', Uv, 2); A('color', Cc, 3); A('aM', Mm, 4); g.setIndex(new THREE.BufferAttribute(k < 65536 ? new Uint16Array(idx) : idx, 1)); g.tris = N / 3; return g;
+    const g = new THREE.BufferGeometry(), A = (nm, a, s) => g.setAttribute(nm, new THREE.BufferAttribute(a.slice(0, k * s), s)); A('position', P, 3); A('normal', Nn, 3); A('aUv', Uv, 2); A('color', Cc, 3); A('aM', Mm, 4); if (this.hasH) A('aH', Hh, 1); g.setIndex(new THREE.BufferAttribute(k < 65536 ? new Uint16Array(idx) : idx, 1)); g.tris = N / 3; return g;
   }
   build() {
     // weld identical vertices so the GPU caches them
-    const N = this.count, map = new Map(), idx = new Uint32Array(N), P = [], Nn = [], Uv = [], Cc = [], Mm = []; let k = 0;
+    const N = this.count, map = new Map(), idx = new Uint32Array(N), P = [], Nn = [], Uv = [], Cc = [], Mm = [], Hh = []; let k = 0;
     for (let i = 0; i < N; i++) {
       const a = i * 3, b = i * 2, c = i * 4, key = `${Math.round(this.p[a] * 1e3)},${Math.round(this.p[a + 1] * 1e3)},${Math.round(this.p[a + 2] * 1e3)},${Math.round(this.n[a] * 60)},${Math.round(this.n[a + 1] * 60)},${Math.round(this.n[a + 2] * 60)},${Math.round(this.u[b] * 500)},${Math.round(this.u[b + 1] * 500)},${Math.round(this.c[a] * 200)},${Math.round(this.c[a + 1] * 200)},${Math.round(this.c[a + 2] * 200)},${this.m[c]},${this.m[c + 1]},${this.m[c + 2]},${Math.round(this.m[c + 3] * 999)}`;
-      let j = map.get(key); if (j === undefined) { j = k++; map.set(key, j); P.push(this.p[a], this.p[a + 1], this.p[a + 2]); Nn.push(this.n[a], this.n[a + 1], this.n[a + 2]); Uv.push(this.u[b], this.u[b + 1]); Cc.push(this.c[a], this.c[a + 1], this.c[a + 2]); Mm.push(this.m[c], this.m[c + 1], this.m[c + 2], this.m[c + 3]); } idx[i] = j;
+      let j = map.get(key); if (j === undefined) { j = k++; map.set(key, j); P.push(this.p[a], this.p[a + 1], this.p[a + 2]); Nn.push(this.n[a], this.n[a + 1], this.n[a + 2]); Uv.push(this.u[b], this.u[b + 1]); Cc.push(this.c[a], this.c[a + 1], this.c[a + 2]); Mm.push(this.m[c], this.m[c + 1], this.m[c + 2], this.m[c + 3]); Hh.push(this.h[i]); } idx[i] = j;
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('aUv', new THREE.Float32BufferAttribute(Uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); g.setAttribute('aM', new THREE.Float32BufferAttribute(Mm, 4)); g.setIndex(new THREE.BufferAttribute(k < 65536 ? new Uint16Array(idx) : idx, 1)); g.tris = N / 3; return g;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('aUv', new THREE.Float32BufferAttribute(Uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); g.setAttribute('aM', new THREE.Float32BufferAttribute(Mm, 4)); if (this.hasH) g.setAttribute('aH', new THREE.Float32BufferAttribute(Hh, 1)); g.setIndex(new THREE.BufferAttribute(k < 65536 ? new Uint16Array(idx) : idx, 1)); g.tris = N / 3; return g;
   }
 }
 const T1 = new THREE.Matrix4();

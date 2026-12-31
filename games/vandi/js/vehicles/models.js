@@ -1,4 +1,5 @@
 // Every vehicle is modelled here in code. Front is +z, left side (nearside in India) is +x.
+import { BOATS } from './boats.js';
 import * as THREE from '../../vendor/three.module.js';
 import { Geo } from '../world/geo.js';
 import { FONT, tex } from '../world/textures.js';
@@ -90,7 +91,7 @@ function jeep(o = {}) {
 
 // ---------------------------------------------------------------- auto-rickshaw
 function auto(o = {}) {
-  const b = new Geo(), A = q => o.goods ? paint(q) : col(q, o.ev ? '#e6ece6' : '#eda21a', .38), K = q => col(q, o.ev ? '#1f8a4c' : '#15161a', .4), hood = q => col(q, o.ev ? '#1a5f39' : '#141416', .86);
+  const b = new Geo(), A = q => o.ev ? col(q, '#e6ece6', .38) : paint(q), K = q => col(q, o.ev ? '#1f8a4c' : '#15161a', .4), hood = q => col(q, o.ev ? '#1a5f39' : '#141416', .86);
   // floor and passenger tub
   blk(b); b.box(0, .27, -.2, 1.12, .07, 1.9); const zs = [-.28, -.5, -.95, -1.22, -1.32], tub = zs.map((z, i) => mirror([[.62 - (i > 2 ? .05 * (i - 2) : 0), .3, z], [.655 - (i > 2 ? .05 * (i - 2) : 0), .5, z], [.655 - (i > 2 ? .05 * (i - 2) : 0), .72, z], [.64 - (i > 2 ? .05 * (i - 2) : 0), .93, z]])); loft(b, zs.map((z, i) => tub[i].slice(0, 4)), (i, j) => j === 1 ? K : A, .6); loft(b, zs.map((z, i) => tub[i].slice(3)), (i, j) => j === 0 ? null : j === 2 ? K : A, .6); A(b); b.quad([.55, .3, -1.32], [-.55, .3, -1.32], [-.555, .93, -1.32], [.555, .93, -1.32]); K(b); b.quad([.55, .48, -1.326], [-.55, .48, -1.326], [-.55, .7, -1.326], [.55, .7, -1.326]);
   // front cowl
@@ -244,12 +245,13 @@ const W_ = {
   scoot: () => { const b = new Geo(); tyre(b, .22, .14, .09); col(b, '#b4b9bd', .4, .7); for (const s of [1, -1]) { b.push().rz(-s * Math.PI / 2); b.lathe([[.14, .035], [.06, .02], [.05, .045], [0, .05]], 12); b.pop(); } return b; },
   cyc: () => { const b = new Geo(); tyre(b, .34, .315, .035); chrome(b); b.push().rz(Math.PI / 2); b.lathe([[.315, -.012], [.305, 0], [.315, .012]], 22); b.pop(); for (let i = 0; i < 16; i++) { b.push().rx(i / 16 * TAU); b.box((i % 2 ? 1 : -1) * .012, .02, 0, .003, .29, .003); b.pop(); } return b; },
 };
-export const PAINTS = { car: ['#f4f4f2', '#d9dadb', '#8d9196', '#1b1d20', '#a3171d', '#1c3f7a', '#6d2f1e', '#e8e2d2', '#3d5a45', '#c7772a'], bike: ['#1a1b1e', '#7a1216', '#1c3f7a', '#3c4a3a', '#8a6a2a', '#2b2c30'], scooter: ['#c9ced2', '#1c5fa8', '#a3171d', '#f0ede4', '#2f8f8a', '#6a2c6e'], cycle: ['#1f5a32', '#7a1216', '#1c3f7a', '#17181a'], jeep: ['#5b1a16', '#2f3d2a', '#1b1d20', '#c9a13a', '#2a3f5a'], lorry: ['#d8542a', '#e0a21c', '#2f6fae', '#a3271d'], mini: ['#f4f4f2', '#e9c23a', '#2a6fb0'], goods: ['#e9b01c', '#2f8f5a', '#2a6fb0'], one: ['#ffffff'], classic: ['#b9322a', '#e9e4d4', '#2f5a8a', '#3b6b55', '#c9a13a', '#7a1e2c'], moped: ['#7a1216', '#1c3f7a', '#2f6a4a', '#1a1b1e'], sports: ['#d7191c', '#1553c7', '#f2a90f', '#12a356', '#1b1d20'] };
+export const PAINTS = { auto: ['#eda21a'], boat: ['#1f6fb2', '#c23a2b', '#1f8a55', '#e0a21c', '#f0ede4'], car: ['#f4f4f2', '#d9dadb', '#8d9196', '#1b1d20', '#a3171d', '#1c3f7a', '#6d2f1e', '#e8e2d2', '#3d5a45', '#c7772a'], bike: ['#1a1b1e', '#7a1216', '#1c3f7a', '#3c4a3a', '#8a6a2a', '#2b2c30'], scooter: ['#c9ced2', '#1c5fa8', '#a3171d', '#f0ede4', '#2f8f8a', '#6a2c6e'], cycle: ['#1f5a32', '#7a1216', '#1c3f7a', '#17181a'], jeep: ['#5b1a16', '#2f3d2a', '#1b1d20', '#c9a13a', '#2a3f5a'], lorry: ['#d8542a', '#e0a21c', '#2f6fae', '#a3271d'], mini: ['#f4f4f2', '#e9c23a', '#2a6fb0'], goods: ['#e9b01c', '#2f8f5a', '#2a6fb0'], one: ['#ffffff'], classic: ['#b9322a', '#e9e4d4', '#2f5a8a', '#3b6b55', '#c9a13a', '#7a1e2c'], moped: ['#7a1216', '#1c3f7a', '#2f6a4a', '#1a1b1e'], sports: ['#d7191c', '#1553c7', '#f2a90f', '#12a356', '#1b1d20'] };
 
 const w4 = (t, x, zf, zr, r, s = 1) => [[x, r, zf, 1], [-x, r, zf, 1], [x, r, zr, 0], [-x, r, zr, 0]].map(a => ({ t, x: a[0], y: a[1], z: a[2], st: a[3], s })), w2 = (t, zf, zr, r, s = 1) => [{ t, x: 0, y: r, z: zf, st: 1, s }, { t, x: 0, y: r, z: zr, st: 0, s }];
 // Handling: vmax m/s, acc m/s2, grip, brake, steer(max rad), wheelbase, roll, mass (t)
 export const VEH = {
-  auto: { ml: 'ഓട്ടോറിക്ഷ', en: 'Auto-rickshaw', geo: auto, paint: 'one', hl: 1.34, hw: .66, h: 1.74, vmax: 17, acc: 3.6, grip: 6.4, brake: 8, steer: .62, wb: 1.9, roll: .1, mass: .4, snd: 'auto', cam: [5.4, 2.1], seat: [0, .68, .02, 'auto'], pax: [[.28, .7, -.78], [-.28, .7, -.78]], wheels: [{ t: 'auto', x: 0, y: .215, z: 1.0, st: 1, s: 1 }, { t: 'auto', x: .56, y: .215, z: -.88, st: 0, s: 1 }, { t: 'auto', x: -.56, y: .215, z: -.88, st: 0, s: 1 }], open: true },
+  ...BOATS,
+  auto: { ml: 'ഓട്ടോറിക്ഷ', en: 'Auto-rickshaw', geo: auto, paint: 'auto', hl: 1.34, hw: .66, h: 1.74, vmax: 17, acc: 3.6, grip: 6.4, brake: 8, steer: .62, wb: 1.9, roll: .1, mass: .4, snd: 'auto', cam: [5.4, 2.1], seat: [0, .68, .02, 'auto'], pax: [[.28, .7, -.78], [-.28, .7, -.78]], wheels: [{ t: 'auto', x: 0, y: .215, z: 1.0, st: 1, s: 1 }, { t: 'auto', x: .56, y: .215, z: -.88, st: 0, s: 1 }, { t: 'auto', x: -.56, y: .215, z: -.88, st: 0, s: 1 }], open: true },
   goods: { ml: 'ഗുഡ്സ് ഓട്ടോ', en: 'Goods auto', geo: () => auto({ goods: true }), paint: 'goods', hl: 1.55, hw: .7, h: 1.66, vmax: 15.5, acc: 3.1, grip: 6, brake: 7.5, steer: .6, wb: 1.95, roll: .1, mass: .5, snd: 'auto', cam: [5.6, 2.2], seat: [0, .68, .05, 'auto'], wheels: [{ t: 'auto', x: 0, y: .215, z: 1.0, st: 1, s: 1 }, { t: 'auto', x: .56, y: .215, z: -1.0, st: 0, s: 1 }, { t: 'auto', x: -.56, y: .215, z: -1.0, st: 0, s: 1 }], open: true },
   ksrtc: { ml: 'കെ.എസ്.ആർ.ടി.സി ബസ്', en: 'KSRTC bus', geo: () => bus({ c: ['#c3161c', '#f6d873', '#c3161c', '#f6d873'], stripes: [[.72, .78], [.84, .87]], side: 'ksrtcM', front: 'ksrtc', rt: 'rt4', plate: 'plY3' }), paint: 'one', hl: 5.2, hw: 1.27, h: 3.3, vmax: 24, acc: 1.9, grip: 6.2, brake: 6.2, steer: .6, wb: 5.75, roll: .055, mass: 9, snd: 'bus', cam: [13, 4.4], seat: [-.72, 1.28, 4.2, 'car'], wheels: w4('bus', 1.05, 3.0, -2.75, .5), big: true },
   bus: { ml: 'പ്രൈവറ്റ് ബസ്', en: 'Private bus', geo: () => bus({ c: ['#1f8fd6', '#5fb8ee', '#1f8fd6', '#ffffff'], stripes: [[.68, .74], [.8, .86], [.92, .98]], side: 'name0', front: 'name0', rt: 'rt0', plate: 'plY0' }), paint: 'one', hl: 5.2, hw: 1.27, h: 3.3, vmax: 26, acc: 2.3, grip: 6.4, brake: 6.4, steer: .6, wb: 5.75, roll: .06, mass: 8.5, snd: 'bus', cam: [13, 4.4], seat: [-.72, 1.28, 4.2, 'car'], wheels: w4('bus', 1.05, 3.0, -2.75, .5), big: true },
@@ -279,4 +281,12 @@ export const VEH = {
   classic: { ml: 'പഴയ കാർ', en: 'Old hatchback', geo: classic, paint: 'classic', hl: 1.68, hw: .75, h: 1.44, vmax: 31, acc: 4.2, grip: 8, brake: 9, steer: .6, wb: 2.17, roll: .06, mass: .7, snd: 'car', cam: [6.2, 2.1], seat: [-.33, .47, .02, 'car'], wheels: w4('car', .62, 1.08, -1.06, .27, .9) }
 };
 export const WHEELS = W_;
+// other wheels from the garage: type and style
+export function rimmed(t, k) {
+  const b = new Geo(), [R, q, w] = { car: [.3, .19, .19], auto: [.215, .125, .1], bike: [.33, .27, .09], scoot: [.22, .14, .09] }[t] || [.3, .19, .19], h = w / 2, C = { alloy: ['#dfe3e6', .24, .9], black: ['#1d1f23', .3, .5], chrome: ['#e6eaee', .12, 1], gold: ['#e0ac3c', .22, .95] }[k], metal = () => col(b, ...C); tyre(b, R, q, w);
+  for (const s of [1, -1]) {
+    b.push().rz(-s * Math.PI / 2); if (t !== 'bike') { col(b, '#141619', .7); b.cyl(0, h * .3, 0, q, q, h * .12, 20); } metal(); b.lathe([[q + .002, h * .94], [q - q * .1, h * .8], [q - q * .13, h * .42]], 22); if (k === 'chrome') b.lathe([[q * .88, h * .5], [q * .55, h * .62], [q * .3, h * .95], [0, h * 1.02]], 20); else { b.cyl(0, h * .4, 0, q * .27, q * .2, h * .5, 12); if (k === 'black') { col(b, '#d0141b', .4); b.lathe([[q * .985, h * .97], [q * .93, h * .92]], 22); } } b.pop();
+    if (k !== 'chrome') { const n = k === 'gold' ? 10 : k === 'black' ? 6 : 5, sw = k === 'gold' ? .13 : k === 'black' ? .22 : .3; metal(); for (let i = 0; i < n; i++) { b.push().rx(i / n * TAU); b.box(s * h * .66, q * .16, 0, h * .3, q * .76, q * sw); b.pop(); } }
+  } return b.build();
+}
 export function buildVehicles() { const G = {}, W = {}; for (const k in VEH) G[k] = VEH[k].geo().build(); for (const k in W_) W[k] = W_[k]().build(); return { G, W }; }
