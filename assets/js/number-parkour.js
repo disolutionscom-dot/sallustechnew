@@ -15,25 +15,27 @@ const COLOURS = ['#ff5a5f', '#ffb520', '#2ecb70', '#37a0ff', '#8f5cff', '#ff6fa8
 
 const stage = $('.stage'), say = $('#say'), ask = $('#ask'), tiles = $$('.answers .step', stage), start = $('.start', stage), who = $('.runner', stage), learns = $('#learns');
 let age = 'middle', n = 0, streak = 0, busy = false, turn = 0; // turn goes up when the age changes, so an old jump cannot finish in a new game
+let here = false, wish = null; // has the runner arrived yet, and the tile somebody tapped while he was still on his way
 
 // ---------------------------------------------------------------- the runner: x and y are where the feet are
 const me = { x: 0, y: 0, r: 0, sx: 1, sy: 1, face: 1 };
 const draw = () => { who.style.transform = `translate(${me.x.toFixed(1)}px,${me.y.toFixed(1)}px) rotate(${me.r.toFixed(1)}deg) scale(${(me.face * me.sx).toFixed(3)},${me.sy.toFixed(3)})`; };
 const pose = i => { who.style.backgroundPositionX = `${i / 7 * 100}%`; };
-const tween = (ms, f) => new Promise(ok => { if (still) { f(1); ok(); return; } let t0 = 0; const go = t => { t0 ||= t; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(go); else ok(); }; requestAnimationFrame(go); });
+// a movement, frame by frame. It answers false when a new game began meanwhile: then nothing more may move
+const tween = (ms, f) => new Promise(ok => { if (still) { f(1); ok(true); return; } const now = turn; let t0 = 0; const go = t => { if (now !== turn) { ok(false); return; } t0 ||= t; const k = Math.min(1, (t - t0) / ms); f(k); if (k < 1) requestAnimationFrame(go); else ok(true); }; requestAnimationFrame(go); });
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const top = el => { const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + 3 }; };
 const show = t => { ask.textContent = t; ask.classList.toggle('long', t.length > 11); }; // a long question gets smaller letters, so the sign keeps its height
 const stand = el => { const p = top(el); Object.assign(me, { x: p.x, y: p.y, r: 0, sx: 1, sy: 1 }); pose(STAND); draw(); };
 
 /** A key gives when somebody lands on it, and takes the runner along. */
-async function dip(el, deep = 9) { el.classList.add('down'); const y = me.y; await tween(90, k => { me.y = y + deep * k; me.sy = 1 - .14 * k; me.sx = 1 + .1 * k; draw(); }); el.classList.remove('down'); await tween(260, k => { const q = Math.cos(k * 7) * (1 - k); me.y = y + deep * q; me.sy = 1 - .14 * q; me.sx = 1 + .1 * q; draw(); }); Object.assign(me, { y, sx: 1, sy: 1 }); draw(); }
+async function dip(el, deep = 9) { el.classList.add('down'); const y = me.y, down = await tween(90, k => { me.y = y + deep * k; me.sy = 1 - .14 * k; me.sx = 1 + .1 * k; draw(); }); el.classList.remove('down'); if (down && await tween(260, k => { const q = Math.cos(k * 7) * (1 - k); me.y = y + deep * q; me.sy = 1 - .14 * q; me.sx = 1 + .1 * q; draw(); })) { Object.assign(me, { y, sx: 1, sy: 1 }); draw(); } }
 
 /** Up, over and down, at the same pull of gravity however far the tile is. */
 async function leap(el) {
   const from = { x: me.x, y: me.y }, to = top(el), g = 3300, high = Math.min(from.y, to.y) - 66, up = Math.sqrt(2 * (from.y - high) / g), down = Math.sqrt(2 * (to.y - high) / g), all = up + down;
-  me.face = to.x < from.x - 4 ? -1 : 1; pose(RUN); await tween(120, k => { const q = Math.sin(k * Math.PI); me.sy = 1 - .16 * q; me.sx = 1 + .1 * q; draw(); });
-  pose(AIR); await tween(all * 1000, k => { const t = k * all - up; me.x = from.x + (to.x - from.x) * k; me.y = high + g * t * t / 2; me.r = me.face * -9 * Math.sin(k * Math.PI); draw(); });
+  me.face = to.x < from.x - 4 ? -1 : 1; pose(RUN); if (!await tween(120, k => { const q = Math.sin(k * Math.PI); me.sy = 1 - .16 * q; me.sx = 1 + .1 * q; draw(); })) return;
+  pose(AIR); if (!await tween(all * 1000, k => { const t = k * all - up; me.x = from.x + (to.x - from.x) * k; me.y = high + g * t * t / 2; me.r = me.face * -9 * Math.sin(k * Math.PI); draw(); })) return;
   Object.assign(me, { x: to.x, y: to.y, r: 0 }); pose(STAND); draw();
 }
 
@@ -52,8 +54,8 @@ function deal() {
 }
 
 async function right(t, now) {
-  const [, , good, solved] = AGES[age].ask[n]; streak++; t.classList.add('good'); say.textContent = streak % 3 ? `${good} holds!` : 'Three in a row! In the game that wins a mystery box.'; show(solved); const p = { x: me.x, y: me.y }; confetti(p.x, p.y - who.offsetHeight * .5, streak % 3 ? 16 : 40); await dip(t);
-  for (let i = 0; i < 4; i++) { pose(i % 2 ? CHEER2 : CHEER); await tween(230, k => { me.y = p.y - 20 * Math.sin(k * Math.PI); draw(); }); if (now !== turn) return; if (still) break; }
+  const [, , good, solved] = AGES[age].ask[n]; streak++; t.classList.add('good'); say.textContent = streak % 3 ? `${good} holds!` : 'Three in a row! In the game that wins a mystery box.'; show(solved); const p = { x: me.x, y: me.y }; confetti(p.x, p.y - who.offsetHeight * .5, streak % 3 ? 16 : 40); await dip(t); if (now !== turn) return;
+  for (let i = 0; i < 4; i++) { pose(i % 2 ? CHEER2 : CHEER); if (!await tween(230, k => { me.y = p.y - 20 * Math.sin(k * Math.PI); draw(); })) return; if (still) break; }
   me.y = p.y; pose(STAND); draw(); await wait(still ? 1600 : streak % 3 ? 500 : 1100); if (now !== turn) return;
   // the course moves on: this tile becomes the one you start from
   const c = copy(t), a = t.getBoundingClientRect(), b = start.getBoundingClientRect(), dx = b.left - a.left, dy = b.top - a.top; gone(t, true); for (const o of [start, ...tiles]) if (!still && !o.hasAttribute('aria-disabled')) o.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(120px)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
@@ -67,12 +69,12 @@ async function wrong(t, now) {
   if (still) { await wait(700); gone(t, true); stand(start); busy = false; return; }
   const bits = PARTS.map((cut, i) => { const c = copy(t); c.style.clipPath = cut; c.animate([{ transform: 'none' }, { transform: `translate(${[-34, 30, 44, -26][i]}px,${360 + i * 40}px) rotate(${[-38, 46, 30, -24][i]}deg)`, opacity: 0 }], { duration: 760 + i * 60, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished.then(() => c.remove(), () => c.remove()); return c; }); gone(t, true);
   // a cartoon fall: a moment in the air first, then down
-  await tween(170, () => { pose(OH); draw(); }); pose(FLAIL); const s = me.face; await tween(560, k => { me.y = p.y + 620 * k * k; me.r = s * 50 * k; who.style.opacity = k > .7 ? (1 - k) / .3 : 1; draw(); }); bits.forEach(c => c.remove()); if (now !== turn) return;
-  who.style.opacity = 1; const e = top(start); Object.assign(me, { x: e.x, r: 0, face: 1 }); pose(AIR); await tween(420, k => { me.y = e.y - 420 * (1 - k * k); draw(); }); if (now !== turn) return; pose(STAND); await dip(start); pose(SHRUG); await wait(420); if (now !== turn) return; pose(STAND); busy = false;
+  if (!await tween(170, () => { pose(OH); draw(); })) return; pose(FLAIL); const s = me.face; await tween(560, k => { me.y = p.y + 620 * k * k; me.r = s * 50 * k; who.style.opacity = k > .7 ? (1 - k) / .3 : 1; draw(); }); bits.forEach(c => c.remove()); if (now !== turn) return;
+  who.style.opacity = 1; const e = top(start); Object.assign(me, { x: e.x, r: 0, face: 1 }); pose(AIR); await tween(420, k => { me.y = e.y - 420 * (1 - k * k); draw(); }); if (now !== turn) return; pose(STAND); await dip(start); if (now !== turn) return; pose(SHRUG); await wait(420); if (now !== turn) return; pose(STAND); busy = false;
 }
 
 tiles.forEach(t => t.addEventListener('click', async () => {
-  if (busy || t.getAttribute('aria-disabled')) return; busy = true; const now = turn, ok = +t.textContent === AGES[age].ask[n][2]; await leap(t); if (now !== turn) return; if (ok) right(t, now); else { dip(t, 5); wrong(t, now); }
+  if (!here) { wish = t; return; } if (busy || t.getAttribute('aria-disabled')) return; busy = true; const now = turn, ok = +t.textContent === AGES[age].ask[n][2]; await leap(t); if (now !== turn) return; if (ok) right(t, now); else { dip(t, 5); wrong(t, now); }
 }));
 
 function begin() {
@@ -80,10 +82,11 @@ function begin() {
 }
 $$('input[name="age"]').forEach(r => r.addEventListener('change', () => { age = r.value; begin(); }));
 { const on = $('input[name="age"]:checked'); if (on && on.value !== age) { age = on.value; begin(); } }
-let w = 0; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; if (!busy) stand(start); else begin(); }); new ResizeObserver(() => { if (!busy) stand(start); }).observe(stage);
+let w = innerWidth; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; if (!here || !busy) stand(start); else begin(); }); new ResizeObserver(() => { if (!busy) stand(start); }).observe(stage);
 
-// the runner drops in when the course comes into view
-document.fonts.ready.then(() => { w = innerWidth; if (still) { who.style.visibility = 'visible'; stand(start); return; } busy = true; new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const now = turn, p = top(start); Object.assign(me, { x: p.x, y: p.y - 520 }); pose(AIR); draw(); who.style.visibility = 'visible'; await tween(470, k => { me.y = p.y - 520 * (1 - k * k); draw(); }); if (now !== turn) return; pose(STAND); await dip(start); busy = false; }, { threshold: .45 }).observe(stage); });
+// the runner drops in when the course comes into view; a tile tapped meanwhile is jumped to as soon as he lands
+function landed() { here = true; busy = false; const t = wish; wish = null; if (t) t.click(); }
+document.fonts.ready.then(() => { stand(start); if (still) { who.style.visibility = 'visible'; landed(); return; } new IntersectionObserver(async ([e], o) => { if (!e.isIntersecting) return; o.disconnect(); busy = true; const now = turn; pose(AIR); await tween(470, k => { const p = top(start); me.x = p.x; me.y = p.y - 520 * (1 - k * k); draw(); who.style.visibility = 'visible'; }); who.style.visibility = 'visible'; if (now === turn) { stand(start); await dip(start); } if (now !== turn) stand(start); landed(); }, { threshold: .45 }).observe(stage); });
 
 // ---------------------------------------------------------------- the same moment in four languages
 const pic = $('.speaks'), wide = $('img', pic), tall = $('source', pic), IN = { en: 'Who runs the fastest?', hi: 'सबसे तेज़ कौन दौड़ता है?', ar: 'منو الأسرع؟', ml: 'ഏറ്റവും വേഗം ആർക്ക്?' };
